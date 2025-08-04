@@ -1,0 +1,42 @@
+{
+    "page_title": "Keyboard Layout Translator",
+    "site_title": "Keyboard Translator",
+    "theme_toggle": "Toggle theme",
+    
+    "app_title": "Keyboard Layout Translator",
+    "app_description": "Type on your physical keyboard and see the output in different keyboard layouts. Perfect for learning new layouts or typing in different languages.",
+    
+    "source_layout": "Source Layout",
+    "target_layout": "Target Layout",
+    "keyboard_skin": "Keyboard Skin",
+    
+    "input_label": "Type here (your physical keyboard)",
+    "input_placeholder": "Start typing...",
+    "output_label": "Translated output",
+    "output_placeholder": "Translated text will appear here...",
+    
+    "virtual_keyboard_title": "Virtual Keyboard",
+    "keyboard_info": "Click on keys or type on your physical keyboard to see the translation in real-time.",
+    
+    "characters_typed": "Characters Typed",
+    "words_translated": "Words Translated",
+    "keys_pressed": "Keys Pressed",
+    
+    "footer_about": "About This Project",
+    "footer_description": "A keyboard layout translator built with the i18n Layout Template. Learn and practice different keyboard layouts with real-time visual feedback.",
+    
+    "footer_author": "Author",
+    "footer_built_by": "Built by Kilo Code",
+    "footer_contact": "Contact",
+    
+    "footer_links": "Links",
+    "footer_reviews": "Reviews",
+    "footer_history": "Project History",
+    "footer_docs": "Documentation",
+    "footer_template": "Layout Template",
+    
+    "footer_copyright": "© 2024 Keyboard Layout Translator. All rights reserved.",
+    
+    "light_theme": "Light theme",
+    "dark_theme": "Dark theme"
+}

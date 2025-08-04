@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="page_title">Keyboard Layout Translator</title>
+    
+    <!-- Template CSS -->
+    <link rel="stylesheet" href="../i18n-layout-template/src/style/template/variables.css">
+    <link rel="stylesheet" href="../i18n-layout-template/src/style/template/reset.css">
+    <link rel="stylesheet" href="../i18n-layout-template/src/style/template/base.css">
+    <link rel="stylesheet" href="../i18n-layout-template/src/style/template/header.css">
+    <link rel="stylesheet" href="../i18n-layout-template/src/style/template/footer.css">
+    <link rel="stylesheet" href="../i18n-layout-template/src/style/template/responsive.css">
+    
+    <!-- Translator-specific CSS -->
+    <link rel="stylesheet" href="src/style/translator/keyboard.css">
+    <link rel="stylesheet" href="src/style/translator/translator.css">
+</head>
+<body>
+    <!-- Header Component -->
+    <header class="template-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <h1 class="logo" data-i18n="site_title">Keyboard Translator</h1>
+            </div>
+            
+            <nav class="header-nav">
+                <div class="nav-controls">
+                    <!-- Language Switcher -->
+                    <div class="language-controls">
+                        <select class="language-select" id="languageSelect">
+                            <option value="en">English</option>
+                            <option value="es">Español</option>
+                            <option value="ru">Русский</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Theme Toggle -->
+                    <button class="theme-toggle" id="themeToggle" data-i18n="theme_toggle" title="Toggle theme">
+                        🌙
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="template-main">
+        <div class="main-container">
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2 data-i18n="app_title">Keyboard Layout Translator</h2>
+                <p data-i18n="app_description">Type on your physical keyboard and see the output in different keyboard layouts. Perfect for learning new layouts or typing in different languages.</p>
+            </section>
+
+            <!-- Translator Controls -->
+            <section class="translator-controls">
+                <div class="control-group">
+                    <label for="sourceLayout" class="control-label" data-i18n="source_layout">Source Layout:</label>
+                    <select id="sourceLayout" class="layout-select">
+                        <option value="qwerty-en">QWERTY (English)</option>
+                        <option value="qwerty-es">QWERTY (Spanish)</option>
+                        <option value="qwerty-ru">QWERTY (Russian)</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="targetLayout" class="control-label" data-i18n="target_layout">Target Layout:</label>
+                    <select id="targetLayout" class="layout-select">
+                        <option value="qwerty-en">QWERTY (English)</option>
+                        <option value="qwerty-es">QWERTY (Spanish)</option>
+                        <option value="qwerty-ru">QWERTY (Russian)</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="keyboardSkin" class="control-label" data-i18n="keyboard_skin">Keyboard Skin:</label>
+                    <select id="keyboardSkin" class="skin-select">
+                        <option value="modern">Modern</option>
+                        <option value="classic">Classic</option>
+                        <option value="minimal">Minimal</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Text Input Area -->
+            <section class="translator-input">
+                <div class="input-container">
+                    <label for="inputText" class="input-label" data-i18n="input_label">Type here (your physical keyboard):</label>
+                    <textarea 
+                        id="inputText" 
+                        class="input-textarea"
+                        placeholder="Start typing..."
+                        data-i18n-placeholder="input_placeholder"
+                    ></textarea>
+                </div>
+                
+                <div class="output-container">
+                    <label for="outputText" class="output-label" data-i18n="output_label">Translated output:</label>
+                    <textarea 
+                        id="outputText" 
+                        class="output-textarea"
+                        placeholder="Translated text will appear here..."
+                        data-i18n-placeholder="output_placeholder"
+                        readonly
+                    ></textarea>
+                </div>
+            </section>
+
+            <!-- Virtual Keyboard Display -->
+            <section class="virtual-keyboard-section">
+                <h3 data-i18n="virtual_keyboard_title">Virtual Keyboard</h3>
+                <div class="keyboard-container">
+                    <div id="virtualKeyboard" class="virtual-keyboard">
+                        <!-- Keyboard will be generated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="keyboard-info">
+                    <p data-i18n="keyboard_info">Click on keys or type on your physical keyboard to see the translation in real-time.</p>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="translator-stats">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="charactersTyped">0</div>
+                        <div class="stat-label" data-i18n="characters_typed">Characters Typed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="wordsTranslated">0</div>
+                        <div class="stat-label" data-i18n="words_translated">Words Translated</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="keysPressed">0</div>
+                        <div class="stat-label" data-i18n="keys_pressed">Keys Pressed</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer Component -->
+    <footer class="template-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 data-i18n="footer_about">About This Project</h4>
+                    <p data-i18n="footer_description">A keyboard layout translator built with the i18n Layout Template. Learn and practice different keyboard layouts with real-time visual feedback.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-i18n="footer_author">Author</h4>
+                    <p data-i18n="footer_built_by">Built by Kilo Code</p>
+                    <p>
+                        <a href="mailto:admin@d9911.org" class="footer-link" data-i18n="footer_contact">Contact</a>
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-i18n="footer_links">Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link" data-i18n="footer_reviews">Reviews</a></li>
+                        <li><a href="#" class="footer-link" data-i18n="footer_history">Project History</a></li>
+                        <li><a href="#" class="footer-link" data-i18n="footer_docs">Documentation</a></li>
+                        <li><a href="../i18n-layout-template/" class="footer-link" data-i18n="footer_template">Layout Template</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-i18n="footer_copyright">© 2024 Keyboard Layout Translator. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Template JavaScript -->
+    <script src="../i18n-layout-template/src/script/template/i18n.js"></script>
+    <script src="../i18n-layout-template/src/script/template/theme.js"></script>
+    <script src="../i18n-layout-template/src/script/template/responsive.js"></script>
+    
+    <!-- Translator JavaScript -->
+    <script src="src/script/translator/keyboard-layouts.js"></script>
+    <script src="src/script/translator/virtual-keyboard.js"></script>
+    <script src="src/script/translator/layout-translator.js"></script>
+    <script src="src/script/translator/main.js"></script>
+</body>
+</html>

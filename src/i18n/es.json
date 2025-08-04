@@ -1,0 +1,42 @@
+{
+    "page_title": "Traductor de Distribución de Teclado",
+    "site_title": "Traductor de Teclado",
+    "theme_toggle": "Cambiar tema",
+    
+    "app_title": "Traductor de Distribución de Teclado",
+    "app_description": "Escribe en tu teclado físico y ve la salida en diferentes distribuciones de teclado. Perfecto para aprender nuevas distribuciones o escribir en diferentes idiomas.",
+    
+    "source_layout": "Distribución de Origen",
+    "target_layout": "Distribución de Destino",
+    "keyboard_skin": "Tema del Teclado",
+    
+    "input_label": "Escribe aquí (tu teclado físico)",
+    "input_placeholder": "Comienza a escribir...",
+    "output_label": "Salida traducida",
+    "output_placeholder": "El texto traducido aparecerá aquí...",
+    
+    "virtual_keyboard_title": "Teclado Virtual",
+    "keyboard_info": "Haz clic en las teclas o escribe en tu teclado físico para ver la traducción en tiempo real.",
+    
+    "characters_typed": "Caracteres Escritos",
+    "words_translated": "Palabras Traducidas",
+    "keys_pressed": "Teclas Presionadas",
+    
+    "footer_about": "Acerca de Este Proyecto",
+    "footer_description": "Un traductor de distribución de teclado construido con la Plantilla de Diseño i18n. Aprende y practica diferentes distribuciones de teclado con retroalimentación visual en tiempo real.",
+    
+    "footer_author": "Autor",
+    "footer_built_by": "Creado por Kilo Code",
+    "footer_contact": "Contacto",
+    
+    "footer_links": "Enlaces",
+    "footer_reviews": "Reseñas",
+    "footer_history": "Historia del Proyecto",
+    "footer_docs": "Documentación",
+    "footer_template": "Plantilla de Diseño",
+    
+    "footer_copyright": "© 2024 Traductor de Distribución de Teclado. Todos los derechos reservados.",
+    
+    "light_theme": "Tema claro",
+    "dark_theme": "Tema oscuro"
+}
