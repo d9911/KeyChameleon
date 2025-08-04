@@ -109,7 +109,7 @@
 .output-textarea:focus {
     outline: none;
     border-color: var(--border-focus);
-    box-shadow: 
+    box-shadow:
         var(--glass-shadow),
         0 0 0 3px rgba(37, 99, 235, 0.1);
     transform: translateY(-2px);
@@ -210,31 +210,31 @@
         gap: var(--space-4);
         padding: var(--space-4);
     }
-    
+
     .translator-input {
         grid-template-columns: 1fr;
         gap: var(--space-4);
     }
-    
+
     .input-textarea,
     .output-textarea {
         min-height: 120px;
         padding: var(--space-3);
     }
-    
+
     .stats-grid {
         grid-template-columns: 1fr;
         gap: var(--space-4);
     }
-    
+
     .stat-card {
         padding: var(--space-4);
     }
-    
+
     .stat-value {
         font-size: var(--text-3xl);
     }
-    
+
     .virtual-keyboard-section h3 {
         font-size: var(--text-xl);
     }
@@ -245,41 +245,41 @@
         padding: var(--space-3);
         gap: var(--space-3);
     }
-    
+
     .control-label {
         font-size: var(--text-xs);
     }
-    
+
     .layout-select,
     .skin-select {
         padding: var(--space-2);
         font-size: var(--text-xs);
     }
-    
+
     .input-textarea,
     .output-textarea {
         min-height: 100px;
         padding: var(--space-2);
         font-size: var(--text-sm);
     }
-    
+
     .input-label,
     .output-label {
         font-size: var(--text-sm);
     }
-    
+
     .stat-card {
         padding: var(--space-3);
     }
-    
+
     .stat-value {
         font-size: var(--text-2xl);
     }
-    
+
     .stat-label {
         font-size: var(--text-xs);
     }
-    
+
     .keyboard-info {
         padding: var(--space-3);
         font-size: var(--text-xs);
@@ -291,12 +291,12 @@
     .translator-input {
         gap: var(--space-3);
     }
-    
+
     .input-textarea,
     .output-textarea {
         min-height: 80px;
     }
-    
+
     .virtual-keyboard-section h3 {
         font-size: var(--text-lg);
         margin-bottom: var(--space-3);
@@ -308,7 +308,7 @@
     .translator-controls {
         grid-template-columns: repeat(2, 1fr);
     }
-    
+
     .control-group:last-child {
         grid-column: 1 / -1;
         max-width: 300px;
@@ -321,12 +321,12 @@
     .translator-input {
         gap: var(--space-8);
     }
-    
+
     .input-textarea,
     .output-textarea {
         min-height: 200px;
     }
-    
+
     .stats-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: var(--space-8);
@@ -335,17 +335,18 @@
 
 /* Touch device optimizations */
 @media (hover: none) and (pointer: coarse) {
+
     .layout-select,
     .skin-select {
         min-height: 44px;
         padding: var(--space-3) var(--space-4);
     }
-    
+
     .input-textarea,
     .output-textarea {
         min-height: 120px;
     }
-    
+
     .stat-card:hover {
         transform: none;
     }
@@ -353,19 +354,20 @@
 
 /* High contrast mode */
 @media (prefers-contrast: high) {
+
     .translator-controls,
     .stat-card {
         border-width: 2px;
         border-color: var(--text-primary);
     }
-    
+
     .input-textarea,
     .output-textarea,
     .layout-select,
     .skin-select {
         border-width: 2px;
     }
-    
+
     .keyboard-info {
         border: 2px solid var(--text-primary);
     }
@@ -376,12 +378,12 @@
     .stat-card:hover {
         transform: none;
     }
-    
+
     .input-textarea:focus,
     .output-textarea:focus {
         transform: none;
     }
-    
+
     .layout-select:hover,
     .skin-select:hover {
         transform: none;
@@ -390,16 +392,17 @@
 
 /* Print styles */
 @media print {
+
     .translator-controls,
     .virtual-keyboard-section {
         display: none;
     }
-    
+
     .translator-input {
         grid-template-columns: 1fr;
         gap: var(--space-4);
     }
-    
+
     .input-textarea,
     .output-textarea {
         background: white;
@@ -408,7 +411,7 @@
         -webkit-backdrop-filter: none;
         box-shadow: none;
     }
-    
+
     .stat-card {
         background: white;
         border: 1px solid black;

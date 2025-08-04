@@ -136,21 +136,21 @@
 
 /* Modern Skin */
 .keyboard-modern {
-    background: linear-gradient(145deg, 
-        rgba(255, 255, 255, 0.1), 
-        rgba(255, 255, 255, 0.05));
+    background: linear-gradient(145deg,
+            rgba(255, 255, 255, 0.1),
+            rgba(255, 255, 255, 0.05));
     border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 
+    box-shadow:
         0 8px 32px rgba(31, 38, 135, 0.37),
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .keyboard-modern .keyboard-key {
-    background: linear-gradient(145deg, 
-        rgba(255, 255, 255, 0.9), 
-        rgba(255, 255, 255, 0.7));
+    background: linear-gradient(145deg,
+            rgba(255, 255, 255, 0.9),
+            rgba(255, 255, 255, 0.7));
     border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 
+    box-shadow:
         0 2px 4px rgba(0, 0, 0, 0.1),
         inset 0 1px 0 rgba(255, 255, 255, 0.5);
     backdrop-filter: blur(10px);
@@ -158,51 +158,51 @@
 }
 
 .keyboard-modern .keyboard-key:hover {
-    background: linear-gradient(145deg, 
-        rgba(255, 255, 255, 1), 
-        rgba(255, 255, 255, 0.8));
-    box-shadow: 
+    background: linear-gradient(145deg,
+            rgba(255, 255, 255, 1),
+            rgba(255, 255, 255, 0.8));
+    box-shadow:
         0 4px 8px rgba(0, 0, 0, 0.15),
         inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .keyboard-modern .keyboard-key:active,
 .keyboard-modern .keyboard-key.pressed {
-    background: linear-gradient(145deg, 
-        var(--primary-color), 
-        rgba(37, 99, 235, 0.8));
-    box-shadow: 
+    background: linear-gradient(145deg,
+            var(--primary-color),
+            rgba(37, 99, 235, 0.8));
+    box-shadow:
         inset 0 2px 4px rgba(0, 0, 0, 0.2),
         0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 /* Dark theme adjustments for modern skin */
 [data-theme="dark"] .keyboard-modern {
-    background: linear-gradient(145deg, 
-        rgba(15, 23, 42, 0.8), 
-        rgba(30, 41, 59, 0.6));
+    background: linear-gradient(145deg,
+            rgba(15, 23, 42, 0.8),
+            rgba(30, 41, 59, 0.6));
     border: 1px solid rgba(248, 250, 252, 0.1);
 }
 
 [data-theme="dark"] .keyboard-modern .keyboard-key {
-    background: linear-gradient(145deg, 
-        rgba(51, 65, 85, 0.9), 
-        rgba(30, 41, 59, 0.8));
+    background: linear-gradient(145deg,
+            rgba(51, 65, 85, 0.9),
+            rgba(30, 41, 59, 0.8));
     border: 1px solid rgba(248, 250, 252, 0.1);
     color: var(--text-primary);
 }
 
 [data-theme="dark"] .keyboard-modern .keyboard-key:hover {
-    background: linear-gradient(145deg, 
-        rgba(71, 85, 105, 1), 
-        rgba(51, 65, 85, 0.9));
+    background: linear-gradient(145deg,
+            rgba(71, 85, 105, 1),
+            rgba(51, 65, 85, 0.9));
 }
 
 /* Classic Skin */
 .keyboard-classic {
     background: #f0f0f0;
     border: 2px solid #ccc;
-    box-shadow: 
+    box-shadow:
         0 4px 8px rgba(0, 0, 0, 0.1),
         inset 0 1px 0 rgba(255, 255, 255, 0.8);
     border-radius: var(--radius-lg);
@@ -212,7 +212,7 @@
     background: linear-gradient(to bottom, #fafafa, #e0e0e0);
     border: 1px solid #999;
     border-radius: var(--radius-sm);
-    box-shadow: 
+    box-shadow:
         0 1px 2px rgba(0, 0, 0, 0.1),
         inset 0 1px 0 rgba(255, 255, 255, 0.8);
     color: #333;
@@ -227,7 +227,7 @@
 .keyboard-classic .keyboard-key:active,
 .keyboard-classic .keyboard-key.pressed {
     background: linear-gradient(to bottom, #d0d0d0, #b0b0b0);
-    box-shadow: 
+    box-shadow:
         inset 0 1px 3px rgba(0, 0, 0, 0.2),
         0 1px 0 rgba(255, 255, 255, 0.8);
     border-color: #555;
@@ -298,51 +298,93 @@
         padding: var(--space-2);
         max-width: 100%;
     }
-    
+
     .keyboard-key {
         min-width: 32px;
         height: 32px;
         font-size: var(--text-xs);
     }
-    
+
     .keyboard-key .key-shift,
     .keyboard-key .key-normal {
         font-size: 10px;
     }
-    
-    .tab-key { min-width: 48px; }
-    .caps-key { min-width: 56px; }
-    .shift-key { min-width: 64px; }
-    .enter-key { min-width: 56px; }
-    .backspace-key { min-width: 48px; }
-    .space-key { min-width: 160px; }
-    .ctrl-key, .alt-key { min-width: 40px; }
+
+    .tab-key {
+        min-width: 48px;
+    }
+
+    .caps-key {
+        min-width: 56px;
+    }
+
+    .shift-key {
+        min-width: 64px;
+    }
+
+    .enter-key {
+        min-width: 56px;
+    }
+
+    .backspace-key {
+        min-width: 48px;
+    }
+
+    .space-key {
+        min-width: 160px;
+    }
+
+    .ctrl-key,
+    .alt-key {
+        min-width: 40px;
+    }
 }
 
 @media (max-width: 480px) {
     .keyboard-row {
         gap: 2px;
     }
-    
+
     .keyboard-key {
         min-width: 28px;
         height: 28px;
         font-size: 10px;
         padding: 2px;
     }
-    
+
     .keyboard-key .key-shift,
     .keyboard-key .key-normal {
         font-size: 8px;
     }
-    
-    .tab-key { min-width: 40px; }
-    .caps-key { min-width: 48px; }
-    .shift-key { min-width: 56px; }
-    .enter-key { min-width: 48px; }
-    .backspace-key { min-width: 40px; }
-    .space-key { min-width: 120px; }
-    .ctrl-key, .alt-key { min-width: 32px; }
+
+    .tab-key {
+        min-width: 40px;
+    }
+
+    .caps-key {
+        min-width: 48px;
+    }
+
+    .shift-key {
+        min-width: 56px;
+    }
+
+    .enter-key {
+        min-width: 48px;
+    }
+
+    .backspace-key {
+        min-width: 40px;
+    }
+
+    .space-key {
+        min-width: 120px;
+    }
+
+    .ctrl-key,
+    .alt-key {
+        min-width: 32px;
+    }
 }
 
 /* Touch device optimizations */
@@ -350,11 +392,11 @@
     .keyboard-key {
         min-height: 44px;
     }
-    
+
     .keyboard-key:hover {
         transform: none;
     }
-    
+
     .keyboard-key:active {
         transform: scale(0.95);
     }
@@ -366,7 +408,7 @@
         border-width: 2px;
         font-weight: var(--font-semibold);
     }
-    
+
     .keyboard-modern .keyboard-key,
     .keyboard-classic .keyboard-key {
         background: var(--bg-primary);
@@ -379,11 +421,11 @@
     .keyboard-key {
         transition: none;
     }
-    
+
     .keyboard-key:hover {
         transform: none;
     }
-    
+
     .keyboard-key:active {
         transform: none;
     }
