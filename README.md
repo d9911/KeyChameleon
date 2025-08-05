@@ -135,7 +135,7 @@ Compare different keyboard layouts side by side:
 
 ## ⌨️ Supported Keyboard Shortcuts
 
-- **Ctrl/Cmd + Shift + T**: Toggle theme
+- **Ctrl/Cmd + Shift + T**: TogT
 - **Ctrl/Cmd + Shift + L**: Cycle through languages
 - **Ctrl/Cmd + Shift + S**: Swap source and target layouts
 - **Ctrl/Cmd + Shift + R**: Reset statistics and clear text

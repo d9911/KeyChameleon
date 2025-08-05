@@ -458,7 +458,7 @@ class KeyboardTranslatorApp {
         return {
             page_title: "Keyboard Layout Translator",
             site_title: "Keyboard Translator",
-            theme_toggle: "Toggle theme",
+            theme_toggle: "TogT",
             app_title: "Keyboard Layout Translator",
             app_description: "Type on your physical keyboard and see the output in different keyboard layouts.",
             source_layout: "Source Layout",
