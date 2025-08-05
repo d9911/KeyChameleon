@@ -259,13 +259,21 @@ class VirtualKeyboard {
     /**
      * Highlight a key (for physical keyboard feedback)
      */
-    highlightKey(keyCode, duration = 200) {
+    highlightKey(keyCode, duration = 100) {
         const keyElement = this.container.querySelector(`[data-key="${keyCode}"]`);
         if (keyElement) {
-            keyElement.classList.add('highlighted');
-            setTimeout(() => {
-                keyElement.classList.remove('highlighted');
-            }, duration);
+            // Remove any existing highlight
+            keyElement.classList.remove('highlighted');
+            
+            // Add highlight with a small delay to ensure smooth animation
+            requestAnimationFrame(() => {
+                keyElement.classList.add('highlighted');
+                
+                // Remove highlight after duration
+                setTimeout(() => {
+                    keyElement.classList.remove('highlighted');
+                }, duration);
+            });
         }
     }
 
@@ -363,7 +371,18 @@ class VirtualKeyboard {
             'ControlLeft': 'ControlLeft',
             'ControlRight': 'ControlRight',
             'AltLeft': 'AltLeft',
-            'AltRight': 'AltRight'
+            'AltRight': 'AltRight',
+            'CapsLock': 'CapsLock',
+            'Escape': 'Escape',
+            'Delete': 'Delete',
+            'ArrowUp': 'ArrowUp',
+            'ArrowDown': 'ArrowDown',
+            'ArrowLeft': 'ArrowLeft',
+            'ArrowRight': 'ArrowRight',
+            'Home': 'Home',
+            'End': 'End',
+            'PageUp': 'PageUp',
+            'PageDown': 'PageDown'
         };
 
         if (specialMappings[code]) {
@@ -373,6 +392,35 @@ class VirtualKeyboard {
         // For regular keys, use the key value (lowercase)
         if (key.length === 1) {
             return key.toLowerCase();
+        }
+
+        // Handle number keys
+        if (code.startsWith('Digit')) {
+            return key;
+        }
+
+        // Handle letter keys
+        if (code.startsWith('Key')) {
+            return key.toLowerCase();
+        }
+
+        // Handle punctuation and other keys
+        const punctuationMappings = {
+            'Comma': ',',
+            'Period': '.',
+            'Slash': '/',
+            'Semicolon': ';',
+            'Quote': "'",
+            'BracketLeft': '[',
+            'BracketRight': ']',
+            'Backslash': '\\',
+            'Minus': '-',
+            'Equal': '=',
+            'Backquote': '`'
+        };
+
+        if (punctuationMappings[code]) {
+            return punctuationMappings[code];
         }
 
         return null;

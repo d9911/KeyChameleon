@@ -345,9 +345,14 @@ class KeyboardTranslatorApp {
      * Handle key down events
      */
     handleKeyDown(event) {
+        // Update statistics
+        if (this.layoutTranslator) {
+            this.layoutTranslator.incrementKeysPressed();
+        }
+        
         // Let the virtual keyboard highlight the pressed key
         const keyCode = this.mapEventToKeyCode(event);
-        if (keyCode) {
+        if (keyCode && this.virtualKeyboard) {
             this.virtualKeyboard.highlightKey(keyCode);
         }
     }
@@ -483,15 +488,30 @@ class KeyboardTranslatorApp {
      * Map keyboard event to key code
      */
     mapEventToKeyCode(event) {
+        // Handle single character keys
         if (event.key.length === 1) {
             return event.key.toLowerCase();
         }
         
+        // Handle special keys
         const specialKeys = {
             'Enter': 'Enter',
             'Backspace': 'Backspace',
             'Tab': 'Tab',
-            ' ': ' '
+            ' ': ' ',
+            'Shift': 'ShiftLeft',
+            'Control': 'ControlLeft',
+            'Alt': 'AltLeft',
+            'Escape': 'Escape',
+            'Delete': 'Delete',
+            'ArrowUp': 'ArrowUp',
+            'ArrowDown': 'ArrowDown',
+            'ArrowLeft': 'ArrowLeft',
+            'ArrowRight': 'ArrowRight',
+            'Home': 'Home',
+            'End': 'End',
+            'PageUp': 'PageUp',
+            'PageDown': 'PageDown'
         };
         
         return specialKeys[event.key] || null;

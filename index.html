@@ -53,8 +53,8 @@
                     </div>
 
                     <!-- Theme Toggle -->
-                    <button class="theme-toggle" id="themeToggle" data-i18n="theme_toggle" title="TogT">
-                        🌙
+                    <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+                        <span class="theme-icon">🌙</span>
                     </button>
                 </div>
             </nav>
@@ -75,7 +75,7 @@
             <section class="translator-controls">
                 <div class="control-group">
                     <label for="sourceLayout" class="control-label" data-i18n="source_layout">Source Layout:</label>
-                    <select id="sourceLayout" class="layout-select">
+                    <select id="sourceLayout" class="layout-select language-select">
                         <option value="qwerty-en">QWERTY (English, US)</option>
                         <option value="qwerty-uk">QWERTY (British)</option>
                         <option value="qwerty-de">QWERTY (German)</option>
@@ -91,7 +91,7 @@
 
                 <div class="control-group">
                     <label for="targetLayout" class="control-label" data-i18n="target_layout">Target Layout:</label>
-                    <select id="targetLayout" class="layout-select">
+                    <select id="targetLayout" class="layout-select language-select">
                         <option value="qwerty-en">QWERTY (English, US)</option>
                         <option value="qwerty-uk">QWERTY (British)</option>
                         <option value="qwerty-de">QWERTY (German)</option>
@@ -107,7 +107,7 @@
 
                 <div class="control-group">
                     <label for="keyboardSkin" class="control-label" data-i18n="keyboard_skin">Keyboard Skin:</label>
-                    <select id="keyboardSkin" class="skin-select">
+                    <select id="keyboardSkin" class="skin-select language-select">
                         <option value="modern">Modern</option>
                         <option value="classic">Classic</option>
                         <option value="minimal">Minimal</option>
@@ -120,7 +120,7 @@
                 <div class="input-container">
                     <label for="inputText" class="input-label" data-i18n="input_label">Type here (your physical
                         keyboard):</label>
-                    <textarea id="inputText" class="input-textarea" placeholder="Start typing..."
+                    <textarea id="inputText" class="input-textarea scrollable-textarea" placeholder="Start typing..."
                         data-i18n-placeholder="input_placeholder"></textarea>
                     <div class="input-actions">
                         <button id="copyInputBtn" class="btn btn-primary" data-i18n="copy_button">
@@ -140,7 +140,7 @@
 
                 <div class="output-container">
                     <label for="outputText" class="output-label" data-i18n="output_label">Translated output:</label>
-                    <textarea id="outputText" class="output-textarea" placeholder="Translated text will appear here..."
+                    <textarea id="outputText" class="output-textarea scrollable-textarea" placeholder="Translated text will appear here..."
                         data-i18n-placeholder="output_placeholder" readonly></textarea>
                     <div class="output-actions">
                         <button id="copyOutputBtn" class="btn btn-primary" data-i18n="copy_button">
