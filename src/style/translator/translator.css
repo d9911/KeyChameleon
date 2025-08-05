@@ -148,30 +148,46 @@
 
 .input-actions .btn,
 .output-actions .btn {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-4);
-    font-size: var(--text-sm);
-    font-weight: var(--font-medium);
-    border-radius: var(--radius-lg);
-    transition: all var(--transition-normal);
-    cursor: pointer;
+    min-width: 80px;
+    justify-content: center;
+    padding: var(--space-3) var(--space-4);
 }
 
 .input-actions .btn:hover,
 .output-actions .btn:hover {
     transform: translateY(-1px);
     box-shadow: var(--shadow-md);
+    background: var(--bg-secondary);
+}
+
+/* Button type styles - extending base template */
+.btn-success {
+    background: var(--success-color);
+    color: var(--text-inverse);
+    border-color: var(--success-color);
+}
+
+.btn-success:hover {
+    background: var(--success-color);
+    opacity: 0.9;
+    color: var(--text-inverse);
 }
 
 .btn-icon {
     font-size: var(--text-base);
     line-height: 1;
+    display: inline-block;
+    vertical-align: middle;
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+    font-style: normal;
+    font-weight: normal;
 }
 
 .btn-text {
     font-weight: var(--font-medium);
+    display: inline-block;
+    vertical-align: middle;
+    white-space: nowrap;
 }
 
 /* Virtual Keyboard Section */
@@ -266,6 +282,20 @@
         padding: var(--space-3);
     }
 
+    .input-actions,
+    .output-actions {
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+
+    .input-actions .btn,
+    .output-actions .btn {
+        flex: 1;
+        min-width: 0;
+        padding: var(--space-2) var(--space-3);
+        font-size: var(--text-xs);
+    }
+
     .stats-grid {
         grid-template-columns: 1fr;
         gap: var(--space-4);
@@ -339,6 +369,19 @@
     .input-textarea,
     .output-textarea {
         min-height: 80px;
+    }
+
+    .input-actions,
+    .output-actions {
+        flex-direction: column;
+    }
+
+    .input-actions .btn,
+    .output-actions .btn {
+        width: 100%;
+        justify-content: center;
+        padding: var(--space-3) var(--space-4);
+        font-size: var(--text-sm);
     }
 
     .virtual-keyboard-section h3 {
@@ -541,7 +584,7 @@
     border-radius: 8px;
     color: white;
     font-weight: 500;
-    z-index: 1000;
+    z-index: var(--z-toast);
     animation: slideIn 0.3s ease-out;
     max-width: 300px;
     word-wrap: break-word;

@@ -27,6 +27,7 @@
     
     "clear_button": "Clear",
     "copy_button": "Copy",
+    "paste_button": "Paste",
     
     "virtual_keyboard_title": "Virtual Keyboard",
     "keyboard_info": "Click on keys or type on your physical keyboard to see the translation in real-time.",

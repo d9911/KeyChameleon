@@ -216,6 +216,40 @@ class KeyboardTranslatorApp {
             });
         }
         
+        // Copy input button
+        const copyInputBtn = document.getElementById('copyInputBtn');
+        if (copyInputBtn) {
+            copyInputBtn.addEventListener('click', () => {
+                this.copyInput();
+            });
+        }
+        
+        // Paste input button
+        const pasteInputBtn = document.getElementById('pasteInputBtn');
+        if (pasteInputBtn && this.elements.inputText) {
+            pasteInputBtn.addEventListener('click', async () => {
+                try {
+                    const text = await navigator.clipboard.readText();
+                    const input = this.elements.inputText;
+                    // Вставить текст в позицию курсора, если поддерживается
+                    if (typeof input.selectionStart === 'number' && typeof input.selectionEnd === 'number') {
+                        const start = input.selectionStart;
+                        const end = input.selectionEnd;
+                        const value = input.value;
+                        input.value = value.slice(0, start) + text + value.slice(end);
+                        // Переместить курсор после вставленного текста
+                        input.selectionStart = input.selectionEnd = start + text.length;
+                    } else {
+                        // Если нет поддержки selectionStart, просто добавить в конец
+                        input.value += text;
+                    }
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                } catch (err) {
+                    this.showFeedback('Не удалось вставить из буфера обмена', 'error');
+                }
+            });
+        }
+        
         // Copy output button
         const copyOutputBtn = document.getElementById('copyOutputBtn');
         if (copyOutputBtn) {
@@ -491,6 +525,30 @@ class KeyboardTranslatorApp {
     }
     
     /**
+     * Copy input text to clipboard
+     */
+    async copyInput() {
+        if (this.elements.inputText && this.elements.inputText.value.trim()) {
+            try {
+                await navigator.clipboard.writeText(this.elements.inputText.value);
+                this.showFeedback('Input text copied to clipboard', 'success');
+            } catch (error) {
+                // Fallback for older browsers
+                this.elements.inputText.select();
+                this.elements.inputText.setSelectionRange(0, 99999);
+                try {
+                    document.execCommand('copy');
+                    this.showFeedback('Input text copied to clipboard', 'success');
+                } catch (fallbackError) {
+                    this.showFeedback('Failed to copy input text', 'error');
+                }
+            }
+        } else {
+            this.showFeedback('No input text to copy', 'warning');
+        }
+    }
+    
+    /**
      * Copy output text to clipboard
      */
     async copyOutput() {
@@ -532,7 +590,7 @@ class KeyboardTranslatorApp {
             border-radius: 8px;
             color: white;
             font-weight: 500;
-            z-index: 1000;
+            z-index: 1080;
             animation: slideIn 0.3s ease-out;
             max-width: 300px;
             word-wrap: break-word;
@@ -586,6 +644,7 @@ class KeyboardTranslatorApp {
             output_placeholder: "Translated text will appear here...",
             clear_button: "Clear",
             copy_button: "Copy",
+            paste_button:"paste",
             virtual_keyboard_title: "Virtual Keyboard",
             keyboard_info: "Click on keys or type on your physical keyboard to see the translation in real-time.",
             characters_typed: "Characters Typed",
