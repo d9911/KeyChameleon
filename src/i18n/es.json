@@ -8,6 +8,16 @@
     
     "source_layout": "Distribución de Origen",
     "target_layout": "Distribución de Destino",
+    "layout_en_us": "QWERTY (Inglés, EE.UU.)",
+    "layout_british": "QWERTY (Británico)",
+    "layout_german": "QWERTY (Alemán)",
+    "layout_french": "AZERTY (Francés)",
+    "layout_italian": "QWERTY (Italiano)",
+    "layout_spanish": "QWERTY (Español)",
+    "layout_swedish": "QWERTY (Sueco)",
+    "layout_norwegian": "QWERTY (Noruego)",
+    "layout_russian": "QWERTY (Ruso)",
+    "layout_hebrew": "QWERTY (Hebreo)",
     "keyboard_skin": "Tema del Teclado",
     
     "input_label": "Escribe aquí (tu teclado físico)",

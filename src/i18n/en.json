@@ -8,6 +8,16 @@
     
     "source_layout": "Source Layout",
     "target_layout": "Target Layout",
+    "layout_en_us": "QWERTY (English, US)",
+    "layout_british": "QWERTY (British)",
+    "layout_german": "QWERTY (German)",
+    "layout_french": "AZERTY (French)",
+    "layout_italian": "QWERTY (Italian)",
+    "layout_spanish": "QWERTY (Spanish)",
+    "layout_swedish": "QWERTY (Swedish)",
+    "layout_norwegian": "QWERTY (Norwegian)",
+    "layout_russian": "QWERTY (Russian)",
+    "layout_hebrew": "QWERTY (Hebrew)",
     "keyboard_skin": "Keyboard Skin",
     
     "input_label": "Type here (your physical keyboard)",

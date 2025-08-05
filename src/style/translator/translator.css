@@ -1,5 +1,13 @@
 /* Translator App Specific Styles */
 
+/* Ensure app description text is visible in both themes */
+.content-section p[data-i18n="app_description"] {
+    color: var(--text-secondary) !important;
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-4);
+}
+
 /* Translator Controls */
 .translator-controls {
     display: grid;

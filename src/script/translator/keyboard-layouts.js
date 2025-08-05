@@ -7,14 +7,28 @@ class KeyboardLayouts {
     constructor() {
         this.layouts = {
             'qwerty-en': this.getQwertyEnglishLayout(),
+            'qwerty-uk': this.getQwertyBritishLayout(),
+            'qwerty-de': this.getQwertyGermanLayout(),
+            'qwerty-fr': this.getQwertyFrenchLayout(),
+            'qwerty-it': this.getQwertyItalianLayout(),
             'qwerty-es': this.getQwertySpanishLayout(),
-            'qwerty-ru': this.getQwertyRussianLayout()
+            'qwerty-sv': this.getQwertySwedishLayout(),
+            'qwerty-no': this.getQwertyNorwegianLayout(),
+            'qwerty-ru': this.getQwertyRussianLayout(),
+            'qwerty-il': this.getQwertyHebrewLayout()
         };
         
         this.layoutNames = {
-            'qwerty-en': 'QWERTY (English)',
+            'qwerty-en': 'QWERTY (English, US)',
+            'qwerty-uk': 'QWERTY (British)',
+            'qwerty-de': 'QWERTY (German)',
+            'qwerty-fr': 'AZERTY (French)',
+            'qwerty-it': 'QWERTY (Italian)',
             'qwerty-es': 'QWERTY (Spanish)',
-            'qwerty-ru': 'QWERTY (Russian)'
+            'qwerty-sv': 'QWERTY (Swedish)',
+            'qwerty-no': 'QWERTY (Norwegian)',
+            'qwerty-ru': 'QWERTY (Russian)',
+            'qwerty-il': 'QWERTY (Hebrew)'
         };
     }
     
@@ -69,6 +83,206 @@ class KeyboardLayouts {
     }
     
     /**
+     * Get QWERTY British layout
+     */
+    getQwertyBritishLayout() {
+        return {
+            name: 'QWERTY British',
+            language: 'uk',
+            keys: {
+                // Number row
+                '`': '`', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5',
+                '6': '6', '7': '7', '8': '8', '9': '9', '0': '0', '-': '-', '=': '=',
+                
+                // Top row
+                'q': 'q', 'w': 'w', 'e': 'e', 'r': 'r', 't': 't', 'y': 'y',
+                'u': 'u', 'i': 'i', 'o': 'o', 'p': 'p', '[': '[', ']': ']', '\\': '#',
+                
+                // Home row
+                'a': 'a', 's': 's', 'd': 'd', 'f': 'f', 'g': 'g', 'h': 'h',
+                'j': 'j', 'k': 'k', 'l': 'l', ';': ';', "'": "'",
+                
+                // Bottom row
+                'z': 'z', 'x': 'x', 'c': 'c', 'v': 'v', 'b': 'b', 'n': 'n',
+                'm': 'm', ',': ',', '.': '.', '/': '/',
+                
+                // Space
+                ' ': ' '
+            },
+            shiftKeys: {
+                // Number row with shift
+                '`': '¬', '1': '!', '2': '"', '3': '£', '4': '$', '5': '%',
+                '6': '^', '7': '&', '8': '*', '9': '(', '0': ')', '-': '_', '=': '+',
+                
+                // Top row with shift
+                'q': 'Q', 'w': 'W', 'e': 'E', 'r': 'R', 't': 'T', 'y': 'Y',
+                'u': 'U', 'i': 'I', 'o': 'O', 'p': 'P', '[': '{', ']': '}', '\\': '~',
+                
+                // Home row with shift
+                'a': 'A', 's': 'S', 'd': 'D', 'f': 'F', 'g': 'G', 'h': 'H',
+                'j': 'J', 'k': 'K', 'l': 'L', ';': ':', "'": '@',
+                
+                // Bottom row with shift
+                'z': 'Z', 'x': 'X', 'c': 'C', 'v': 'V', 'b': 'B', 'n': 'N',
+                'm': 'M', ',': '<', '.': '>', '/': '?',
+                
+                // Space
+                ' ': ' '
+            }
+        };
+    }
+    
+    /**
+     * Get QWERTY German layout
+     */
+    getQwertyGermanLayout() {
+        return {
+            name: 'QWERTY German',
+            language: 'de',
+            keys: {
+                // Number row
+                '`': '^', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5',
+                '6': '6', '7': '7', '8': '8', '9': '9', '0': '0', '-': 'ß', '=': '´',
+                
+                // Top row
+                'q': 'q', 'w': 'w', 'e': 'e', 'r': 'r', 't': 't', 'y': 'z',
+                'u': 'u', 'i': 'i', 'o': 'o', 'p': 'p', '[': 'ü', ']': '+', '\\': '#',
+                
+                // Home row
+                'a': 'a', 's': 's', 'd': 'd', 'f': 'f', 'g': 'g', 'h': 'h',
+                'j': 'j', 'k': 'k', 'l': 'l', ';': 'ö', "'": 'ä',
+                
+                // Bottom row
+                'z': 'y', 'x': 'x', 'c': 'c', 'v': 'v', 'b': 'b', 'n': 'n',
+                'm': 'm', ',': ',', '.': '.', '/': '-',
+                
+                // Space
+                ' ': ' '
+            },
+            shiftKeys: {
+                // Number row with shift
+                '`': '°', '1': '!', '2': '"', '3': '§', '4': '$', '5': '%',
+                '6': '&', '7': '/', '8': '(', '9': ')', '0': '=', '-': '?', '=': '`',
+                
+                // Top row with shift
+                'q': 'Q', 'w': 'W', 'e': 'E', 'r': 'R', 't': 'T', 'y': 'Z',
+                'u': 'U', 'i': 'I', 'o': 'O', 'p': 'P', '[': 'Ü', ']': '*', '\\': "'",
+                
+                // Home row with shift
+                'a': 'A', 's': 'S', 'd': 'D', 'f': 'F', 'g': 'G', 'h': 'H',
+                'j': 'J', 'k': 'K', 'l': 'L', ';': 'Ö', "'": 'Ä',
+                
+                // Bottom row with shift
+                'z': 'Y', 'x': 'X', 'c': 'C', 'v': 'V', 'b': 'B', 'n': 'N',
+                'm': 'M', ',': ';', '.': ':', '/': '_',
+                
+                // Space
+                ' ': ' '
+            }
+        };
+    }
+    
+    /**
+     * Get AZERTY French layout
+     */
+    getQwertyFrenchLayout() {
+        return {
+            name: 'AZERTY French',
+            language: 'fr',
+            keys: {
+                // Number row
+                '`': '²', '1': '&', '2': 'é', '3': '"', '4': "'", '5': '(',
+                '6': '-', '7': 'è', '8': '_', '9': 'ç', '0': 'à', '-': ')', '=': '=',
+                
+                // Top row
+                'q': 'a', 'w': 'z', 'e': 'e', 'r': 'r', 't': 't', 'y': 'y',
+                'u': 'u', 'i': 'i', 'o': 'o', 'p': 'p', '[': '^', ']': '$', '\\': 'ù',
+                
+                // Home row
+                'a': 'q', 's': 's', 'd': 'd', 'f': 'f', 'g': 'g', 'h': 'h',
+                'j': 'j', 'k': 'k', 'l': 'l', ';': 'm', "'": 'ù',
+                
+                // Bottom row
+                'z': 'w', 'x': 'x', 'c': 'c', 'v': 'v', 'b': 'b', 'n': 'n',
+                'm': ',', ',': ';', '.': ':', '/': '!',
+                
+                // Space
+                ' ': ' '
+            },
+            shiftKeys: {
+                // Number row with shift
+                '`': '~', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5',
+                '6': '6', '7': '7', '8': '8', '9': '9', '0': '0', '-': '°', '=': '+',
+                
+                // Top row with shift
+                'q': 'A', 'w': 'Z', 'e': 'E', 'r': 'R', 't': 'T', 'y': 'Y',
+                'u': 'U', 'i': 'I', 'o': 'O', 'p': 'P', '[': '¨', ']': '£', '\\': '%',
+                
+                // Home row with shift
+                'a': 'Q', 's': 'S', 'd': 'D', 'f': 'F', 'g': 'G', 'h': 'H',
+                'j': 'J', 'k': 'K', 'l': 'L', ';': 'M', "'": '%',
+                
+                // Bottom row with shift
+                'z': 'W', 'x': 'X', 'c': 'C', 'v': 'V', 'b': 'B', 'n': 'N',
+                'm': '?', ',': '.', '.': '/', '/': '§',
+                
+                // Space
+                ' ': ' '
+            }
+        };
+    }
+    
+    /**
+     * Get QWERTY Italian layout
+     */
+    getQwertyItalianLayout() {
+        return {
+            name: 'QWERTY Italian',
+            language: 'it',
+            keys: {
+                // Number row
+                '`': '\\', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5',
+                '6': '6', '7': '7', '8': '8', '9': '9', '0': '0', '-': "'", '=': 'ì',
+                
+                // Top row
+                'q': 'q', 'w': 'w', 'e': 'e', 'r': 'r', 't': 't', 'y': 'y',
+                'u': 'u', 'i': 'i', 'o': 'o', 'p': 'p', '[': 'è', ']': '+', '\\': 'ù',
+                
+                // Home row
+                'a': 'a', 's': 's', 'd': 'd', 'f': 'f', 'g': 'g', 'h': 'h',
+                'j': 'j', 'k': 'k', 'l': 'l', ';': 'ò', "'": 'à',
+                
+                // Bottom row
+                'z': 'z', 'x': 'x', 'c': 'c', 'v': 'v', 'b': 'b', 'n': 'n',
+                'm': 'm', ',': ',', '.': '.', '/': '-',
+                
+                // Space
+                ' ': ' '
+            },
+            shiftKeys: {
+                // Number row with shift
+                '`': '|', '1': '!', '2': '"', '3': '£', '4': '$', '5': '%',
+                '6': '&', '7': '/', '8': '(', '9': ')', '0': '=', '-': '?', '=': '^',
+                
+                // Top row with shift
+                'q': 'Q', 'w': 'W', 'e': 'E', 'r': 'R', 't': 'T', 'y': 'Y',
+                'u': 'U', 'i': 'I', 'o': 'O', 'p': 'P', '[': 'é', ']': '*', '\\': '§',
+                
+                // Home row with shift
+                'a': 'A', 's': 'S', 'd': 'D', 'f': 'F', 'g': 'G', 'h': 'H',
+                'j': 'J', 'k': 'K', 'l': 'L', ';': 'ç', "'": '°',
+                
+                // Bottom row with shift
+                'z': 'Z', 'x': 'X', 'c': 'C', 'v': 'V', 'b': 'B', 'n': 'N',
+                'm': 'M', ',': ';', '.': ':', '/': '_',
+                
+                // Space
+                ' ': ' '
+            }
+        };
+    }
+    
+    /**
      * Get QWERTY Spanish layout
      */
     getQwertySpanishLayout() {
@@ -98,7 +312,7 @@ class KeyboardLayouts {
             shiftKeys: {
                 // Number row with shift
                 '`': 'ª', '1': '!', '2': '"', '3': '·', '4': '$', '5': '%',
-                '6': '&', '7': '/', '8': '(', '9': ')', '0': '=', '-': '?', '=': '¿',
+                '6': '&', '7': '/', '8': '(', '9': ')', '0': 'º', '-': '?', '=': '¿',
                 
                 // Top row with shift
                 'q': 'Q', 'w': 'W', 'e': 'E', 'r': 'R', 't': 'T', 'y': 'Y',
@@ -111,6 +325,156 @@ class KeyboardLayouts {
                 // Bottom row with shift
                 'z': 'Z', 'x': 'X', 'c': 'C', 'v': 'V', 'b': 'B', 'n': 'N',
                 'm': 'M', ',': ';', '.': ':', '/': '_',
+                
+                // Space
+                ' ': ' '
+            }
+        };
+    }
+    
+    /**
+     * Get QWERTY Swedish layout
+     */
+    getQwertySwedishLayout() {
+        return {
+            name: 'QWERTY Swedish',
+            language: 'sv',
+            keys: {
+                // Number row
+                '`': '§', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5',
+                '6': '6', '7': '7', '8': '8', '9': '9', '0': '0', '-': '+', '=': '´',
+                
+                // Top row
+                'q': 'q', 'w': 'w', 'e': 'e', 'r': 'r', 't': 't', 'y': 'y',
+                'u': 'u', 'i': 'i', 'o': 'o', 'p': 'p', '[': 'å', ']': '¨', '\\': '<',
+                
+                // Home row
+                'a': 'a', 's': 's', 'd': 'd', 'f': 'f', 'g': 'g', 'h': 'h',
+                'j': 'j', 'k': 'k', 'l': 'l', ';': 'ö', "'": 'ä',
+                
+                // Bottom row
+                'z': 'z', 'x': 'x', 'c': 'c', 'v': 'v', 'b': 'b', 'n': 'n',
+                'm': 'm', ',': ',', '.': '.', '/': '-',
+                
+                // Space
+                ' ': ' '
+            },
+            shiftKeys: {
+                // Number row with shift
+                '`': '½', '1': '!', '2': '"', '3': '#', '4': '¤', '5': '%',
+                '6': '&', '7': '/', '8': '(', '9': ')', '0': '=', '-': '?', '=': '`',
+                
+                // Top row with shift
+                'q': 'Q', 'w': 'W', 'e': 'E', 'r': 'R', 't': 'T', 'y': 'Y',
+                'u': 'U', 'i': 'I', 'o': 'O', 'p': 'P', '[': 'Å', ']': '^', '\\': '>',
+                
+                // Home row with shift
+                'a': 'A', 's': 'S', 'd': 'D', 'f': 'F', 'g': 'G', 'h': 'H',
+                'j': 'J', 'k': 'K', 'l': 'L', ';': 'Ö', "'": 'Ä',
+                
+                // Bottom row with shift
+                'z': 'Z', 'x': 'X', 'c': 'C', 'v': 'V', 'b': 'B', 'n': 'N',
+                'm': 'M', ',': ';', '.': ':', '/': '_',
+                
+                // Space
+                ' ': ' '
+            }
+        };
+    }
+    
+    /**
+     * Get QWERTY Norwegian layout
+     */
+    getQwertyNorwegianLayout() {
+        return {
+            name: 'QWERTY Norwegian',
+            language: 'no',
+            keys: {
+                // Number row
+                '`': '|', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5',
+                '6': '6', '7': '7', '8': '8', '9': '9', '0': '0', '-': '+', '=': '\\',
+                
+                // Top row
+                'q': 'q', 'w': 'w', 'e': 'e', 'r': 'r', 't': 't', 'y': 'y',
+                'u': 'u', 'i': 'i', 'o': 'o', 'p': 'p', '[': 'å', ']': '¨', '\\': '<',
+                
+                // Home row
+                'a': 'a', 's': 's', 'd': 'd', 'f': 'f', 'g': 'g', 'h': 'h',
+                'j': 'j', 'k': 'k', 'l': 'l', ';': 'ø', "'": 'æ',
+                
+                // Bottom row
+                'z': 'z', 'x': 'x', 'c': 'c', 'v': 'v', 'b': 'b', 'n': 'n',
+                'm': 'm', ',': ',', '.': '.', '/': '-',
+                
+                // Space
+                ' ': ' '
+            },
+            shiftKeys: {
+                // Number row with shift
+                '`': '§', '1': '!', '2': '"', '3': '#', '4': '¤', '5': '%',
+                '6': '&', '7': '/', '8': '(', '9': ')', '0': '=', '-': '?', '=': '`',
+                
+                // Top row with shift
+                'q': 'Q', 'w': 'W', 'e': 'E', 'r': 'R', 't': 'T', 'y': 'Y',
+                'u': 'U', 'i': 'I', 'o': 'O', 'p': 'P', '[': 'Å', ']': '^', '\\': '>',
+                
+                // Home row with shift
+                'a': 'A', 's': 'S', 'd': 'D', 'f': 'F', 'g': 'G', 'h': 'H',
+                'j': 'J', 'k': 'K', 'l': 'L', ';': 'Ø', "'": 'Æ',
+                
+                // Bottom row with shift
+                'z': 'Z', 'x': 'X', 'c': 'C', 'v': 'V', 'b': 'B', 'n': 'N',
+                'm': 'M', ',': ';', '.': ':', '/': '_',
+                
+                // Space
+                ' ': ' '
+            }
+        };
+    }
+    
+    /**
+     * Get QWERTY Hebrew layout
+     */
+    getQwertyHebrewLayout() {
+        return {
+            name: 'QWERTY Hebrew',
+            language: 'il',
+            keys: {
+                // Number row
+                '`': '`', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5',
+                '6': '6', '7': '7', '8': '8', '9': '9', '0': '0', '-': '-', '=': '=',
+                
+                // Top row
+                'q': '/', 'w': "'", 'e': 'ק', 'r': 'ר', 't': 'א', 'y': 'ט',
+                'u': 'ו', 'i': 'ן', 'o': 'ם', 'p': 'פ', '[': ']', ']': '[', '\\': '\\',
+                
+                // Home row
+                'a': 'ש', 's': 'ד', 'd': 'ג', 'f': 'כ', 'g': 'ע', 'h': 'י',
+                'j': 'ח', 'k': 'ל', 'l': 'ך', ';': 'ף', "'": ',',
+                
+                // Bottom row
+                'z': 'ז', 'x': 'ס', 'c': 'ב', 'v': 'ה', 'b': 'נ', 'n': 'מ',
+                'm': 'צ', ',': 'ת', '.': 'ץ', '/': '.',
+                
+                // Space
+                ' ': ' '
+            },
+            shiftKeys: {
+                // Number row with shift
+                '`': '~', '1': '!', '2': '@', '3': '#', '4': '$', '5': '%',
+                '6': '^', '7': '&', '8': '*', '9': '(', '0': ')', '-': '_', '=': '+',
+                
+                // Top row with shift
+                'q': 'Q', 'w': 'W', 'e': 'E', 'r': 'R', 't': 'T', 'y': 'Y',
+                'u': 'U', 'i': 'I', 'o': 'O', 'p': 'P', '[': '{', ']': '}', '\\': '|',
+                
+                // Home row with shift
+                'a': 'A', 's': 'S', 'd': 'D', 'f': 'F', 'g': 'G', 'h': 'H',
+                'j': 'J', 'k': 'K', 'l': 'L', ';': ':', "'": '"',
+                
+                // Bottom row with shift
+                'z': 'Z', 'x': 'X', 'c': 'C', 'v': 'V', 'b': 'B', 'n': 'N',
+                'm': 'M', ',': '<', '.': '>', '/': '?',
                 
                 // Space
                 ' ': ' '
@@ -207,22 +571,72 @@ class KeyboardLayouts {
             return char;
         }
         
-        // Get the appropriate key maps
-        const sourceKeys = isShifted ? sourceLayout.shiftKeys : sourceLayout.keys;
-        const targetKeys = isShifted ? targetLayout.shiftKeys : targetLayout.keys;
+        // Special mappings for specific language combinations
+        
+        // Spanish ordinal indicators to Russian ё/Ё
+        if (sourceLayoutId === 'qwerty-es' && targetLayoutId === 'qwerty-ru') {
+            if (char === 'º') return 'ё';
+            if (char === 'ª') return 'Ё';
+        }
+        
+        // German umlauts to Russian similar sounds
+        if (sourceLayoutId === 'qwerty-de' && targetLayoutId === 'qwerty-ru') {
+            if (char === 'ä') return 'я';
+            if (char === 'ö') return 'ё';
+            if (char === 'ü') return 'ю';
+            if (char === 'ß') return 'с';
+        }
+        
+        // French accents to Russian similar sounds
+        if (sourceLayoutId === 'qwerty-fr' && targetLayoutId === 'qwerty-ru') {
+            if (char === 'é') return 'е';
+            if (char === 'è') return 'э';
+            if (char === 'à') return 'а';
+            if (char === 'ç') return 'с';
+        }
+        
+        // Swedish/Norwegian special characters to Russian
+        if ((sourceLayoutId === 'qwerty-sv' || sourceLayoutId === 'qwerty-no') && targetLayoutId === 'qwerty-ru') {
+            if (char === 'å') return 'а';
+            if (char === 'ä') return 'я';
+            if (char === 'ö') return 'ё';
+            if (char === 'æ') return 'е';
+            if (char === 'ø') return 'ё';
+        }
         
         // Find the physical key that produces this character in the source layout
         let physicalKey = null;
-        for (const [key, value] of Object.entries(sourceKeys)) {
+        let foundIsShifted = false;
+        
+        // First check in regular keys
+        for (const [key, value] of Object.entries(sourceLayout.keys)) {
             if (value === char) {
                 physicalKey = key;
+                foundIsShifted = false;
                 break;
             }
         }
         
+        // If not found in regular keys, check in shift keys
+        if (!physicalKey) {
+            for (const [key, value] of Object.entries(sourceLayout.shiftKeys)) {
+                if (value === char) {
+                    physicalKey = key;
+                    foundIsShifted = true;
+                    break;
+                }
+            }
+        }
+        
         // If we found the physical key, get the character it produces in the target layout
-        if (physicalKey && targetKeys[physicalKey]) {
-            return targetKeys[physicalKey];
+        if (physicalKey) {
+            if (foundIsShifted) {
+                // The character was found in shift keys, so use shift keys in target
+                return targetLayout.shiftKeys[physicalKey] || char;
+            } else {
+                // The character was found in regular keys, so use regular keys in target
+                return targetLayout.keys[physicalKey] || char;
+            }
         }
         
         // If no mapping found, return the original character
@@ -242,15 +656,11 @@ class KeyboardLayouts {
         for (let i = 0; i < text.length; i++) {
             const char = text[i];
             
-            // Check if this is an uppercase character (shifted)
-            const isShifted = char !== char.toLowerCase() && char === char.toUpperCase();
-            
-            // Translate the character
+            // Translate the character directly (the method will handle shift detection)
             const translatedChar = this.translateCharacter(
-                char.toLowerCase(), 
+                char, 
                 sourceLayoutId, 
-                targetLayoutId, 
-                isShifted
+                targetLayoutId
             );
             
             result += translatedChar;

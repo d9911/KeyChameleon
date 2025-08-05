@@ -320,6 +320,14 @@ class KeyboardTranslatorApp {
      * Handle global keyboard shortcuts
      */
     handleGlobalKeyDown(event) {
+        // Ctrl/Cmd + E to focus input field
+        if ((event.ctrlKey || event.metaKey) && event.key === 'e') {
+            event.preventDefault();
+            if (this.elements.inputText) {
+                this.elements.inputText.focus();
+            }
+        }
+        
         // Ctrl/Cmd + Shift + S to swap layouts
         if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key === 'S') {
             event.preventDefault();
