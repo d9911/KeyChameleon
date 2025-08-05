@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../i18n-layout-template/src/style/template/footer.css">
     <link rel="stylesheet" href="../i18n-layout-template/src/style/template/responsive.css">
     <link rel="stylesheet" href="../i18n-layout-template/src/style/template/pastel-breeze.css">
+    <link rel="stylesheet" href="../i18n-layout-template/src/style/template/theme-dark-glass.css">
 
     <!-- Translator-specific CSS -->
     <link rel="stylesheet" href="src/style/translator/keyboard.css">
@@ -121,12 +122,24 @@
                         keyboard):</label>
                     <textarea id="inputText" class="input-textarea" placeholder="Start typing..."
                         data-i18n-placeholder="input_placeholder"></textarea>
+                    <div class="input-actions">
+                        <button id="clearInputBtn" class="btn btn-secondary" data-i18n="clear_button">
+                            <span class="btn-icon">🗑️</span>
+                            <span class="btn-text">Clear</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="output-container">
                     <label for="outputText" class="output-label" data-i18n="output_label">Translated output:</label>
                     <textarea id="outputText" class="output-textarea" placeholder="Translated text will appear here..."
                         data-i18n-placeholder="output_placeholder" readonly></textarea>
+                    <div class="output-actions">
+                        <button id="copyOutputBtn" class="btn btn-primary" data-i18n="copy_button">
+                            <span class="btn-icon">📋</span>
+                            <span class="btn-text">Copy</span>
+                        </button>
+                    </div>
                 </div>
             </section>
 

@@ -208,6 +208,22 @@ class KeyboardTranslatorApp {
             });
         }
         
+        // Clear input button
+        const clearInputBtn = document.getElementById('clearInputBtn');
+        if (clearInputBtn) {
+            clearInputBtn.addEventListener('click', () => {
+                this.clearInput();
+            });
+        }
+        
+        // Copy output button
+        const copyOutputBtn = document.getElementById('copyOutputBtn');
+        if (copyOutputBtn) {
+            copyOutputBtn.addEventListener('click', () => {
+                this.copyOutput();
+            });
+        }
+        
         // Template event listeners (language and theme)
         if (this.elements.languageSelect) {
             this.elements.languageSelect.addEventListener('change', (e) => {
@@ -460,6 +476,98 @@ class KeyboardTranslatorApp {
     }
     
     /**
+     * Clear input text area
+     */
+    clearInput() {
+        if (this.elements.inputText) {
+            this.elements.inputText.value = '';
+            this.elements.outputText.value = '';
+            this.resetStatistics();
+            this.elements.inputText.focus();
+            
+            // Show feedback
+            this.showFeedback('Input cleared', 'success');
+        }
+    }
+    
+    /**
+     * Copy output text to clipboard
+     */
+    async copyOutput() {
+        if (this.elements.outputText && this.elements.outputText.value.trim()) {
+            try {
+                await navigator.clipboard.writeText(this.elements.outputText.value);
+                this.showFeedback('Text copied to clipboard', 'success');
+            } catch (error) {
+                // Fallback for older browsers
+                this.elements.outputText.select();
+                this.elements.outputText.setSelectionRange(0, 99999);
+                try {
+                    document.execCommand('copy');
+                    this.showFeedback('Text copied to clipboard', 'success');
+                } catch (fallbackError) {
+                    this.showFeedback('Failed to copy text', 'error');
+                }
+            }
+        } else {
+            this.showFeedback('No text to copy', 'warning');
+        }
+    }
+    
+    /**
+     * Show feedback message to user
+     */
+    showFeedback(message, type = 'info') {
+        // Create feedback element
+        const feedback = document.createElement('div');
+        feedback.className = `feedback-message feedback-${type}`;
+        feedback.textContent = message;
+        
+        // Add styles
+        feedback.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            animation: slideIn 0.3s ease-out;
+            max-width: 300px;
+            word-wrap: break-word;
+        `;
+        
+        // Set background color based on type
+        switch (type) {
+            case 'success':
+                feedback.style.backgroundColor = 'var(--success-color)';
+                break;
+            case 'error':
+                feedback.style.backgroundColor = 'var(--error-color)';
+                break;
+            case 'warning':
+                feedback.style.backgroundColor = 'var(--warning-color)';
+                break;
+            default:
+                feedback.style.backgroundColor = 'var(--primary-color)';
+        }
+        
+        // Add to page
+        document.body.appendChild(feedback);
+        
+        // Remove after 3 seconds
+        setTimeout(() => {
+            feedback.style.animation = 'slideOut 0.3s ease-in';
+            setTimeout(() => {
+                if (feedback.parentNode) {
+                    feedback.parentNode.removeChild(feedback);
+                }
+            }, 300);
+        }, 3000);
+    }
+    
+    /**
      * Get fallback translations for translator
      */
     getTranslatorFallbackTranslations() {
@@ -476,6 +584,8 @@ class KeyboardTranslatorApp {
             input_placeholder: "Start typing...",
             output_label: "Translated output",
             output_placeholder: "Translated text will appear here...",
+            clear_button: "Clear",
+            copy_button: "Copy",
             virtual_keyboard_title: "Virtual Keyboard",
             keyboard_info: "Click on keys or type on your physical keyboard to see the translation in real-time.",
             characters_typed: "Characters Typed",

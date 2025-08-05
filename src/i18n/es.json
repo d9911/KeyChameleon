@@ -25,6 +25,9 @@
     "output_label": "Salida traducida",
     "output_placeholder": "El texto traducido aparecerá aquí...",
     
+    "clear_button": "Limpiar",
+    "copy_button": "Copiar",
+    
     "virtual_keyboard_title": "Teclado Virtual",
     "keyboard_info": "Haz clic en las teclas o escribe en tu teclado físico para ver la traducción en tiempo real.",
     
