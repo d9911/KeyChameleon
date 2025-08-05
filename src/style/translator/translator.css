@@ -2,7 +2,7 @@
 
 /* Ensure app description text is visible in both themes */
 .content-section p[data-i18n="app_description"] {
-    color: var(--text-secondary) !important;
+    color: var(--text-primary) !important;
     font-size: var(--text-base);
     line-height: var(--leading-relaxed);
     margin-bottom: var(--space-4);
@@ -100,7 +100,7 @@
     min-height: 150px;
     padding: var(--space-4);
     border-radius: var(--radius-xl);
-    border: 1px solid var(--glass-border);
+    border: 1px solid var(--border-primary);
     background: var(--glass-bg);
     backdrop-filter: var(--backdrop-blur);
     -webkit-backdrop-filter: var(--backdrop-blur);
@@ -130,12 +130,12 @@
 }
 
 .output-textarea {
-    background: var(--bg-secondary);
+    background: var(--glass-bg);
     cursor: default;
 }
 
 .output-textarea:focus {
-    background: var(--bg-secondary);
+    background: var(--glass-bg);
 }
 
 /* Virtual Keyboard Section */

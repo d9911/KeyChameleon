@@ -37,7 +37,9 @@
     padding: var(--space-1);
     border: 1px solid var(--border-primary);
     border-radius: var(--radius-md);
-    background: var(--bg-primary);
+    background: var(--glass-bg);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
     color: var(--text-primary);
     font-size: var(--text-sm);
     font-weight: var(--font-medium);
@@ -411,7 +413,9 @@
 
     .keyboard-modern .keyboard-key,
     .keyboard-classic .keyboard-key {
-        background: var(--bg-primary);
+        background: var(--glass-bg);
+        backdrop-filter: var(--backdrop-blur);
+        -webkit-backdrop-filter: var(--backdrop-blur);
         border-color: var(--text-primary);
     }
 }
