@@ -177,23 +177,41 @@ class KeyboardTranslatorApp {
         // Layout selectors
         if (this.elements.sourceLayout) {
             this.elements.sourceLayout.addEventListener('change', (e) => {
-                this.layoutTranslator.setSourceLayout(e.target.value);
+                const newValue = e.target.value;
+                this.layoutTranslator.setSourceLayout(newValue);
                 this.translateCurrentInput();
+                
+                // Save settings
+                const currentSettings = this.loadSettings();
+                currentSettings.sourceLayout = newValue;
+                this.saveSettings(currentSettings);
             });
         }
         
         if (this.elements.targetLayout) {
             this.elements.targetLayout.addEventListener('change', (e) => {
-                this.layoutTranslator.setTargetLayout(e.target.value);
-                this.virtualKeyboard.setLayout(e.target.value);
+                const newValue = e.target.value;
+                this.layoutTranslator.setTargetLayout(newValue);
+                this.virtualKeyboard.setLayout(newValue);
                 this.translateCurrentInput();
+                
+                // Save settings
+                const currentSettings = this.loadSettings();
+                currentSettings.targetLayout = newValue;
+                this.saveSettings(currentSettings);
             });
         }
         
         // Keyboard skin selector
         if (this.elements.keyboardSkin) {
             this.elements.keyboardSkin.addEventListener('change', (e) => {
-                this.virtualKeyboard.setSkin(e.target.value);
+                const newValue = e.target.value;
+                this.virtualKeyboard.setSkin(newValue);
+                
+                // Save settings
+                const currentSettings = this.loadSettings();
+                currentSettings.keyboardSkin = newValue;
+                this.saveSettings(currentSettings);
             });
         }
         
@@ -302,18 +320,26 @@ class KeyboardTranslatorApp {
      * Initialize UI state
      */
     initializeUIState() {
-        // Set default layouts
+        // Load saved settings or use defaults
+        const savedSettings = this.loadSettings();
+        
+        // Set source layout
         if (this.elements.sourceLayout) {
-            this.elements.sourceLayout.value = 'qwerty-en';
+            this.elements.sourceLayout.value = savedSettings.sourceLayout || 'qwerty-en';
         }
         
+        // Set target layout
         if (this.elements.targetLayout) {
-            this.elements.targetLayout.value = 'qwerty-ru';
-            this.virtualKeyboard.setLayout('qwerty-ru');
+            this.elements.targetLayout.value = savedSettings.targetLayout || 'qwerty-ru';
+            this.virtualKeyboard.setLayout(savedSettings.targetLayout || 'qwerty-ru');
         }
         
+        // Set keyboard skin
         if (this.elements.keyboardSkin) {
-            this.elements.keyboardSkin.value = 'modern';
+            this.elements.keyboardSkin.value = savedSettings.keyboardSkin || 'modern';
+            if (this.virtualKeyboard) {
+                this.virtualKeyboard.setSkin(savedSettings.keyboardSkin || 'modern');
+            }
         }
         
         // Initialize statistics
@@ -326,6 +352,32 @@ class KeyboardTranslatorApp {
         // Set initial focus
         if (this.elements.inputText) {
             this.elements.inputText.focus();
+        }
+    }
+    
+    /**
+     * Load settings from localStorage
+     */
+    loadSettings() {
+        try {
+            const savedSettings = localStorage.getItem('keyboard-translator-settings');
+            if (savedSettings) {
+                return JSON.parse(savedSettings);
+            }
+        } catch (error) {
+            console.error('Failed to load settings from localStorage:', error);
+        }
+        return {};
+    }
+    
+    /**
+     * Save settings to localStorage
+     */
+    saveSettings(settings) {
+        try {
+            localStorage.setItem('keyboard-translator-settings', JSON.stringify(settings));
+        } catch (error) {
+            console.error('Failed to save settings to localStorage:', error);
         }
     }
     
@@ -473,6 +525,12 @@ class KeyboardTranslatorApp {
             this.virtualKeyboard.setLayout(sourceValue);
             
             this.translateCurrentInput();
+            
+            // Save swapped settings
+            const currentSettings = this.loadSettings();
+            currentSettings.sourceLayout = targetValue;
+            currentSettings.targetLayout = sourceValue;
+            this.saveSettings(currentSettings);
         }
     }
     
