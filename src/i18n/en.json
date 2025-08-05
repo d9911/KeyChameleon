@@ -1,56 +1,56 @@
 {
-    "page_title": "Keyboard Layout Translator",
-    "site_title": "Keyboard Translator",
-    "theme_toggle": "TogT",
-    
-    "app_title": "Keyboard Layout Translator",
-    "app_description": "Type on your physical keyboard and see the output in different keyboard layouts. Perfect for learning new layouts or typing in different languages.",
-    
-    "source_layout": "Source Layout",
-    "target_layout": "Target Layout",
-    "layout_en_us": "QWERTY (English, US)",
-    "layout_british": "QWERTY (British)",
-    "layout_german": "QWERTY (German)",
-    "layout_french": "AZERTY (French)",
-    "layout_italian": "QWERTY (Italian)",
-    "layout_spanish": "QWERTY (Spanish)",
-    "layout_swedish": "QWERTY (Swedish)",
-    "layout_norwegian": "QWERTY (Norwegian)",
-    "layout_russian": "QWERTY (Russian)",
-    "layout_hebrew": "QWERTY (Hebrew)",
-    "keyboard_skin": "Keyboard Skin",
-    
-    "input_label": "Type here (your physical keyboard)",
-    "input_placeholder": "Start typing...",
-    "output_label": "Translated output",
-    "output_placeholder": "Translated text will appear here...",
-    
-    "clear_button": "Clear",
-    "copy_button": "Copy",
-    "paste_button": "Paste",
-    
-    "virtual_keyboard_title": "Virtual Keyboard",
-    "keyboard_info": "Click on keys or type on your physical keyboard to see the translation in real-time.",
-    
-    "characters_typed": "Characters Typed",
-    "words_translated": "Words Translated",
-    "keys_pressed": "Keys Pressed",
-    
-    "footer_about": "About This Project",
-    "footer_description": "A keyboard layout translator built with the i18n Layout Template. Learn and practice different keyboard layouts with real-time visual feedback.",
-    
-    "footer_author": "Author",
-    "footer_built_by": "Built by Kilo Code",
-    "footer_contact": "Contact",
-    
-    "footer_links": "Links",
-    "footer_reviews": "Reviews",
-    "footer_history": "Project History",
-    "footer_docs": "Documentation",
-    "footer_template": "Layout Template",
-    
-    "footer_copyright": "© 2024 Keyboard Layout Translator. All rights reserved.",
-    
-    "light_theme": "Light theme",
-    "dark_theme": "Dark theme"
+  "page_title": "Keyboard Layout Translator",
+  "site_title": "Keyboard Translator",
+  "theme_toggle": "TogT",
+
+  "app_title": "Keyboard Layout Translator",
+  "app_description": "Type on your physical keyboard and see the output in different keyboard layouts. Perfect for learning new layouts or typing in different languages.",
+
+  "source_layout": "Source Layout",
+  "target_layout": "Target Layout",
+  "layout_en_us": "QWERTY (English, US)",
+  "layout_british": "QWERTY (British)",
+  "layout_german": "QWERTY (German)",
+  "layout_french": "AZERTY (French)",
+  "layout_italian": "QWERTY (Italian)",
+  "layout_spanish": "QWERTY (Spanish)",
+  "layout_swedish": "QWERTY (Swedish)",
+  "layout_norwegian": "QWERTY (Norwegian)",
+  "layout_russian": "QWERTY (Russian)",
+  "layout_hebrew": "QWERTY (Hebrew)",
+  "keyboard_skin": "Keyboard Skin",
+
+  "input_label": "Type here (your physical keyboard)",
+  "input_placeholder": "Start typing...",
+  "output_label": "Translated output",
+  "output_placeholder": "Translated text will appear here...",
+
+  "clear_button": "Clear",
+  "copy_button": "Copy",
+  "paste_button": "Paste",
+
+  "virtual_keyboard_title": "Virtual Keyboard",
+  "keyboard_info": "Click on keys or type on your physical keyboard to see the translation in real-time.",
+
+  "characters_typed": "Characters Typed",
+  "words_translated": "Words Translated",
+  "keys_pressed": "Keys Pressed",
+
+  "footer_about": "About This Project",
+  "footer_description": "A keyboard layout translator built with the i18n Layout Template. Learn and practice different keyboard layouts with real-time visual feedback.",
+
+  "footer_author": "Author",
+  "footer_built_by": "Built by Kilo Code",
+  "footer_contact": "Contact",
+
+  "footer_links": "Links",
+  "footer_reviews": "Reviews",
+  "footer_history": "Project History",
+  "footer_docs": "Documentation",
+  "footer_template": "Layout Template",
+
+  "footer_copyright": "© 2024 Keyboard Layout Translator. All rights reserved.",
+
+  "light_theme": "Light theme",
+  "dark_theme": "Dark theme"
 }
