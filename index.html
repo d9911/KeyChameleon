@@ -9,9 +9,10 @@
     <link rel="stylesheet" href="../i18n-layout-template/src/style/base/variables.css" />
     <link rel="stylesheet" href="../i18n-layout-template/src/style/base/reset.css" />
     <link rel="stylesheet" href="../i18n-layout-template/src/style/base/base.css" />
+    <link rel="stylesheet" href="../i18n-layout-template/src/style/base/utilities.css" />
     <link rel="stylesheet" href="../i18n-layout-template/src/style/components/header.css" />
     <link rel="stylesheet" href="../i18n-layout-template/src/style/components/footer.css" />
-    <link rel="stylesheet" href="../i18n-layout-template/src/style/template/responsive.css" />
+    <link rel="stylesheet" href="../i18n-layout-template/src/style/base/responsive.css" />
     <link rel="stylesheet" href="../i18n-layout-template/src/style/themes/pastel-breeze.css" />
     <link rel="stylesheet" href="../i18n-layout-template/src/style/themes/theme-dark-glass.css" />
 
@@ -20,6 +21,7 @@
     <link rel="stylesheet" href="src/style/translator/translator.css" />
 
     <!-- Template JavaScript -->
+    <script defer src="../i18n-layout-template/src/script/core/utils.js"></script>
     <script defer src="../i18n-layout-template/src/script/core/i18n.js"></script>
     <script defer src="../i18n-layout-template/src/script/core/theme.js"></script>
     <script defer src="../i18n-layout-template/src/script/core/responsive.js"></script>
@@ -43,7 +45,7 @@
           <div class="nav-controls">
             <!-- Language Switcher -->
             <div class="language-controls">
-              <select class="language-select" id="languageSelect">
+              <select class="language-select" id="language-select">
                 <option value="en">English</option>
                 <option value="es">Español</option>
                 <option value="ru">Русский</option>
@@ -51,8 +53,8 @@
             </div>
 
             <!-- Theme Toggle -->
-            <button class="theme-toggle" id="themeToggle" title="Toggle theme">
-              <span class="theme-icon">🌙</span>
+            <button class="theme-toggle" id="theme-toggle" title="Toggle theme">
+              <span class="theme-toggle__icon">🌙</span>
             </button>
           </div>
         </nav>
@@ -205,7 +207,7 @@
 
           <div class="footer-section">
             <h4 data-i18n="footer_author">Author</h4>
-            <p data-i18n="footer_built_by">Built by Kilo Code</p>
+            <p data-i18n="footer_built_by">Built by Denis Gu</p>
             <p>
               <a href="mailto:admin@d9911.org" class="footer-link" data-i18n="footer_contact">Contact</a>
             </p>

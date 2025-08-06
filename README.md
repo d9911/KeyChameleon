@@ -1,3 +1,288 @@
+# KeyChameleon
+
+Веб-приложение для перевода текста между различными раскладками клавиатуры с виртуальной клавиатурой.
+
+## 🎯 Назначение
+
+KeyChameleon позволяет:
+
+- **Переводить текст** между разными раскладками клавиатуры (QWERTY ↔ ЙЦУКЕН)
+- **Использовать виртуальную клавиатуру** для ввода текста
+- **Поддерживать множественные языки** через базовый шаблон i18n-layout-template
+- **Адаптироваться под разные устройства** с responsive дизайном
+
+## 📁 Структура проекта
+
+```
+KeyChameleon/
+├── src/
+│   ├── i18n/                 # JSON-файлы переводов
+│   │   ├── en.json          # Английский
+│   │   ├── es.json          # Испанский
+│   │   └── ru.json          # Русский
+│   ├── script/
+│   │   ├── core/            # Импорт базовой логики
+│   │   │   └── base-imports.js # Импорты из i18n-layout-template
+│   │   └── translator/      # Уникальная логика переводчика
+│   │       ├── main.js      # Основной скрипт
+│   │       ├── virtual-keyboard.js # Виртуальная клавиатура
+│   │       ├── keyboard-layouts.js # Определения раскладок
+│   │       └── layout-translator.js # Логика перевода
+│   └── style/
+│       ├── core/            # Импорт базовых стилей
+│       │   └── base-imports.css # Импорты из i18n-layout-template
+│       └── translator/      # Уникальные стили
+│           ├── keyboard.css # Стили виртуальной клавиатуры
+│           └── translator.css # Стили интерфейса переводчика
+├── index.html               # Главная страница
+└── README.md               # Этот файл
+```
+
+## 🚀 Быстрый старт
+
+### 1. Зависимости
+
+Убедитесь, что у вас есть доступ к базовому шаблону `i18n-layout-template`:
+
+```
+project/
+├── i18n-layout-template/    # Базовый шаблон
+└── KeyChameleon/           # Этот проект
+```
+
+### 2. Запуск
+
+Откройте `index.html` в браузере или используйте локальный сервер:
+
+```bash
+# Python 3
+python -m http.server 8000
+
+# Node.js
+npx serve .
+
+# PHP
+php -S localhost:8000
+```
+
+### 3. Использование
+
+1. Введите текст в поле ввода
+2. Выберите исходную раскладку
+3. Выберите целевую раскладку
+4. Получите переведенный текст
+
+## 🎨 Особенности
+
+### Поддерживаемые раскладки
+
+- **QWERTY** - английская раскладка
+- **ЙЦУКЕН** - русская раскладка
+- **QWERTZ** - немецкая раскладка
+- **AZERTY** - французская раскладка
+
+### Виртуальная клавиатура
+
+- **Интерактивные клавиши** с hover эффектами
+- **Автоматическое переключение** раскладок
+- **Поддержка специальных символов**
+- **Адаптивный дизайн** для мобильных устройств
+
+### Интеграция с базовым шаблоном
+
+- **Многоязычность** - поддержка EN, ES, RU
+- **Система тем** - светлая/темная тема
+- **Адаптивность** - работает на всех устройствах
+- **Glass morphism** - современный дизайн
+
+## 🔧 Техническая реализация
+
+### Импорт базовой логики
+
+```javascript
+// src/script/core/base-imports.js
+import '../../../../i18n-layout-template/src/script/core/utils.js';
+import '../../../../i18n-layout-template/src/script/core/i18n.js';
+import '../../../../i18n-layout-template/src/script/core/theme.js';
+import '../../../../i18n-layout-template/src/script/core/responsive.js';
+import '../../../../i18n-layout-template/src/script/core/simple-init.js';
+```
+
+### Импорт базовых стилей
+
+```css
+/* src/style/core/base-imports.css */
+@import url('../../../../i18n-layout-template/src/style/base/variables.css');
+@import url('../../../../i18n-layout-template/src/style/base/reset.css');
+@import url('../../../../i18n-layout-template/src/style/base/base.css');
+@import url('../../../../i18n-layout-template/src/style/base/responsive.css');
+@import url('../../../../i18n-layout-template/src/style/base/utilities.css');
+@import url('../../../../i18n-layout-template/src/style/components/header.css');
+@import url('../../../../i18n-layout-template/src/style/components/footer.css');
+@import url('../../../../i18n-layout-template/src/style/themes/theme-dark-glass.css');
+@import url('../../../../i18n-layout-template/src/style/themes/pastel-breeze.css');
+```
+
+### Основные классы
+
+- **LayoutTranslator** - основной класс для перевода
+- **VirtualKeyboard** - управление виртуальной клавиатурой
+- **KeyboardLayouts** - определения раскладок клавиатуры
+
+## 🌐 Интернационализация
+
+### Переводы для KeyChameleon
+
+Добавьте в файлы `src/i18n/*.json`:
+
+```json
+{
+  "app_title": "KeyChameleon",
+  "input_placeholder": "Введите текст для перевода",
+  "source_layout": "Исходная раскладка",
+  "target_layout": "Целевая раскладка",
+  "translate_button": "Перевести",
+  "clear_button": "Очистить",
+  "virtual_keyboard": "Виртуальная клавиатура"
+}
+```
+
+## 🎨 Кастомизация
+
+### Добавление новой раскладки
+
+1. Добавьте определение в `src/script/translator/keyboard-layouts.js`:
+
+```javascript
+const newLayout = {
+  name: 'New Layout',
+  keys: {
+    q: 'й',
+    w: 'ц',
+    // ... остальные клавиши
+  },
+};
+```
+
+2. Добавьте опцию в HTML:
+
+```html
+<option value="new-layout">New Layout</option>
+```
+
+### Изменение стилей клавиатуры
+
+Отредактируйте `src/style/translator/keyboard.css`:
+
+```css
+.virtual-keyboard__key {
+  /* Ваши стили */
+}
+```
+
+## 📱 Адаптивность
+
+### Мобильная версия
+
+- **Компактная клавиатура** на маленьких экранах
+- **Touch-friendly** кнопки (44px минимум)
+- **Горизонтальная прокрутка** для клавиатуры
+- **Оптимизированные отступы**
+
+### Планшетная версия
+
+- **Средний размер** клавиатуры
+- **Улучшенная читаемость** текста
+- **Оптимальное использование** пространства
+
+## 🔧 Разработка
+
+### Структура файлов
+
+- **main.js** - точка входа, инициализация
+- **virtual-keyboard.js** - логика виртуальной клавиатуры
+- **keyboard-layouts.js** - определения раскладок
+- **layout-translator.js** - алгоритм перевода
+
+### События
+
+```javascript
+// Слушаем изменения языка
+document.addEventListener('languageChanged', e => {
+  console.log('Language changed:', e.detail.language);
+});
+
+// Слушаем изменения темы
+document.addEventListener('themeChanged', e => {
+  console.log('Theme changed:', e.detail.theme);
+});
+```
+
+## 📋 Контрольный список
+
+### Базовая функциональность
+
+- [ ] Открыть приложение в браузере
+- [ ] Проверить ввод текста
+- [ ] Проверить перевод между раскладками
+- [ ] Проверить виртуальную клавиатуру
+- [ ] Проверить очистку текста
+
+### Интеграция с базовым шаблоном
+
+- [ ] Проверить переключение языков
+- [ ] Проверить переключение тем
+- [ ] Проверить адаптивность
+- [ ] Проверить accessibility
+
+### Для разработчиков
+
+- [ ] Изучить структуру файлов
+- [ ] Понять алгоритм перевода
+- [ ] Изучить API виртуальной клавиатуры
+- [ ] Познакомиться с системой раскладок
+
+## 🐛 Отладка
+
+### Частые проблемы
+
+1. **Не работает перевод** - проверьте определения раскладок
+2. **Не отображается клавиатура** - проверьте CSS стили
+3. **Не загружаются переводы** - проверьте пути к i18n файлам
+4. **Проблемы с темами** - проверьте импорты базовых стилей
+
+### Логирование
+
+```javascript
+// Включить подробное логирование
+localStorage.setItem('debug', 'true');
+```
+
+## 🤝 Вклад в проект
+
+1. Форкните репозиторий
+2. Создайте ветку для новой функции
+3. Добавьте тесты для новой функциональности
+4. Создайте Pull Request
+
+## 📄 Лицензия
+
+MIT License - см. файл LICENSE для деталей.
+
+## 🆘 Поддержка
+
+Если у вас есть вопросы или проблемы:
+
+1. Проверьте раздел "Контрольный список"
+2. Изучите раздел "Отладка"
+3. Создайте Issue в репозитории
+
+---
+
+**Создано с ❤️ для упрощения работы с разными раскладками клавиатуры**
+
+## EN
+
 # Keyboard Layout Translator
 
 A powerful web application that translates keyboard input between different keyboard layouts in real-time. Built using the [i18n Layout Template](../i18n-layout-template/), this app provides visual feedback through an interactive virtual keyboard and supports multiple keyboard skins.

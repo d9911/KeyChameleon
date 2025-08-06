@@ -135,8 +135,8 @@ class KeyboardTranslatorApp {
       charactersTyped: document.getElementById('charactersTyped'),
       wordsTranslated: document.getElementById('wordsTranslated'),
       keysPressed: document.getElementById('keysPressed'),
-      languageSelect: document.getElementById('languageSelect'),
-      themeToggle: document.getElementById('themeToggle'),
+      languageSelect: document.getElementById('language-select'),
+      themeToggle: document.getElementById('theme-toggle'),
     };
   }
 
@@ -777,7 +777,7 @@ class KeyboardTranslatorApp {
       footer_about: 'About This Project',
       footer_description: 'A keyboard layout translator built with the i18n Layout Template.',
       footer_author: 'Author',
-      footer_built_by: 'Built by Kilo Code',
+      footer_built_by: 'Built by Denis Gu',
       footer_contact: 'Contact',
       footer_links: 'Links',
       footer_reviews: 'Reviews',
