@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gear Animation Demo - KeyChameleon</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .demo-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .gear-demo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .gear-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .gear-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .gear-container {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .gear-container svg {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .gear-container svg path {
+            fill: white;
+            stroke: white;
+        }
+        
+        .gear-item h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #fff;
+        }
+        
+        .gear-item p {
+            margin: 0;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .info {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .warning {
+            background: rgba(255, 193, 7, 0.2);
+            border-left-color: #FFC107;
+        }
+        
+        .code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        h2 {
+            color: #fff;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+        }
+    </style>
+    <script src="../img/gear/Animations/animations.js"></script>
+</head>
+<body>
+    <h1>⚙️ Gear Animation Demo</h1>
+    
+    <div class="demo-container">
+        <h2>🎯 Анимированные шестеренки</h2>
+        <p>Демонстрация профессиональной SVG анимации, используемой в игровом режиме KeyChameleon</p>
+        
+        <div class="gear-demo">
+            <div class="gear-item">
+                <div class="gear-container">
+                    <div id="gear1"></div>
+                </div>
+                <h3>Обычная скорость</h3>
+                <p>Стандартная анимация</p>
+            </div>
+            
+            <div class="gear-item">
+                <div class="gear-container">
+                    <div id="gear2"></div>
+                </div>
+                <h3>Быстрая скорость</h3>
+                <p>Hover эффект (3x быстрее)</p>
+            </div>
+            
+            <div class="gear-item">
+                <div class="gear-container">
+                    <div id="gear3"></div>
+                </div>
+                <h3>Интерактивная</h3>
+                <p>Управляемая кнопками</p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn" onclick="playGear3()">▶️ Play</button>
+            <button class="btn" onclick="pauseGear3()">⏸️ Pause</button>
+            <button class="btn" onclick="resumeGear3()">▶️ Resume</button>
+            <button class="btn" onclick="stopGear3()">⏹️ Stop</button>
+        </div>
+    </div>
+    
+    <div class="demo-container">
+        <h2>🔧 Техническая информация</h2>
+        
+        <div class="info">
+            <h3>✨ Особенности анимации:</h3>
+            <ul>
+                <li><strong>SVG Path Animation</strong> - плавное рисование контуров</li>
+                <li><strong>Циклическая анимация</strong> - бесконечное повторение</li>
+                <li><strong>Интерактивность</strong> - изменение скорости при hover</li>
+                <li><strong>Профессиональное качество</strong> - от OnlineWebFonts.com</li>
+            </ul>
+        </div>
+        
+        <div class="info warning">
+            <h3>⚡ Производительность:</h3>
+            <ul>
+                <li>Использует requestAnimationFrame для плавности</li>
+                <li>Оптимизировано для всех современных браузеров</li>
+                <li>Минимальное влияние на производительность</li>
+                <li>Автоматическое управление памятью</li>
+            </ul>
+        </div>
+        
+        <h3>📝 Код инициализации:</h3>
+        <div class="code">
+// Инициализация анимации
+const gearAnimation = OnlineWebFonts_Com({
+    Id: '#gearContainer',
+    Data: window.__Animations['524071'],
+    Complete: () => {
+        // Перезапуск анимации для цикла
+        setTimeout(() => gearAnimation.Play(), 100);
+    }
+});
+
+// Запуск анимации
+gearAnimation.Play();
+        </div>
+    </div>
+    
+    <div class="demo-container">
+        <h2>🎮 Интеграция в KeyChameleon</h2>
+        <p>Эта анимация используется в игровом режиме KeyChameleon для кнопки настроек:</p>
+        
+        <div class="info">
+            <ul>
+                <li><strong>Расположение:</strong> Слева от кнопки "Copy" в секции вывода</li>
+                <li><strong>Поведение:</strong> Постоянная анимация с ускорением при hover</li>
+                <li><strong>Функция:</strong> Открытие попапа настроек игрового режима</li>
+                <li><strong>Адаптивность:</strong> Автоматическая смена цветов в темной/светлой теме</li>
+            </ul>
+        </div>
+        
+        <p style="text-align: center; margin-top: 30px;">
+            <a href="index.html" class="btn" style="text-decoration: none; display: inline-block;">
+                🚀 Открыть KeyChameleon
+            </a>
+        </p>
+    </div>
+
+    <script>
+        let gear1, gear2, gear3;
+        
+        window.onload = function() {
+            // Инициализация обычной анимации
+            gear1 = OnlineWebFonts_Com({
+                Id: '#gear1',
+                Data: window.__Animations['524071'],
+                Complete: () => {
+                    setTimeout(() => gear1.Play(), 100);
+                }
+            });
+            gear1.Play();
+            
+            // Инициализация быстрой анимации
+            const fastData = JSON.parse(JSON.stringify(window.__Animations['524071']));
+            fastData.Line.forEach(line => {
+                line.Duration = Math.max(line.Duration * 0.3, 100);
+            });
+            
+            gear2 = OnlineWebFonts_Com({
+                Id: '#gear2',
+                Data: fastData,
+                Complete: () => {
+                    setTimeout(() => gear2.Play(), 50);
+                }
+            });
+            gear2.Play();
+            
+            // Инициализация управляемой анимации
+            gear3 = OnlineWebFonts_Com({
+                Id: '#gear3',
+                Data: window.__Animations['524071']
+            });
+        };
+        
+        function playGear3() {
+            gear3.Play();
+        }
+        
+        function pauseGear3() {
+            gear3.Pause();
+        }
+        
+        function resumeGear3() {
+            gear3.Resume();
+        }
+        
+        function stopGear3() {
+            gear3.Stop();
+        }
+    </script>
+</body>
+</html>

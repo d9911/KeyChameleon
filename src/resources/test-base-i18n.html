@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Base i18n</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .info { color: #17a2b8; }
+        .log {
+            font-family: monospace;
+            font-size: 12px;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+    
+    <!-- Load ONLY base i18n system -->
+    <script src="../../../i18n-layout-template/src/script/core/utils.js"></script>
+    <script src="../../../i18n-layout-template/src/script/core/i18n.js"></script>
+</head>
+<body>
+    <h1>🌐 Test Base i18n System</h1>
+    
+    <div class="test-section">
+        <h2>📋 Base i18n Test</h2>
+        <p>This tests ONLY the base i18n system from i18n-layout-template</p>
+        
+        <button onclick="testBaseI18n()">🚀 Test Base i18n</button>
+        <button onclick="testTranslation('en')">🇺🇸 Test English</button>
+        <button onclick="testTranslation('es')">🇪🇸 Test Spanish</button>
+        <button onclick="testTranslation('ru')">🇷🇺 Test Russian</button>
+        
+        <div id="results"></div>
+    </div>
+
+    <script>
+        function log(message, type = 'info') {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `log ${type}`;
+            div.innerHTML = `${new Date().toLocaleTimeString()}: ${message}`;
+            results.appendChild(div);
+            console.log(message);
+        }
+
+        function testBaseI18n() {
+            log('🔄 Testing base i18n system...', 'info');
+            
+            // Check if base classes exist
+            log(`I18nManager class: ${typeof I18nManager}`, 'info');
+            log(`window.i18nManager: ${typeof window.i18nManager}`, 'info');
+            
+            if (window.i18nManager) {
+                log('✅ Base i18nManager exists', 'success');
+                
+                // Check properties
+                log(`Current language: ${window.i18nManager.currentLanguage}`, 'info');
+                log(`Supported languages: ${window.i18nManager.supportedLanguages}`, 'info');
+                log(`Translations loaded: ${Object.keys(window.i18nManager.translations)}`, 'info');
+                
+                // Check methods
+                log(`getCurrentLanguage method: ${typeof window.i18nManager.getCurrentLanguage}`, 'info');
+                log(`t method: ${typeof window.i18nManager.t}`, 'info');
+                log(`setLanguage method: ${typeof window.i18nManager.setLanguage}`, 'info');
+                
+                // Test translation
+                if (window.i18nManager.translations.en) {
+                    const testKey = 'app_title';
+                    const translation = window.i18nManager.t(testKey);
+                    log(`Translation test (${testKey}): "${translation}"`, translation === testKey ? 'error' : 'success');
+                } else {
+                    log('❌ No English translations loaded', 'error');
+                }
+                
+            } else {
+                log('❌ Base i18nManager not found', 'error');
+            }
+        }
+        
+        function testTranslation(lang) {
+            if (!window.i18nManager) {
+                log('❌ i18nManager not available', 'error');
+                return;
+            }
+            
+            log(`🔄 Testing ${lang} translations...`, 'info');
+            
+            // Check if translations exist
+            if (window.i18nManager.translations[lang]) {
+                const translations = window.i18nManager.translations[lang];
+                log(`✅ ${lang} translations loaded (${Object.keys(translations).length} keys)`, 'success');
+                
+                // Test some common keys
+                const testKeys = ['app_title', 'app_description', 'input_label', 'output_label'];
+                for (const key of testKeys) {
+                    const value = translations[key];
+                    if (value) {
+                        log(`  ${key}: "${value}"`, 'success');
+                    } else {
+                        log(`  ${key}: NOT_FOUND`, 'error');
+                    }
+                }
+                
+                // Test translation method
+                const oldLang = window.i18nManager.currentLanguage;
+                window.i18nManager.currentLanguage = lang;
+                const testTranslation = window.i18nManager.t('app_title');
+                window.i18nManager.currentLanguage = oldLang;
+                
+                log(`Translation method test: "${testTranslation}"`, testTranslation === 'app_title' ? 'error' : 'success');
+                
+            } else {
+                log(`❌ ${lang} translations not loaded`, 'error');
+            }
+        }
+        
+        // Auto-test when page loads
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                log('🚀 Page loaded, running auto-test...', 'info');
+                testBaseI18n();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

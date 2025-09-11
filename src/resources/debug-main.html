@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Main App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .debug-info {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .warning { color: #ffc107; }
+        .info { color: #17a2b8; }
+    </style>
+    
+    <!-- Load scripts exactly like in main app -->
+    <script src="../i18n-layout-template/src/script/core/utils.js"></script>
+    <script src="../i18n-layout-template/src/script/core/i18n.js"></script>
+    <script src="../i18n-layout-template/src/script/core/theme.js"></script>
+    <script src="../i18n-layout-template/src/script/core/responsive.js"></script>
+    <script src="src/img/gear/Animations/animations.js"></script>
+    <script src="src/script/translator/keyboard-layouts.js"></script>
+    <script src="src/script/translator/virtual-keyboard.js"></script>
+    <script src="src/script/translator/layout-translator.js"></script>
+    <script src="src/script/translator/game-mode.js"></script>
+</head>
+<body>
+    <h1>🔍 Debug Main App</h1>
+    <div id="debug" class="debug-info">Loading...</div>
+
+    <script>
+        function log(message, type = 'info') {
+            const debug = document.getElementById('debug');
+            const span = document.createElement('span');
+            span.className = type;
+            span.textContent = `${new Date().toLocaleTimeString()}: ${message}`;
+            debug.appendChild(span);
+            debug.appendChild(document.createElement('br'));
+            console.log(message);
+        }
+
+        // Test manual initialization
+        document.addEventListener('DOMContentLoaded', async function() {
+            log('DOM loaded, starting debug...', 'info');
+            
+            // Check if classes are available
+            log(`I18nManager: ${typeof I18nManager}`, 'info');
+            log(`ThemeManager: ${typeof ThemeManager}`, 'info');
+            log(`GameModeManager: ${typeof GameModeManager}`, 'info');
+            
+            // Check global instances
+            log(`window.i18nManager: ${typeof window.i18nManager}`, 'info');
+            log(`window.themeManager: ${typeof window.themeManager}`, 'info');
+            
+            // Try to create i18n manager manually
+            try {
+                const i18n = new I18nManager();
+                log('✅ I18nManager created successfully', 'success');
+                
+                // Override loadTranslation
+                i18n.loadTranslation = async function(lang) {
+                    try {
+                        log(`Loading ${lang} translations...`, 'info');
+                        const response = await fetch(`src/i18n/${lang}.json`);
+                        if (!response.ok) {
+                            throw new Error(`HTTP ${response.status}`);
+                        }
+                        
+                        const translations = await response.json();
+                        this.translations = this.translations || {};
+                        this.translations[lang] = translations;
+                        
+                        log(`✅ Loaded ${lang} with ${Object.keys(translations).length} keys`, 'success');
+                        return translations;
+                    } catch (error) {
+                        log(`❌ Failed to load ${lang}: ${error.message}`, 'error');
+                        throw error;
+                    }
+                };
+                
+                // Test loading English
+                await i18n.loadTranslation('en');
+                
+                // Test translation
+                i18n.currentLanguage = 'en';
+                const testTranslation = i18n.t('app_title');
+                log(`Translation test: ${testTranslation}`, testTranslation === 'app_title' ? 'error' : 'success');
+                
+                // Make it global
+                window.i18nManager = i18n;
+                log('✅ i18nManager set globally', 'success');
+                
+            } catch (error) {
+                log(`❌ Failed to create i18nManager: ${error.message}`, 'error');
+            }
+            
+            log('Debug completed', 'info');
+        });
+    </script>
+</body>
+</html>

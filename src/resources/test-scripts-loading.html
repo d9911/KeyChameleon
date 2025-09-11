@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scripts Loading Test - KeyChameleon</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .test-result {
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            border-left: 4px solid #007bff;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Scripts Loading Test</h1>
+    
+    <div class="test-section">
+        <h2>📋 Проверка загрузки скриптов</h2>
+        <p>Этот тест проверяет, что все скрипты загружены правильно и многоязычность работает.</p>
+        
+        <button onclick="runTests()">🚀 Запустить тесты</button>
+        <button onclick="testI18n()">🌐 Тест многоязычности</button>
+        <button onclick="testGameMode()">🎮 Тест игрового режима</button>
+        
+        <div id="testResults"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>🔧 Ожидаемые результаты</h2>
+        <div class="info">
+            <h3>✅ Должны быть загружены:</h3>
+            <ul>
+                <li><strong>window.i18n</strong> - система интернационализации</li>
+                <li><strong>window.theme</strong> - система тем</li>
+                <li><strong>window.OnlineWebFonts_Com</strong> - анимация шестеренки</li>
+                <li><strong>window.GameModeManager</strong> - игровой режим</li>
+                <li><strong>window.keyboardTranslatorApp</strong> - основное приложение</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>🐛 Отладочная информация</h2>
+        <div class="test-result" id="debugInfo">
+            Нажмите "Запустить тесты" для получения отладочной информации
+        </div>
+    </div>
+
+    <script>
+        function runTests() {
+            const results = document.getElementById('testResults');
+            const debug = document.getElementById('debugInfo');
+            let html = '<h3>📊 Результаты тестов:</h3>';
+            let debugHtml = '<h4>🔍 Отладочная информация:</h4>';
+            
+            // Test 1: i18n system
+            if (typeof window.i18nManager !== 'undefined') {
+                html += '<div class="success">✅ i18n система загружена</div>';
+                debugHtml += `<p><strong>i18nManager:</strong> ${typeof window.i18nManager}</p>`;
+            } else {
+                html += '<div class="error">❌ i18n система НЕ загружена</div>';
+                debugHtml += `<p><strong>i18nManager:</strong> undefined</p>`;
+            }
+
+            // Test 2: Theme system
+            if (typeof window.themeManager !== 'undefined') {
+                html += '<div class="success">✅ Система тем загружена</div>';
+                debugHtml += `<p><strong>themeManager:</strong> ${typeof window.themeManager}</p>`;
+            } else {
+                html += '<div class="error">❌ Система тем НЕ загружена</div>';
+                debugHtml += `<p><strong>themeManager:</strong> undefined</p>`;
+            }
+            
+            // Test 3: Gear animation
+            if (typeof window.OnlineWebFonts_Com !== 'undefined') {
+                html += '<div class="success">✅ Анимация шестеренки загружена</div>';
+                debugHtml += `<p><strong>OnlineWebFonts_Com:</strong> ${typeof window.OnlineWebFonts_Com}</p>`;
+            } else {
+                html += '<div class="error">❌ Анимация шестеренки НЕ загружена</div>';
+                debugHtml += `<p><strong>OnlineWebFonts_Com:</strong> undefined</p>`;
+            }
+            
+            // Test 4: Game Mode Manager
+            if (typeof window.GameModeManager !== 'undefined') {
+                html += '<div class="success">✅ GameModeManager загружен</div>';
+                debugHtml += `<p><strong>GameModeManager:</strong> ${typeof window.GameModeManager}</p>`;
+            } else {
+                html += '<div class="error">❌ GameModeManager НЕ загружен</div>';
+                debugHtml += `<p><strong>GameModeManager:</strong> undefined</p>`;
+            }
+            
+            // Test 5: Main app
+            if (typeof window.keyboardTranslatorApp !== 'undefined') {
+                html += '<div class="success">✅ Основное приложение загружено</div>';
+                debugHtml += `<p><strong>keyboardTranslatorApp:</strong> ${typeof window.keyboardTranslatorApp}</p>`;
+            } else {
+                html += '<div class="error">❌ Основное приложение НЕ загружено</div>';
+                debugHtml += `<p><strong>keyboardTranslatorApp:</strong> undefined</p>`;
+            }
+            
+            // Test 6: Animation data
+            if (typeof window.__Animations !== 'undefined') {
+                html += '<div class="success">✅ Данные анимации загружены</div>';
+                debugHtml += `<p><strong>__Animations:</strong> ${typeof window.__Animations}</p>`;
+            } else {
+                html += '<div class="error">❌ Данные анимации НЕ загружены</div>';
+                debugHtml += `<p><strong>__Animations:</strong> undefined</p>`;
+            }
+            
+            results.innerHTML = html;
+            debug.innerHTML = debugHtml;
+        }
+        
+        function testI18n() {
+            const results = document.getElementById('testResults');
+            let html = '<h3>🌐 Тест многоязычности:</h3>';
+
+            if (typeof window.i18nManager !== 'undefined') {
+                try {
+                    // Test language switching
+                    const currentLang = window.i18nManager.getCurrentLanguage();
+                    html += `<div class="info">Текущий язык: ${currentLang}</div>`;
+
+                    // Test translation
+                    const testKey = 'app_title';
+                    const translation = window.i18nManager.t(testKey);
+                    html += `<div class="info">Перевод "${testKey}": ${translation}</div>`;
+
+                    if (translation && translation !== testKey) {
+                        html += '<div class="success">✅ Многоязычность работает</div>';
+                    } else {
+                        html += '<div class="error">❌ Переводы не найдены</div>';
+                    }
+                } catch (error) {
+                    html += `<div class="error">❌ Ошибка i18n: ${error.message}</div>`;
+                }
+            } else {
+                html += '<div class="error">❌ i18n система не загружена</div>';
+            }
+
+            results.innerHTML = html;
+        }
+        
+        function testGameMode() {
+            const results = document.getElementById('testResults');
+            let html = '<h3>🎮 Тест игрового режима:</h3>';
+            
+            if (typeof window.keyboardTranslatorApp !== 'undefined' && 
+                window.keyboardTranslatorApp.gameModeManager) {
+                try {
+                    const gameMode = window.keyboardTranslatorApp.gameModeManager;
+                    html += '<div class="success">✅ Игровой режим инициализирован</div>';
+                    
+                    const isActive = gameMode.isActive();
+                    html += `<div class="info">Активен: ${isActive}</div>`;
+                    
+                    const stats = gameMode.getStats();
+                    html += `<div class="info">Статистика: ${JSON.stringify(stats, null, 2)}</div>`;
+                    
+                } catch (error) {
+                    html += `<div class="error">❌ Ошибка игрового режима: ${error.message}</div>`;
+                }
+            } else {
+                html += '<div class="error">❌ Игровой режим не инициализирован</div>';
+            }
+            
+            results.innerHTML = html;
+        }
+        
+        // Auto-run tests when page loads
+        window.addEventListener('load', function() {
+            setTimeout(runTests, 1000); // Wait 1 second for all scripts to load
+        });
+    </script>
+</body>
+</html>

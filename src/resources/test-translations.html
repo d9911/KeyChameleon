@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Translations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .translation-test {
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+    
+    <!-- Load scripts in correct order -->
+    <script src="../../../i18n-layout-template/src/script/core/utils.js"></script>
+    <script src="../../../i18n-layout-template/src/script/core/i18n.js"></script>
+</head>
+<body>
+    <h1>🌐 Test Translations</h1>
+    
+    <div class="test-section">
+        <h2>📋 Translation Test</h2>
+        <button onclick="testTranslations()">🚀 Test Translations</button>
+        <button onclick="loadTranslation('en')">🇺🇸 Load English</button>
+        <button onclick="loadTranslation('es')">🇪🇸 Load Spanish</button>
+        <button onclick="loadTranslation('ru')">🇷🇺 Load Russian</button>
+        
+        <div id="results"></div>
+    </div>
+
+    <script>
+        let i18nManager;
+        
+        window.addEventListener('load', function() {
+            // Initialize i18n manager
+            if (typeof I18nManager !== 'undefined') {
+                i18nManager = new I18nManager();
+                
+                // Override loadTranslation to use KeyChameleon translations
+                i18nManager.loadTranslation = async function(lang) {
+                    try {
+                        const response = await fetch(`src/i18n/${lang}.json`);
+                        if (!response.ok) {
+                            throw new Error(`Failed to load ${lang}.json: ${response.status}`);
+                        }
+                        
+                        const translations = await response.json();
+                        this.translations[lang] = translations;
+                        
+                        console.log(`Loaded translations for ${lang}:`, translations);
+                        return translations;
+                    } catch (error) {
+                        console.error(`Failed to load translations for ${lang}:`, error);
+                        throw error;
+                    }
+                };
+                
+                log('✅ I18nManager initialized', 'success');
+            } else {
+                log('❌ I18nManager not available', 'error');
+            }
+        });
+        
+        function log(message, type = 'info') {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = type;
+            div.innerHTML = message;
+            results.appendChild(div);
+            console.log(message);
+        }
+        
+        async function loadTranslation(lang) {
+            if (!i18nManager) {
+                log('❌ i18nManager not initialized', 'error');
+                return;
+            }
+            
+            try {
+                log(`🔄 Loading ${lang} translations...`, 'info');
+                const translations = await i18nManager.loadTranslation(lang);
+                log(`✅ Loaded ${lang} translations successfully`, 'success');
+                
+                // Test some translations
+                const testKeys = ['app_title', 'app_description', 'input_label', 'output_label'];
+                let html = `<div class="translation-test"><h4>${lang.toUpperCase()} Translations:</h4>`;
+                
+                for (const key of testKeys) {
+                    const translation = translations[key] || 'NOT_FOUND';
+                    html += `<p><strong>${key}:</strong> ${translation}</p>`;
+                }
+                html += '</div>';
+                
+                log(html, 'info');
+                
+            } catch (error) {
+                log(`❌ Failed to load ${lang}: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testTranslations() {
+            log('🔄 Starting translation test...', 'info');
+            
+            if (!i18nManager) {
+                log('❌ i18nManager not available', 'error');
+                return;
+            }
+            
+            // Test loading all languages
+            const languages = ['en', 'es', 'ru'];
+            
+            for (const lang of languages) {
+                await loadTranslation(lang);
+            }
+            
+            // Test translation function
+            if (i18nManager.translations && i18nManager.translations.en) {
+                i18nManager.currentLanguage = 'en';
+                const testTranslation = i18nManager.t('app_title');
+                log(`🧪 Test translation (app_title): ${testTranslation}`, 'info');
+                
+                if (testTranslation && testTranslation !== 'app_title') {
+                    log('✅ Translation function works!', 'success');
+                } else {
+                    log('❌ Translation function returns key instead of translation', 'error');
+                }
+            }
+            
+            log('✅ Translation test completed', 'success');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Test</title>
+    
+    <!-- Load only base scripts -->
+    <script src="../i18n-layout-template/src/script/core/utils.js"></script>
+    <script src="../i18n-layout-template/src/script/core/i18n.js"></script>
+    <script src="../i18n-layout-template/src/script/core/theme.js"></script>
+</head>
+<body>
+    <h1>Simple Test</h1>
+    <div id="result"></div>
+    
+    <script>
+        window.addEventListener('load', function() {
+            const result = document.getElementById('result');
+            let html = '<h2>Test Results:</h2>';
+            
+            // Check if scripts loaded
+            html += `<p>window.I18nManager: ${typeof window.I18nManager}</p>`;
+            html += `<p>window.ThemeManager: ${typeof window.ThemeManager}</p>`;
+            html += `<p>window.i18nManager: ${typeof window.i18nManager}</p>`;
+            html += `<p>window.themeManager: ${typeof window.themeManager}</p>`;
+            
+            // Try to create instances
+            try {
+                if (typeof window.I18nManager !== 'undefined') {
+                    const i18n = new I18nManager();
+                    html += '<p style="color: green;">✅ I18nManager can be instantiated</p>';
+                    
+                    // Try to initialize
+                    i18n.init().then(() => {
+                        html += '<p style="color: green;">✅ I18nManager initialized</p>';
+                        result.innerHTML = html;
+                    }).catch(error => {
+                        html += `<p style="color: red;">❌ I18nManager init failed: ${error}</p>`;
+                        result.innerHTML = html;
+                    });
+                } else {
+                    html += '<p style="color: red;">❌ I18nManager not available</p>';
+                }
+            } catch (error) {
+                html += `<p style="color: red;">❌ Error: ${error}</p>`;
+            }
+            
+            result.innerHTML = html;
+        });
+    </script>
+</body>
+</html>

@@ -36,6 +36,19 @@
   "words_translated": "Words Translated",
   "keys_pressed": "Keys Pressed",
 
+  "game_mode_settings": "Game Mode Settings",
+  "game_mode_toggle": "Game Mode",
+  "speed_tracking": "Speed Tracking",
+  "error_tracking": "Error Tracking",
+  "accuracy_tracking": "Accuracy Tracking",
+  "time_tracking": "Time Tracking",
+  "typing_speed": "Typing Speed",
+  "errors_count": "Errors",
+  "accuracy_percent": "Accuracy",
+  "session_time": "Session Time",
+  "wpm": "WPM",
+  "cpm": "CPM",
+
   "footer_about": "About This Project",
   "footer_description": "A keyboard layout translator built with the i18n Layout Template. Learn and practice different keyboard layouts with real-time visual feedback.",
 

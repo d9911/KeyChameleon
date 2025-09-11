@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Script Loading</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .log {
+            background: white;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 4px solid #007bff;
+            font-family: monospace;
+        }
+        .error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        .success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Debug Script Loading</h1>
+    <div id="logs"></div>
+
+    <script>
+        function log(message, type = 'info') {
+            const logs = document.getElementById('logs');
+            const div = document.createElement('div');
+            div.className = `log ${type}`;
+            div.textContent = `${new Date().toLocaleTimeString()}: ${message}`;
+            logs.appendChild(div);
+            console.log(message);
+        }
+
+        function loadScript(src, name) {
+            return new Promise((resolve, reject) => {
+                log(`Загружаем ${name}: ${src}`);
+                
+                const script = document.createElement('script');
+                script.src = src;
+                script.defer = true;
+                
+                script.onload = () => {
+                    log(`✅ ${name} загружен успешно`, 'success');
+                    resolve();
+                };
+                
+                script.onerror = (error) => {
+                    log(`❌ Ошибка загрузки ${name}: ${error}`, 'error');
+                    reject(error);
+                };
+                
+                document.head.appendChild(script);
+            });
+        }
+
+        async function testLoading() {
+            log('Начинаем тестирование загрузки скриптов...');
+            
+            try {
+                // Test 1: Utils
+                await loadScript('../../../i18n-layout-template/src/script/core/utils.js', 'Utils');
+
+                // Test 2: i18n
+                await loadScript('../../../i18n-layout-template/src/script/core/i18n.js', 'i18n');
+
+                // Test 3: Theme
+                await loadScript('../../../i18n-layout-template/src/script/core/theme.js', 'Theme');
+
+                // Test 4: Responsive
+                await loadScript('../../../i18n-layout-template/src/script/core/responsive.js', 'Responsive');
+
+                // Test 5: Gear animation
+                await loadScript('../img/gear/Animations/animations.js', 'Gear Animation');
+
+                // Test 6: Game mode
+                await loadScript('../script/translator/game-mode.js', 'Game Mode');
+                
+                log('Все скрипты загружены, проверяем глобальные переменные...');
+                
+                setTimeout(() => {
+                    // Check global variables
+                    log(`window.i18nManager: ${typeof window.i18nManager}`);
+                    log(`window.themeManager: ${typeof window.themeManager}`);
+                    log(`window.OnlineWebFonts_Com: ${typeof window.OnlineWebFonts_Com}`);
+                    log(`window.GameModeManager: ${typeof window.GameModeManager}`);
+                    log(`window.__Animations: ${typeof window.__Animations}`);
+                    
+                    if (window.i18nManager) {
+                        log('✅ i18n система работает', 'success');
+                        try {
+                            const lang = window.i18nManager.getCurrentLanguage();
+                            log(`Текущий язык: ${lang}`, 'success');
+                        } catch (e) {
+                            log(`Ошибка i18n: ${e.message}`, 'error');
+                        }
+                    } else {
+                        log('❌ i18n система не работает', 'error');
+                    }
+                }, 1000);
+                
+            } catch (error) {
+                log(`Критическая ошибка: ${error}`, 'error');
+            }
+        }
+
+        // Start testing
+        testLoading();
+    </script>
+</body>
+</html>

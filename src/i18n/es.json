@@ -36,6 +36,19 @@
   "words_translated": "Palabras Traducidas",
   "keys_pressed": "Teclas Presionadas",
 
+  "game_mode_settings": "Configuración del Modo de Juego",
+  "game_mode_toggle": "Modo de Juego",
+  "speed_tracking": "Seguimiento de Velocidad",
+  "error_tracking": "Seguimiento de Errores",
+  "accuracy_tracking": "Seguimiento de Precisión",
+  "time_tracking": "Seguimiento de Tiempo",
+  "typing_speed": "Velocidad de Escritura",
+  "errors_count": "Errores",
+  "accuracy_percent": "Precisión",
+  "session_time": "Tiempo de Sesión",
+  "wpm": "PPM",
+  "cpm": "CPM",
+
   "footer_about": "Acerca de Este Proyecto",
   "footer_description": "Un traductor de distribución de teclado construido con la Plantilla de Diseño i18n. Aprende y practica diferentes distribuciones de teclado con retroalimentación visual en tiempo real.",
 
