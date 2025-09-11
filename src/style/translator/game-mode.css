@@ -1,0 +1,301 @@
+/* Game Mode Styles */
+
+/* Game Mode Button */
+.game-mode-btn {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-2);
+  margin-right: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gear-animation-container {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gear-animation-container svg {
+  width: 100%;
+  height: 100%;
+}
+
+.gear-animation-container svg path {
+  fill: var(--text-primary);
+  stroke: var(--text-primary);
+  transition: all var(--transition-normal);
+}
+
+/* Hover effect for color change */
+.game-mode-btn:hover .gear-animation-container svg path {
+  fill: var(--primary-color);
+  stroke: var(--primary-color);
+}
+
+/* Dark theme adjustments */
+[data-theme='dark'] .gear-animation-container svg path {
+  fill: var(--text-primary);
+  stroke: var(--text-primary);
+}
+
+[data-theme='dark'] .game-mode-btn:hover .gear-animation-container svg path {
+  fill: var(--accent-color);
+  stroke: var(--accent-color);
+}
+
+/* Game Mode Statistics */
+.game-mode-stats {
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+  border-radius: var(--radius-2xl);
+  background: var(--glass-bg);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-4);
+}
+
+.stat-card {
+  text-align: center;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: all var(--transition-normal);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.stat-value {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--primary-color);
+  margin-bottom: var(--space-1);
+  font-family: var(--font-family-mono);
+}
+
+.stat-label {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Game Mode Popup */
+.game-mode-popup {
+  position: fixed;
+  z-index: 1000;
+  background: var(--glass-bg);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-xl);
+  min-width: 280px;
+  max-width: 320px;
+  opacity: 0;
+  transform: scale(0.9) translateY(-10px);
+  transition: all var(--transition-normal);
+  pointer-events: none;
+}
+
+.game-mode-popup.show {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: all;
+}
+
+.popup-content {
+  padding: 0;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.popup-header {
+  padding: var(--space-4);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.popup-header h4 {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+}
+
+.popup-body {
+  padding: var(--space-4);
+}
+
+.setting-item {
+  margin-bottom: var(--space-3);
+}
+
+.setting-item:last-child {
+  margin-bottom: 0;
+}
+
+.setting-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: all var(--transition-normal);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+}
+
+.setting-label:hover {
+  background: var(--bg-secondary);
+}
+
+.setting-checkbox {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkbox-custom {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  margin-right: var(--space-3);
+  position: relative;
+  transition: all var(--transition-normal);
+  background: var(--bg-primary);
+  flex-shrink: 0;
+}
+
+.setting-checkbox:checked + .checkbox-custom {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.setting-checkbox:checked + .checkbox-custom::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.setting-text {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  font-weight: var(--font-medium);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+  
+  .stat-card {
+    padding: var(--space-3);
+  }
+  
+  .stat-value {
+    font-size: var(--text-xl);
+  }
+  
+  .game-mode-popup {
+    min-width: 260px;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  
+  .game-mode-stats {
+    padding: var(--space-3);
+  }
+  
+  .stat-card {
+    padding: var(--space-2);
+  }
+  
+  .stat-value {
+    font-size: var(--text-lg);
+  }
+  
+  .game-mode-popup {
+    min-width: 240px;
+    max-width: 280px;
+  }
+  
+  .popup-body {
+    padding: var(--space-3);
+  }
+}
+
+/* Dark theme adjustments */
+[data-theme='dark'] .stat-value {
+  color: var(--accent-color);
+}
+
+[data-theme='dark'] .checkbox-custom {
+  background: var(--bg-tertiary);
+  border-color: var(--border-secondary);
+}
+
+[data-theme='dark'] .setting-checkbox:checked + .checkbox-custom {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+/* Animation for showing/hiding stats */
+.game-mode-stats {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus styles for accessibility */
+.setting-label:focus-within {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.game-mode-btn:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}

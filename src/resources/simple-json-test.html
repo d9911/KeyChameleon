@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple JSON Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .info { color: #17a2b8; }
+        .warning { color: #ffc107; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        #results {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid #007bff;
+        }
+        .translation-test {
+            background: #e9ecef;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Simple JSON Test</h1>
+    
+    <div class="test-section">
+        <h2>📋 JSON File Test</h2>
+        <p>This simple test verifies that JSON translation files are accessible and contain the expected data.</p>
+        
+        <button onclick="testJSONFiles()">🚀 Test JSON Files</button>
+        <button onclick="testMainScript()">🔧 Test Main Script</button>
+        <button onclick="clearResults()">🧹 Clear Results</button>
+        
+        <div id="results"></div>
+    </div>
+
+    <script>
+        const results = document.getElementById('results');
+        
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = type;
+            div.innerHTML = `[${new Date().toLocaleTimeString()}] ${message}`;
+            results.appendChild(div);
+            console.log(message);
+        }
+        
+        function clearResults() {
+            results.innerHTML = '';
+        }
+        
+        async function testJSONFiles() {
+            log('🔄 Testing JSON file accessibility...', 'info');
+            
+            const languages = ['en', 'es', 'ru'];
+            
+            for (const lang of languages) {
+                try {
+                    log(`🔄 Testing ${lang}.json...`, 'info');
+                    
+                    const response = await fetch(`../i18n/${lang}.json`);
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    
+                    const translations = await response.json();
+                    log(`✅ ${lang}.json loaded successfully (${Object.keys(translations).length} keys)`, 'success');
+                    
+                    // Test some key translations
+                    const testKeys = ['app_title', 'app_description', 'input_label'];
+                    let html = `<div class="translation-test"><h4>${lang.toUpperCase()} Sample Translations:</h4>`;
+                    
+                    for (const key of testKeys) {
+                        const translation = translations[key] || 'NOT_FOUND';
+                        html += `<p><strong>${key}:</strong> ${translation}</p>`;
+                    }
+                    html += '</div>';
+                    
+                    log(html, 'info');
+                    
+                } catch (error) {
+                    log(`❌ Failed to load ${lang}.json: ${error.message}`, 'error');
+                }
+            }
+            
+            log('✅ JSON file test completed', 'success');
+        }
+        
+        async function testMainScript() {
+            log('🔄 Testing main script...', 'info');
+            
+            try {
+                // Test if we can access the main script file
+                const response = await fetch('../script/translator/main.js');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const scriptContent = await response.text();
+                log('✅ Main script file is accessible', 'success');
+                
+                // Check if the script contains the new method
+                if (scriptContent.includes('loadTranslationsFromJSON')) {
+                    log('✅ Script contains loadTranslationsFromJSON method', 'success');
+                } else {
+                    log('❌ Script does not contain loadTranslationsFromJSON method', 'error');
+                }
+                
+                // Check if the script contains old fallback method
+                if (scriptContent.includes('getTranslatorFallbackTranslations')) {
+                    log('❌ Script still contains old getTranslatorFallbackTranslations method', 'error');
+                } else {
+                    log('✅ Script does not contain old getTranslatorFallbackTranslations method', 'success');
+                }
+                
+                // Check if the script contains hardcoded translations
+                if (scriptContent.includes('"page_title": "Keyboard Layout Translator"')) {
+                    log('❌ Script still contains hardcoded translations', 'error');
+                } else {
+                    log('✅ Script does not contain hardcoded translations', 'success');
+                }
+                
+            } catch (error) {
+                log(`❌ Failed to test main script: ${error.message}`, 'error');
+            }
+        }
+        
+        // Auto-run JSON test on page load
+        window.addEventListener('load', () => {
+            log('🚀 Page loaded, ready to test', 'info');
+            log('💡 Click "Test JSON Files" to verify JSON accessibility', 'info');
+        });
+    </script>
+</body>
+</html>

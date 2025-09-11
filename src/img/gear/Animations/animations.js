@@ -1,12 +1,12 @@
-window.OnlineWebFonts_Animations =
-  window.OnlineWebFonts_Animations ||
+window.Gear_Anima =
+  window.Gear_Anima ||
   function (t) {
     return 'object' != typeof t
       ? this
       : {
           Config: {},
           Index: {
-            Key: 'www.onlinewebfonts.com',
+            Key: 'gear_anima',
             Id: null,
             Data: { Config: { Width: 3, Opacity: 1, StrokeDot: !0, Sequential: !0, Display: !0, Reverse: !1, Color: '#000000', Animate: 'Linear' } },
             Svg: {},
@@ -313,7 +313,7 @@ window.OnlineWebFonts_Animations =
 window.OnlineWebFonts_Com =
   window.OnlineWebFonts_Com ||
   function (t) {
-    return new OnlineWebFonts_Animations(t);
+    return new Gear_Anima(t);
   };
 if (typeof Object.assign != 'function') {
   Object.assign = function (e) {

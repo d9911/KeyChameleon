@@ -9,6 +9,7 @@ class KeyboardTranslatorApp {
     this.virtualKeyboard = null;
     this.layoutTranslator = null;
     this.i18nManager = null;
+    this.gameModeManager = null;
     this.isInitialized = false;
 
     // DOM elements
@@ -71,38 +72,91 @@ class KeyboardTranslatorApp {
    * Initialize core systems (template + i18n)
    */
   async initializeSystems() {
-    // Initialize i18n system with translator-specific translations
-    this.i18nManager = new I18nManager();
+    // Check if i18nManager already exists (from base template)
+    if (window.i18nManager) {
+      console.log('Using existing i18nManager from base template');
+      this.i18nManager = window.i18nManager;
 
-    // Override the translation loading to use translator translations
-    this.i18nManager.loadTranslation = async lang => {
-      try {
-        const response = await fetch(`src/i18n/${lang}.json`);
-        if (!response.ok) {
-          throw new Error(`Failed to load ${lang}.json: ${response.status}`);
-        }
+      // Replace base translations with KeyChameleon translations
+      await this.loadKeyChameleonTranslations();
 
-        const translations = await response.json();
-        this.i18nManager.translations[lang] = translations;
-
-        console.log(`Loaded translator translations for ${lang}`);
-      } catch (error) {
-        console.error(`Failed to load translator translations for ${lang}:`, error);
-
-        // Provide fallback translations
-        if (lang === this.i18nManager.fallbackLang) {
-          this.i18nManager.translations[lang] = this.getTranslatorFallbackTranslations();
-        }
+      // Add t method alias if it doesn't exist
+      if (!this.i18nManager.t && this.i18nManager.getTranslation) {
+        this.i18nManager.t = this.i18nManager.getTranslation.bind(this.i18nManager);
       }
-    };
 
-    // Initialize the template systems
+      // Force UI update after a short delay to ensure translations are loaded
+      setTimeout(() => {
+        if (this.i18nManager.updateContent) {
+          this.i18nManager.updateContent();
+          console.log('Forced UI update after KeyChameleon initialization');
+        }
+      }, 500);
+    } else {
+      console.log('Creating new i18nManager for KeyChameleon');
+      // Initialize i18n system with translator-specific translations
+      this.i18nManager = new I18nManager();
+
+      // Override the translation loading to use translator translations from JSON files
+      this.i18nManager.loadTranslation = async lang => {
+        try {
+          const translations = await this.loadTranslationsFromJSON(lang);
+          this.i18nManager.translations[lang] = translations;
+          console.log(`✅ Loaded translator translations for ${lang} from JSON`);
+        } catch (error) {
+          console.error(`❌ Failed to load translator translations for ${lang}:`, error);
+          console.warn(`⚠️ No translations available for ${lang}. Please ensure src/i18n/${lang}.json exists and is accessible.`);
+          // Don't set any translations if JSON loading fails
+          // This ensures the application fails gracefully and shows the issue
+        }
+      };
+
+      // Wait for i18n to load
+      await this.waitForI18nLoad();
+
+      // Add t method alias if it doesn't exist
+      if (!this.i18nManager.t && this.i18nManager.getTranslation) {
+        this.i18nManager.t = this.i18nManager.getTranslation.bind(this.i18nManager);
+      }
+    }
+
+    // Initialize the template systems (or use existing ones)
     window.i18nManager = this.i18nManager;
-    window.themeManager = new ThemeManager();
-    window.responsiveManager = new ResponsiveManager();
+    window.themeManager = window.themeManager || new ThemeManager();
+    window.responsiveManager = window.responsiveManager || new ResponsiveManager();
+  }
 
-    // Wait for i18n to load
-    await this.waitForI18nLoad();
+  /**
+   * Load KeyChameleon translations from JSON files
+   */
+  async loadKeyChameleonTranslations() {
+    const languages = ['en', 'es', 'ru'];
+
+    for (const lang of languages) {
+      try {
+        // Load translations directly from JSON files
+        const translations = await this.loadTranslationsFromJSON(lang);
+        this.i18nManager.translations[lang] = translations;
+        console.log(`✅ Loaded KeyChameleon translations for ${lang} from JSON`);
+      } catch (error) {
+        console.error(`❌ Failed to load ${lang} translations from JSON:`, error);
+        console.warn(`⚠️ No translations available for ${lang}. Please ensure src/i18n/${lang}.json exists and is accessible.`);
+        // Don't set any translations if JSON loading fails
+        // This ensures the application fails gracefully and shows the issue
+      }
+    }
+
+    // Force update the UI with new translations
+    if (this.i18nManager.updateContent) {
+      this.i18nManager.updateContent();
+    }
+
+    // Also trigger language change event to force UI update
+    if (this.i18nManager.dispatchLanguageChangeEvent) {
+      this.i18nManager.dispatchLanguageChangeEvent();
+    }
+
+    console.log('✅ KeyChameleon translations loaded and UI updated');
   }
 
   /**
@@ -150,6 +204,9 @@ class KeyboardTranslatorApp {
     this.layoutTranslator = new LayoutTranslator(this.keyboardLayouts);
     // Initialize virtual keyboard
     this.virtualKeyboard = new VirtualKeyboard('virtualKeyboard', this.keyboardLayouts);
+    // Initialize game mode manager
+    this.gameModeManager = new GameModeManager();
+
     // Set up translator callbacks
     this.layoutTranslator.setCallbacks({
       onStatisticsUpdate: stats => this.updateStatistics(stats),
@@ -414,15 +471,37 @@ class KeyboardTranslatorApp {
    */
   handleTextInput(event) {
     const inputText = event.target.value;
+    const previousText = event.target.dataset.previousValue || '';
+
     if (this.layoutTranslator) {
       const translatedText = this.layoutTranslator.translateText(inputText);
 
       if (this.elements.outputText) {
         this.elements.outputText.value = translatedText;
       }
+
+      // Track game mode statistics
+      if (this.gameModeManager && this.gameModeManager.isActive()) {
+        // Track character changes
+        if (inputText.length > previousText.length) {
+          // Character was added
+          const newChar = inputText[previousText.length];
+          // For now, we'll assume correct input since we don't have expected text
+          // In a real typing test, you'd compare with expected text
+          this.gameModeManager.trackCharacterInput(newChar, newChar);
+
+          // Check for word completion (space or punctuation)
+          if (/[\s.,!?;:]/.test(newChar)) {
+            this.gameModeManager.trackWordCompletion();
+          }
+        }
+      }
     } else {
       console.warn('layoutTranslator not available for text input');
     }
+
+    // Store current value for next comparison
+    event.target.dataset.previousValue = inputText;
   }
 
   /**
@@ -750,44 +829,23 @@ class KeyboardTranslatorApp {
   }
 
   /**
-   * Get fallback translations for translator
+   * Load translations from JSON files
+   * This method loads translations directly from src/i18n/*.json files
    */
-  getTranslatorFallbackTranslations() {
-    return {
-      page_title: 'Keyboard Layout Translator',
-      site_title: 'Keyboard Translator',
-      theme_toggle: 'TogT',
-      app_title: 'Keyboard Layout Translator',
-      app_description: 'Type on your physical keyboard and see the output in different keyboard layouts.',
-      source_layout: 'Source Layout',
-      target_layout: 'Target Layout',
-      keyboard_skin: 'Keyboard Skin',
-      input_label: 'Type here (your physical keyboard)',
-      input_placeholder: 'Start typing...',
-      output_label: 'Translated output',
-      output_placeholder: 'Translated text will appear here...',
-      clear_button: 'Clear',
-      copy_button: 'Copy',
-      paste_button: 'paste',
-      virtual_keyboard_title: 'Virtual Keyboard',
-      keyboard_info: 'Click on keys or type on your physical keyboard to see the translation in real-time.',
-      characters_typed: 'Characters Typed',
-      words_translated: 'Words Translated',
-      keys_pressed: 'Keys Pressed',
-      footer_about: 'About This Project',
-      footer_description: 'A keyboard layout translator built with the i18n Layout Template.',
-      footer_author: 'Author',
-      footer_built_by: 'Built by Denis Gu',
-      footer_contact: 'Contact',
-      footer_links: 'Links',
-      footer_reviews: 'Reviews',
-      footer_history: 'Project History',
-      footer_docs: 'Documentation',
-      footer_template: 'Layout Template',
-      footer_copyright: '© 2024 Keyboard Layout Translator. All rights reserved.',
-      light_theme: 'Light theme',
-      dark_theme: 'Dark theme',
-    };
+  async loadTranslationsFromJSON(lang = 'en') {
+    try {
+      const response = await fetch(`src/i18n/${lang}.json`);
+      if (!response.ok) {
+        throw new Error(`Failed to load ${lang}.json: ${response.status}`);
+      }
+
+      const translations = await response.json();
+      console.log(`✅ Loaded translations for ${lang} from JSON file`);
+      return translations;
+    } catch (error) {
+      console.error(`❌ Failed to load translations for ${lang}:`, error);
+      throw error;
+    }
   }
 
   /**
@@ -823,9 +881,22 @@ class KeyboardTranslatorApp {
   }
 }
 
-// Initialize the translator app
-const keyboardTranslatorApp = new KeyboardTranslatorApp();
+// Initialize the translator app when DOM is ready
+document.addEventListener('DOMContentLoaded', async function () {
+  console.log('DOM loaded, initializing KeyChameleon...');
 
-// Export for external use
-window.keyboardTranslatorApp = keyboardTranslatorApp;
+  try {
+    const keyboardTranslatorApp = new KeyboardTranslatorApp();
+
+    // Export for external use
+    window.keyboardTranslatorApp = keyboardTranslatorApp;
+    window.KeyboardTranslatorApp = KeyboardTranslatorApp;
+
+    console.log('KeyChameleon initialized successfully');
+  } catch (error) {
+    console.error('Failed to initialize KeyChameleon:', error);
+  }
+});
+
+// Also export the class for manual initialization
 window.KeyboardTranslatorApp = KeyboardTranslatorApp;

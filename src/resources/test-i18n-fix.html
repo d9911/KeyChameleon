@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test i18n Fix</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .info { color: #17a2b8; }
+        .warning { color: #ffc107; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        #results {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid #007bff;
+        }
+        .translation-test {
+            background: #e9ecef;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Test i18n Fix</h1>
+    
+    <div class="test-section">
+        <h2>📋 Translation Loading Test</h2>
+        <p>This test verifies that translations are loaded from JSON files instead of hardcoded fallbacks.</p>
+        
+        <button onclick="testJSONLoading()">🚀 Test JSON Loading</button>
+        <button onclick="testJSONOnlyLoading()">🔄 Test JSON-Only Loading</button>
+        <button onclick="clearResults()">🧹 Clear Results</button>
+        
+        <div id="results"></div>
+    </div>
+
+    <script>
+        let i18nManager;
+        const results = document.getElementById('results');
+        
+        window.addEventListener('load', function() {
+            log('🔄 Initializing test environment...', 'info');
+            
+            // Check if we can access the main application
+            if (typeof KeyboardTranslatorApp !== 'undefined') {
+                log('✅ KeyboardTranslatorApp is available', 'success');
+            } else {
+                log('❌ KeyboardTranslatorApp not available - loading scripts...', 'warning');
+                loadScripts();
+            }
+        });
+        
+        function loadScripts() {
+            // Load required scripts
+            const scripts = [
+                '../../i18n-layout-template/src/script/core/utils.js',
+                '../../i18n-layout-template/src/script/core/i18n.js',
+                '../script/translator/main.js'
+            ];
+            
+            let loaded = 0;
+            scripts.forEach(src => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.onload = () => {
+                    loaded++;
+                    if (loaded === scripts.length) {
+                        log('✅ All scripts loaded', 'success');
+                        initializeTest();
+                    }
+                };
+                script.onerror = () => {
+                    log(`❌ Failed to load ${src}`, 'error');
+                };
+                document.head.appendChild(script);
+            });
+        }
+        
+        function initializeTest() {
+            if (typeof KeyboardTranslatorApp !== 'undefined') {
+                log('✅ KeyboardTranslatorApp is now available', 'success');
+            } else {
+                log('❌ KeyboardTranslatorApp still not available', 'error');
+            }
+        }
+        
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = type;
+            div.innerHTML = `[${new Date().toLocaleTimeString()}] ${message}`;
+            results.appendChild(div);
+            console.log(message);
+        }
+        
+        function clearResults() {
+            results.innerHTML = '';
+        }
+        
+        async function testJSONLoading() {
+            log('🔄 Testing JSON loading...', 'info');
+            
+            if (typeof KeyboardTranslatorApp === 'undefined') {
+                log('❌ KeyboardTranslatorApp not available', 'error');
+                return;
+            }
+            
+            try {
+                // Create a new instance to test
+                const app = new KeyboardTranslatorApp();
+                
+                // Test direct JSON loading
+                const languages = ['en', 'es', 'ru'];
+                
+                for (const lang of languages) {
+                    try {
+                        log(`🔄 Testing ${lang} JSON loading...`, 'info');
+                        
+                        const response = await fetch(`../i18n/${lang}.json`);
+                        if (!response.ok) {
+                            throw new Error(`HTTP ${response.status}`);
+                        }
+                        
+                        const translations = await response.json();
+                        log(`✅ Successfully loaded ${lang}.json with ${Object.keys(translations).length} keys`, 'success');
+                        
+                        // Test a few key translations
+                        const testKeys = ['app_title', 'app_description', 'input_label'];
+                        let html = `<div class="translation-test"><h4>${lang.toUpperCase()} JSON Content:</h4>`;
+                        
+                        for (const key of testKeys) {
+                            const translation = translations[key] || 'NOT_FOUND';
+                            html += `<p><strong>${key}:</strong> ${translation}</p>`;
+                        }
+                        html += '</div>';
+                        
+                        log(html, 'info');
+                        
+                    } catch (error) {
+                        log(`❌ Failed to load ${lang}.json: ${error.message}`, 'error');
+                    }
+                }
+                
+                log('✅ JSON loading test completed', 'success');
+                
+            } catch (error) {
+                log(`❌ Test failed: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testJSONOnlyLoading() {
+            log('🔄 Testing JSON-only loading behavior...', 'info');
+            
+            if (typeof KeyboardTranslatorApp === 'undefined') {
+                log('❌ KeyboardTranslatorApp not available', 'error');
+                return;
+            }
+            
+            try {
+                const app = new KeyboardTranslatorApp();
+                
+                // Test that loadTranslationsFromJSON method exists
+                if (typeof app.loadTranslationsFromJSON === 'function') {
+                    log('✅ loadTranslationsFromJSON method exists', 'success');
+                    
+                    // Test loading English translations
+                    try {
+                        const translations = await app.loadTranslationsFromJSON('en');
+                        if (translations && translations.app_title) {
+                            log('✅ Successfully loaded translations from JSON', 'success');
+                            log(`📝 Sample translation: ${translations.app_title}`, 'info');
+                        } else {
+                            log('❌ Translations loaded but missing expected keys', 'error');
+                        }
+                    } catch (error) {
+                        log(`❌ Failed to load translations from JSON: ${error.message}`, 'error');
+                    }
+                } else {
+                    log('❌ loadTranslationsFromJSON method not found', 'error');
+                }
+                
+                // Test that old fallback method is removed
+                if (typeof app.getTranslatorFallbackTranslations === 'function') {
+                    log('⚠️ Old getTranslatorFallbackTranslations method still exists', 'warning');
+                } else {
+                    log('✅ Old getTranslatorFallbackTranslations method removed', 'success');
+                }
+                
+            } catch (error) {
+                log(`❌ JSON-only test failed: ${error.message}`, 'error');
+            }
+        }
+    </script>
+</body>
+</html>

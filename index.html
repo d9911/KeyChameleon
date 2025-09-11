@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title data-i18n="page_title">Keyboard Layout Translator</title>
-
     <!-- Favicon, Manifest, and Icons -->
     <link rel="icon" href="src/favicon.ico" />
     <link rel="manifest" href="src/manifest.json" />
@@ -25,16 +24,20 @@
     <link rel="stylesheet" href="src/style/translator/keyboard.css" />
     <link rel="stylesheet" href="src/style/translator/translator.css" />
 
-    <!-- Template JavaScript -->
+    <!-- Template JavaScript - Load in order without defer for dependencies -->
     <script defer src="../i18n-layout-template/src/script/core/utils.js"></script>
     <script defer src="../i18n-layout-template/src/script/core/i18n.js"></script>
     <script defer src="../i18n-layout-template/src/script/core/theme.js"></script>
     <script defer src="../i18n-layout-template/src/script/core/responsive.js"></script>
 
+    <!-- Gear Animation Script -->
+    <script src="src/img/gear/Animations/animations.js"></script>
+
     <!-- Translator JavaScript -->
     <script defer src="src/script/translator/keyboard-layouts.js"></script>
     <script defer src="src/script/translator/virtual-keyboard.js"></script>
     <script defer src="src/script/translator/layout-translator.js"></script>
+    <script defer src="src/script/translator/game-mode.js"></script>
     <script defer src="src/script/translator/main.js"></script>
   </head>
 
@@ -161,6 +164,31 @@
                 <span class="btn-icon">📄</span>
                 <span class="btn-text" data-i18n="copy_button">Copy</span>
               </button>
+              <button id="gameModeBtn" class="btn btn-secondary game-mode-btn" title="Game Mode Settings">
+                <div class="gear-animation-container" id="gearAnimation"></div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Game Mode Statistics -->
+        <section class="game-mode-stats" id="gameModeStats" style="display: none">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="typingSpeed">0</div>
+              <div class="stat-label" data-i18n="wpm">WPM</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="errorsCount">0</div>
+              <div class="stat-label" data-i18n="errors_count">Errors</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="accuracyPercent">100%</div>
+              <div class="stat-label" data-i18n="accuracy_percent">Accuracy</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="sessionTime">00:00</div>
+              <div class="stat-label" data-i18n="session_time">Session Time</div>
             </div>
           </div>
         </section>
@@ -234,5 +262,44 @@
         </div>
       </div>
     </footer>
+
+    <!-- Game Mode Settings Popup -->
+    <div id="gameModePopup" class="game-mode-popup" style="display: none">
+      <div class="popup-content">
+        <div class="popup-header">
+          <h4 data-i18n="game_mode_settings">Game Mode Settings</h4>
+        </div>
+        <div class="popup-body">
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" id="speedTracking" class="setting-checkbox" checked />
+              <span class="checkbox-custom"></span>
+              <span class="setting-text" data-i18n="speed_tracking">Speed Tracking</span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" id="errorTracking" class="setting-checkbox" checked />
+              <span class="checkbox-custom"></span>
+              <span class="setting-text" data-i18n="error_tracking">Error Tracking</span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" id="accuracyTracking" class="setting-checkbox" checked />
+              <span class="checkbox-custom"></span>
+              <span class="setting-text" data-i18n="accuracy_tracking">Accuracy Tracking</span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" id="timeTracking" class="setting-checkbox" checked />
+              <span class="checkbox-custom"></span>
+              <span class="setting-text" data-i18n="time_tracking">Time Tracking</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
   </body>
 </html>

@@ -22,7 +22,7 @@ file:///f:/project/KeyChameleon/index.html
 ### 4. Настройте отслеживание
 - Включите/выключите чекбоксы:
   - ☐ **Speed Tracking** (Отслеживание скорости)
-  - ☐ **Error Tracking** (Отслеживание ошибок)  
+  - ☐ **Error Tracking** (Отслеживание ошибок)
   - ☐ **Accuracy Tracking** (Отслеживание точности)
   - ☐ **Time Tracking** (Отслеживание времени)
 
@@ -169,7 +169,7 @@ console.log(JSON.parse(localStorage.getItem('keyChameleon_gameMode')));
 
 ### Совместимость
 - **Chrome 60+**: ✅ Полная поддержка
-- **Firefox 55+**: ✅ Полная поддержка  
+- **Firefox 55+**: ✅ Полная поддержка
 - **Safari 12+**: ✅ Полная поддержка
 - **Edge 79+**: ✅ Полная поддержка
 
@@ -194,3 +194,85 @@ console.log(JSON.parse(localStorage.getItem('keyChameleon_gameMode')));
 ---
 
 **✨ Если все тесты пройдены успешно, игровой режим готов к использованию!**
+-----------------------------------------v2
+# 🧪 Инструкции по тестированию i18n исправления
+
+## 🚀 Быстрый старт
+
+### 1. Запустите HTTP сервер
+```bash
+# В корневой папке проекта
+python -m http.server 8000
+```
+
+### 2. Откройте простой тест
+```
+http://localhost:8000/KeyChameleon/src/resources/simple-json-test.html
+```
+
+### 3. Нажмите "Test JSON Files"
+Этот тест проверит:
+- ✅ Доступность JSON файлов
+- ✅ Содержимое переводов
+- ✅ Отсутствие жёстко зашитых переводов в main.js
+
+## 📋 Что должно работать
+
+### ✅ Успешные тесты:
+- JSON файлы загружаются без ошибок
+- Переводы содержат ожидаемые ключи
+- main.js не содержит жёстко зашитых переводов
+- main.js содержит метод `loadTranslationsFromJSON`
+- main.js НЕ содержит метод `getTranslatorFallbackTranslations`
+
+### ❌ Если тесты не проходят:
+1. Убедитесь, что запущен HTTP сервер (не file://)
+2. Проверьте, что JSON файлы существуют в `src/i18n/`
+3. Проверьте консоль браузера на ошибки
+
+## 🔧 Дополнительные тесты
+
+### Тест основного приложения:
+```
+http://localhost:8000/KeyChameleon/index.html
+```
+
+### Тест изменений в JSON:
+1. Откройте `src/i18n/en.json`
+2. Измените любой перевод (например, `"app_title"`)
+3. Обновите страницу
+4. Перевод должен измениться без правки main.js
+
+### Тест в консоли браузера:
+```javascript
+// Загрузите скрипт проверки:
+fetch('src/resources/verify-i18n-fix.js').then(r => r.text()).then(eval);
+```
+
+## 📊 Ожидаемые результаты
+
+### В консоли браузера должно быть:
+```
+✅ Loaded translations for en from JSON
+✅ Loaded translations for es from JSON
+✅ Loaded translations for ru from JSON
+✅ KeyChameleon translations loaded and UI updated
+```
+
+### НЕ должно быть:
+```
+❌ Using hardcoded fallback translations
+❌ CORS error detected. Using fallback translations
+```
+
+## 🎯 Критерии успеха
+
+- [ ] JSON файлы загружаются при наличии HTTP сервера
+- [ ] Нет жёстко зашитых переводов в main.js
+- [ ] Изменения в JSON файлах отражаются в приложении
+- [ ] Приложение показывает ошибки, если JSON файлы недоступны
+- [ ] Все тесты проходят успешно
+
+---
+
+**Создано для проверки исправления i18n в KeyChameleon** 🌐✨

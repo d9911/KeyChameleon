@@ -1,4 +1,5 @@
 /* Translator App Specific Styles */
+@import url('./game-mode.css');
 
 /* Ensure app description text is visible in both themes */
 .content-section p[data-i18n='app_description'] {
@@ -137,11 +138,15 @@
 }
 
 /* Input/Output Actions */
+
 .input-actions,
 .output-actions {
   display: flex;
   gap: var(--space-3);
   margin-top: var(--space-2);
+}
+.output-actions {
+  justify-content: space-between;
 }
 
 .input-actions .btn,
