@@ -149,8 +149,11 @@ class VirtualKeyboard {
    */
   createKey(displayText, keyCode, className, layout = null) {
     const keyElement = document.createElement('button');
+    const accessibleName = displayText || (keyCode === ' ' ? 'Space' : keyCode);
     keyElement.className = `keyboard-key ${className}`;
+    keyElement.type = 'button';
     keyElement.setAttribute('data-key', keyCode);
+    keyElement.setAttribute('aria-label', accessibleName);
 
     // Set display text
     if (layout && layout.keys[keyCode]) {
