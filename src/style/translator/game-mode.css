@@ -275,10 +275,10 @@
 
 /* Animation for showing/hiding stats */
 .game-mode-stats {
-  animation: slideIn 0.3s ease-out;
+  animation: gameStatsSlideIn 0.3s ease-out;
 }
 
-@keyframes slideIn {
+@keyframes gameStatsSlideIn {
   from {
     opacity: 0;
     transform: translateY(-20px);

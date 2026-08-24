@@ -1,5 +1,5 @@
 /* Translator App Specific Styles */
-@import url('./game-mode.css');
+@import url('./game-mode.css?v=1.1.0');
 
 /* Ensure app description text is visible in both themes */
 .content-section p[data-i18n='app_description'] {
@@ -209,7 +209,29 @@
 .keyboard-container {
   display: flex;
   justify-content: center;
+  max-width: 100%;
   margin-bottom: var(--space-4);
+}
+
+@media (max-width: 768px) {
+  .keyboard-container {
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+    overflow-x: hidden;
+    overscroll-behavior-inline: contain;
+    padding-bottom: var(--space-2);
+  }
+
+  .virtual-keyboard {
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  .keyboard-row {
+    width: max-content;
+    min-width: 100%;
+  }
 }
 
 .keyboard-info {
