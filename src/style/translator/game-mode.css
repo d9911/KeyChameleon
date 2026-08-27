@@ -64,9 +64,12 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: var(--space-4);
+  margin: 0;
 }
 
 .stat-card {
+  display: flex;
+  flex-direction: column;
   text-align: center;
   padding: var(--space-4);
   border-radius: var(--radius-lg);
@@ -84,6 +87,8 @@
 }
 
 .stat-value {
+  order: 1;
+  margin-inline: 0;
   font-size: var(--text-2xl);
   font-weight: var(--font-bold);
   color: var(--primary-color);
@@ -92,6 +97,7 @@
 }
 
 .stat-label {
+  order: 2;
   font-size: var(--text-xs);
   color: var(--text-secondary);
   font-weight: var(--font-medium);
@@ -135,7 +141,7 @@
   border-bottom: 1px solid var(--glass-border);
 }
 
-.popup-header h4 {
+.popup-header h2 {
   margin: 0;
   font-size: var(--text-base);
   font-weight: var(--font-semibold);
