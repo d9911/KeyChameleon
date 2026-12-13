@@ -130,7 +130,7 @@ class KeyboardTranslatorApp {
    * Load KeyChameleon translations from JSON files
    */
   async loadKeyChameleonTranslations() {
-    const languages = ['en', 'es', 'ru'];
+    const languages = [this.i18nManager.getCurrentLanguage()];
 
     for (const lang of languages) {
       try {

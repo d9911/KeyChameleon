@@ -8,7 +8,7 @@ class I18nManager {
   constructor() {
     this.currentLanguage = 'en';
     this.translations = {};
-    this.supportedLanguages = ['en', 'es', 'ru'];
+    this.supportedLanguages = ['en', 'es', 'ru', 'de', 'fr', 'it', 'sv', 'no', 'he'];
     this.storageKey = 'language';
     this.fallbackLanguage = 'en';
 
@@ -65,7 +65,8 @@ class I18nManager {
    * Загрузка переводов для всех поддерживаемых языков
    */
   async loadAllTranslations() {
-    const loadPromises = this.supportedLanguages.map(lang => this.loadTranslationFile(lang));
+    const needed = [...new Set([this.fallbackLanguage, this.currentLanguage])];
+    const loadPromises = needed.map(lang => this.loadTranslationFile(lang));
     await Promise.all(loadPromises);
   }
 
@@ -182,6 +183,13 @@ class I18nManager {
         }
       }
     });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+      element.placeholder = this.getTranslation(element.getAttribute('data-i18n-placeholder'));
+    });
+
+    document.documentElement.lang = this.currentLanguage === 'no' ? 'nb' : this.currentLanguage;
+    document.documentElement.dir = this.currentLanguage === 'he' ? 'rtl' : 'ltr';
 
     // Обновляем заголовок страницы
     this.updatePageTitle();
