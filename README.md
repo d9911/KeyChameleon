@@ -1,6 +1,16 @@
 # KeyChameleon
 
+<img src="src/img/icon-192x192.png" alt="KeyChameleon icon" width="96">
+
 English | [Español](README.es.md) | [Русский](README.ru.md)
+
+![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![UI HTML & CSS](https://img.shields.io/badge/UI-HTML%20%26%20CSS-E34F26?logo=html5&logoColor=white)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+
+**Typed `ghbdtn` instead of `привет`?** KeyChameleon converts text between keyboard layouts right in your browser. 🦎
+
+![KeyChameleon interface](docs/screenshot.png)
 
 KeyChameleon is a browser-based keyboard-layout translator with a virtual keyboard and optional typing statistics.
 
@@ -44,7 +54,7 @@ Open [http://localhost:8000](http://localhost:8000).
 
 ## Internationalization and themes
 
-English, Spanish, and Russian JSON translation files are loaded from `src/i18n/`; the chosen language is persisted in local storage. The theme control cycles through light, dark, and system modes and persists its selection.
+JSON translation files for English, Spanish, Russian, German, French, Italian, Swedish, Norwegian, and Hebrew are loaded from `src/i18n/`; the chosen language is persisted in local storage. The theme control cycles through light, dark, and system modes and persists its selection.
 
 ## Deployment
 

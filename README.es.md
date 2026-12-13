@@ -1,6 +1,16 @@
 # KeyChameleon
 
+<img src="src/img/icon-192x192.png" alt="KeyChameleon icon" width="96">
+
 [English](README.md) | Español | [Русский](README.ru.md)
+
+![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![UI HTML & CSS](https://img.shields.io/badge/UI-HTML%20%26%20CSS-E34F26?logo=html5&logoColor=white)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+
+**¿Escribiste `ghbdtn` en vez de `привет`?** KeyChameleon convierte texto entre distribuciones de teclado en el navegador. 🦎
+
+![Interfaz de KeyChameleon](docs/screenshot.png)
 
 KeyChameleon es un traductor de distribuciones de teclado para el navegador con teclado virtual y estadísticas de escritura opcionales.
 
@@ -44,7 +54,7 @@ Abre [http://localhost:8000](http://localhost:8000).
 
 ## Internacionalización y temas
 
-Los archivos JSON en inglés, español y ruso se cargan desde `src/i18n/`; el idioma elegido se guarda en el almacenamiento local. El control de tema alterna entre los modos claro, oscuro y del sistema, y conserva la selección.
+Los archivos JSON en inglés, español, ruso, alemán, francés, italiano, sueco, noruego y hebreo se cargan desde `src/i18n/`; el idioma elegido se guarda en el almacenamiento local. El control de tema alterna entre los modos claro, oscuro y del sistema, y conserva la selección.
 
 ## Despliegue
 

@@ -1,10 +1,14 @@
 {
   "page_title": "Keyboard Layout Translator",
-  "site_title": "Keyboard Translator",
+  "site_title": "KeyChameleon",
   "theme_toggle": "Toggle theme",
 
-  "app_title": "Keyboard Layout Translator",
-  "app_description": "Type on your physical keyboard and see the output in different keyboard layouts. Perfect for learning new layouts or typing in different languages.",
+  "app_title": "Wrong layout? The chameleon adapts!",
+  "app_description": "Typed “ghbdtn” instead of “привет”? Paste or type your text, pick two layouts and get it converted right away.",
+  "hero_layouts": "🌍 10 layouts",
+  "hero_keyboard": "⌨️ Virtual keyboard",
+  "hero_game": "🎮 Game mode",
+  "try_example": "✨ Try “ghbdtn”",
 
   "source_layout": "Source Layout",
   "target_layout": "Target Layout",

@@ -19,6 +19,7 @@
     <!-- Translator-specific CSS -->
     <link rel="stylesheet" href="src/style/translator/keyboard.css?v=1.1.0" />
     <link rel="stylesheet" href="src/style/translator/translator.css?v=1.1.0" />
+    <link rel="stylesheet" href="src/style/components/hero.css" />
 
     <!-- Template JavaScript - Load in order without defer for dependencies -->
     <script defer src="src/script/core/utils.js"></script>
@@ -36,6 +37,7 @@
     <script defer src="src/script/translator/layout-translator.js"></script>
     <script defer src="src/script/translator/game-mode.js"></script>
     <script defer src="src/script/translator/main.js"></script>
+    <script defer src="src/script/translator/try-example.js"></script>
     <meta name="description" content="Переводите текст между QWERTY и ЙЦУКЕН, используйте виртуальную клавиатуру и игровой режим." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="color-scheme" content="dark" />
@@ -80,7 +82,7 @@
     <header class="template-header">
       <div class="header-container">
         <div class="logo-section">
-          <h1 class="logo" data-i18n="site_title">Keyboard Translator</h1>
+          <h1 class="logo"><img src="src/img/icon-192x192.png" alt="" width="36" height="36" /><span data-i18n="site_title">KeyChameleon</span></h1>
         </div>
 
         <nav class="header-nav" role="group" aria-label="Page controls">
@@ -92,6 +94,12 @@
                 <option value="en">English</option>
                 <option value="es">Español</option>
                 <option value="ru">Русский</option>
+                <option value="de">Deutsch</option>
+                <option value="fr">Français</option>
+                <option value="it">Italiano</option>
+                <option value="sv">Svenska</option>
+                <option value="no">Norsk</option>
+                <option value="he">עברית</option>
               </select>
               <button class="language-menu__trigger" id="language-menu-button" type="button" aria-label="Interface language: English" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu-list">
                 <span class="language-menu__flag" aria-hidden="true">EN</span>
@@ -102,6 +110,12 @@
                 <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="true" data-language="en" data-code="EN"><span class="language-menu__flag" aria-hidden="true">EN</span><span>English</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
                 <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="es" data-code="ES"><span class="language-menu__flag" aria-hidden="true">ES</span><span>Español</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
                 <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="ru" data-code="RU"><span class="language-menu__flag" aria-hidden="true">RU</span><span>Русский</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+                <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="de" data-code="DE"><span class="language-menu__flag" aria-hidden="true">DE</span><span>Deutsch</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+                <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="fr" data-code="FR"><span class="language-menu__flag" aria-hidden="true">FR</span><span>Français</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+                <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="it" data-code="IT"><span class="language-menu__flag" aria-hidden="true">IT</span><span>Italiano</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+                <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="sv" data-code="SV"><span class="language-menu__flag" aria-hidden="true">SV</span><span>Svenska</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+                <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="no" data-code="NO"><span class="language-menu__flag" aria-hidden="true">NO</span><span>Norsk</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+                <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="he" data-code="HE"><span class="language-menu__flag" aria-hidden="true">HE</span><span>עברית</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
               </div>
             </div>
 
@@ -118,11 +132,18 @@
     <main class="template-main" id="main-content" tabindex="-1">
       <div class="main-container">
         <!-- Introduction Section -->
-        <section class="content-section">
-          <h2 data-i18n="app_title">Keyboard Layout Translator</h2>
-          <p data-i18n="app_description">
-            Type on your physical keyboard and see the output in different keyboard layouts. Perfect for learning new layouts or typing in different languages.
-          </p>
+        <section class="content-section hero">
+          <img class="hero__logo" src="src/img/icon-192x192.png" alt="" width="140" height="140" />
+          <div>
+            <h2 data-i18n="app_title">Wrong layout? The chameleon adapts!</h2>
+            <p data-i18n="app_description">Typed “ghbdtn” instead of “привет”? Paste or type your text, pick two layouts and get it converted right away.</p>
+            <ul class="hero__chips">
+              <li data-i18n="hero_layouts">🌍 10 layouts</li>
+              <li data-i18n="hero_keyboard">⌨️ Virtual keyboard</li>
+              <li data-i18n="hero_game">🎮 Game mode</li>
+            </ul>
+            <button type="button" class="hero__try" id="tryExample" data-i18n="try_example">✨ Try “ghbdtn”</button>
+          </div>
         </section>
 
         <!-- Translator Controls -->

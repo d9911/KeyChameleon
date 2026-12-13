@@ -1,10 +1,14 @@
 {
   "page_title": "Traductor de Distribución de Teclado",
-  "site_title": "Traductor de Teclado",
+  "site_title": "KeyChameleon",
   "theme_toggle": "Cambiar tema",
 
-  "app_title": "Traductor de Distribución de Teclado",
-  "app_description": "Escribe en tu teclado físico y ve la salida en diferentes distribuciones de teclado. Perfecto para aprender nuevas distribuciones o escribir en diferentes idiomas.",
+  "app_title": "¿Distribución equivocada? ¡El camaleón se adapta!",
+  "app_description": "¿Escribiste «ghbdtn» en vez de «привет»? Pega o escribe tu texto, elige dos distribuciones y obtén la conversión al instante.",
+  "hero_layouts": "🌍 10 distribuciones",
+  "hero_keyboard": "⌨️ Teclado virtual",
+  "hero_game": "🎮 Modo juego",
+  "try_example": "✨ Probar «ghbdtn»",
 
   "source_layout": "Distribución de Origen",
   "target_layout": "Distribución de Destino",

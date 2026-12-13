@@ -1,6 +1,16 @@
 # KeyChameleon
 
+<img src="src/img/icon-192x192.png" alt="KeyChameleon icon" width="96">
+
 [English](README.md) | [Español](README.es.md) | Русский
+
+![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![UI HTML & CSS](https://img.shields.io/badge/UI-HTML%20%26%20CSS-E34F26?logo=html5&logoColor=white)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+
+**Набрали `ghbdtn` вместо `привет`?** KeyChameleon переводит текст между раскладками клавиатуры прямо в браузере. 🦎
+
+![Интерфейс KeyChameleon](docs/screenshot.png)
 
 KeyChameleon — браузерный переводчик раскладок клавиатуры с виртуальной клавиатурой и необязательной статистикой набора.
 
@@ -44,7 +54,7 @@ python3 -m http.server 8000
 
 ## Интернационализация и темы
 
-JSON-файлы английского, испанского и русского языков загружаются из `src/i18n/`; выбранный язык сохраняется в локальном хранилище. Переключатель темы циклически проходит светлый, тёмный и системный режимы и сохраняет выбор.
+JSON-файлы английского, испанского, русского, немецкого, французского, итальянского, шведского, норвежского языков и иврита загружаются из `src/i18n/`; выбранный язык сохраняется в локальном хранилище. Переключатель темы циклически проходит светлый, тёмный и системный режимы и сохраняет выбор.
 
 ## Развёртывание
 
