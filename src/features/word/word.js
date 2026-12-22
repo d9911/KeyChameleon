@@ -1,5 +1,9 @@
 const LONGEST = 18; // letters; of a longer word the end is shown
 const FLIP_MS = 90;
+const JOINED = /[\p{Script=Arabic}\p{Script=Devanagari}]/u; // letters of these scripts are drawn together
+
+const segmenter = globalThis.Intl?.Segmenter && new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const split = (word) => (segmenter ? [...segmenter.segment(word)].map(({ segment }) => segment) : [...word]);
 
 /** The last word of the text in giant letters. */
 export function createWord(element) {
@@ -12,7 +16,10 @@ export function createWord(element) {
   }
 
   function show(word) {
-    const letters = [...word].slice(-LONGEST);
+    const isJoined = JOINED.test(word);
+    const all = split(word).slice(-LONGEST);
+    const letters = isJoined ? [all.join('')] : all;
+    element.classList.toggle('is-joined', isJoined);
     const old = [...element.children];
     letters.forEach((letter, i) => {
       if (old[i]?.textContent === letter) return;
@@ -33,6 +40,7 @@ export function createWord(element) {
 
   new ResizeObserver(fit).observe(element.parentElement);
   document.fonts.ready.then(fit);
+  document.fonts.addEventListener('loadingdone', fit);
 
   return {
     show(text) {
@@ -44,7 +52,9 @@ export function createWord(element) {
       stop();
       show(from);
       timers.push(setTimeout(onStart, delay));
-      [...to].forEach((_, i) => timers.push(setTimeout(() => show(to.slice(0, i + 1) + from.slice(i + 1)), delay + 260 + i * FLIP_MS)));
+      const letters = split(to);
+      const rest = split(from);
+      letters.forEach((_, i) => timers.push(setTimeout(() => show([...letters.slice(0, i + 1), ...(JOINED.test(to) ? [] : rest.slice(i + 1))].join('')), delay + 260 + i * FLIP_MS)));
     },
   };
 }

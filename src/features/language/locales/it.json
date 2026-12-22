@@ -17,6 +17,8 @@
   "layout_norwegian": "QWERTY (norvegese)",
   "layout_russian": "QWERTY (russo)",
   "layout_hebrew": "QWERTY (ebraico)",
+  "layout_arabic": "Arabo (101)",
+  "layout_hindi": "Hindi (InScript)",
   "keyboard_skin": "Stile tastiera",
   "input_label": "Scrivi qui (la tua tastiera fisica)",
   "input_placeholder": "Inizia a scrivere...",

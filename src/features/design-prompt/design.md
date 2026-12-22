@@ -34,7 +34,7 @@ Text: `#f8f1e3` and `#c9c4bb` at night, `#17141f` and `#4a4a55` by day. Text on 
 
 ## Typography
 
-- Oranienbaum for the giant word, the name, section titles and figures; Golos Text for everything else. Both are SIL OFL with Latin and Cyrillic; host them with the project.
+- Oranienbaum for the giant word, the name, section titles and figures; Golos Text for everything else. Both are SIL OFL with Latin and Cyrillic; host them with the project. Hebrew, Arabic and Hindi in the giant word use Frank Ruhl Libre, Amiri and Tiro Devanagari Hindi.
 - Giant word: `clamp(5.5rem, 19vw, 17.5rem)`, tracking -0.045em, line height 0.95. It shrinks to fit a long word.
 - Section title `clamp(2rem, 4vw, 3rem)`, figures 2.4rem, texts of the tool 1.25 to 1.6rem, body 1rem, labels 0.9375rem. Sentence case.
 
@@ -43,6 +43,10 @@ Text: `#f8f1e3` and `#c9c4bb` at night, `#17141f` and `#4a4a55` by day. Text on 
 - First screen 84% of the window height: name and controls on top, the animal on a branch from the right edge, the giant word at the bottom left, a short story with one button at the bottom right.
 - Below, up to 1320px: one sheet with two sides and a round button on the fold, then the main object at full width, then figures in one line. No cards inside cards.
 - Footer: links in a row, then years on the left, the project icon in the centre, the author on the right.
+
+## Scrollbar
+
+A chameleon climbs a branch: a 2px branch in the outline colour, a striped body 8px wide in the three colours of the skin, and an eye at the end it moves towards. The area to catch is 20px wide. The native scrollbar is hidden; a phone keeps its own one for the page.
 
 ## Motion
 

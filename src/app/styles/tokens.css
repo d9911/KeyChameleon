@@ -21,8 +21,8 @@
   --accent: var(--skin-1);
   --accent-ink: #14110d;
 
-  --display: 'Oranienbaum', 'Times New Roman', 'Noto Serif Hebrew', serif;
-  --font: 'Golos Text', system-ui, 'Noto Sans Hebrew', sans-serif;
+  --display: 'Oranienbaum', 'Frank Ruhl Libre', 'Amiri', 'Tiro Devanagari Hindi', 'Times New Roman', serif;
+  --font: 'Golos Text', system-ui, 'Noto Sans Hebrew', 'Noto Sans Arabic', 'Noto Sans Devanagari', sans-serif;
   --page: 1320px;
   --gutter: clamp(1rem, 4vw, 3.5rem);
   color-scheme: dark;

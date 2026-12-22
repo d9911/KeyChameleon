@@ -17,6 +17,8 @@
   "layout_norwegian": "QWERTY (norska)",
   "layout_russian": "QWERTY (ryska)",
   "layout_hebrew": "QWERTY (hebreiska)",
+  "layout_arabic": "Arabiska (101)",
+  "layout_hindi": "Hindi (InScript)",
   "keyboard_skin": "Tangentbordsstil",
   "input_label": "Skriv här (ditt fysiska tangentbord)",
   "input_placeholder": "Börja skriva...",

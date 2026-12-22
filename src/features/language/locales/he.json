@@ -17,6 +17,8 @@
   "layout_norwegian": "QWERTY (נורווגית)",
   "layout_russian": "QWERTY (רוסית)",
   "layout_hebrew": "QWERTY (עברית)",
+  "layout_arabic": "ערבית (101)",
+  "layout_hindi": "הינדי (InScript)",
   "keyboard_skin": "עיצוב מקלדת",
   "input_label": "הקלידו כאן (במקלדת הפיזית)",
   "input_placeholder": "התחילו להקליד...",

@@ -17,13 +17,13 @@
 
 ## Features
 
-- Converts between ten layouts: US and British QWERTY, German, French AZERTY, Italian, Spanish, Swedish, Norwegian, Russian, and Hebrew.
+- Converts between twelve layouts: US and British QWERTY, German, French AZERTY, Italian, Spanish, Swedish, Norwegian, Russian, Hebrew, Arabic (101), and Hindi (InScript).
 - Shows the last word in giant letters while you type.
 - Gives every layout its own land: the landscape, the chameleon, and the interface change colours together, by night in the dark theme and by day in the light one.
-- Shows the target layout on a virtual keyboard with three skins: dusk, typewriter, and letters only.
+- Shows the target layout on a virtual keyboard with three skins: dusk, typewriter, and letters only. The pressed key lights up by its place, whatever layout is switched on in the system.
 - Swaps the layouts, copies, pastes, and clears the text with one button.
 - Counts characters, words, and pressed keys; the game mode adds typing speed and time.
-- Speaks nine interface languages; the page mirrors itself for Hebrew.
+- Speaks eleven interface languages; the page mirrors itself for Hebrew and Arabic.
 - Remembers layouts, theme, and language in the browser.
 
 ## Screenshots
@@ -64,7 +64,7 @@ src/              application code
     design-prompt/ description of the design
     language/      language menu and translations
     theme/         light, dark and system themes
-  shared/         breakpoints
+  shared/         breakpoints, scrollbar
   fonts/          fonts (SIL OFL 1.1)
   img/            icons
 tools/            rebuilds the icons

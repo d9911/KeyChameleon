@@ -15,6 +15,12 @@ html[dir='rtl'] .word {
   text-align: right;
 }
 
+/* Arabic and Devanagari letters touch each other, and their signs need room. */
+.word.is-joined {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
 .word span {
   display: inline-block;
   white-space: pre;

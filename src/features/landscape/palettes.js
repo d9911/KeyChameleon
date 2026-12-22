@@ -12,6 +12,8 @@ const LANDS = {
   'qwerty-no': { land: ['#061a30', '#3a9a98', '#aef3d2', '#184a67', '#53777f', '#e6fff3'], skin: ['#8ff0b5', '#2fb6b0', '#4a63c9'] },
   'qwerty-ru': { land: ['#100f3d', '#8f70c4', '#ffd3da', '#333f8c', '#8f8fc0', '#fff0ee'], skin: ['#ff9fb0', '#a06be0', '#3d7fe0'] },
   'qwerty-il': { land: ['#1f193f', '#e89b58', '#ffe2a8', '#7f4a47', '#c98f42', '#ffe7bd'], skin: ['#ffcf5c', '#e3873f', '#4a90a8'] },
+  'arabic-101': { land: ['#06263a', '#4fae9e', '#ffe6b0', '#1d5a63', '#c79a4e', '#fff3cf'], skin: ['#f7c65b', '#23a690', '#0f6a86'] },
+  'hindi-inscript': { land: ['#33103f', '#ef8a4e', '#ffd98f', '#8a2f63', '#c8622c', '#ffe9a8'], skin: ['#ffb02e', '#f0567a', '#7a3fb5'] },
 };
 
 const GROUND = { dark: '#0a0d1c', light: '#f4efe6' };

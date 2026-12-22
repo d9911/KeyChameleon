@@ -83,20 +83,27 @@
   rotate: 180deg;
 }
 
+.text-box {
+  position: relative;
+  display: flex;
+  flex: 1;
+  margin-top: 0.35rem;
+}
+
 .text-field {
   width: 100%;
   min-height: 11rem;
-  flex: 1;
-  margin-top: 0.35rem;
+  margin: 0;
   padding: 0.5rem 0;
+  padding-inline-end: 1.75rem;
   border: 0;
   background: transparent;
   font-size: clamp(1.25rem, 2vw, 1.6rem);
   line-height: 1.4;
   outline: none;
-  resize: vertical;
-  scrollbar-color: var(--control-line) transparent;
-  scrollbar-width: thin;
+  overflow: hidden auto;
+  overflow-wrap: anywhere;
+  resize: none;
 }
 
 /* The whole side of the sheet shows the focus. */

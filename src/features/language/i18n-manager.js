@@ -8,7 +8,7 @@ export class I18nManager {
   constructor() {
     this.currentLanguage = 'en';
     this.translations = {};
-    this.supportedLanguages = ['en', 'es', 'ru', 'de', 'fr', 'it', 'sv', 'no', 'he'];
+    this.supportedLanguages = ['en', 'es', 'ru', 'de', 'fr', 'it', 'sv', 'no', 'he', 'ar', 'hi'];
     this.storageKey = 'language';
     this.fallbackLanguage = 'en';
 
@@ -192,7 +192,7 @@ export class I18nManager {
       element.setAttribute('aria-label', this.getTranslation(element.dataset.i18nLabel));
     });
     document.documentElement.lang = this.currentLanguage === 'no' ? 'nb' : this.currentLanguage;
-    document.documentElement.dir = this.currentLanguage === 'he' ? 'rtl' : 'ltr';
+    document.documentElement.dir = ['he', 'ar'].includes(this.currentLanguage) ? 'rtl' : 'ltr';
 
     // Обновляем заголовок страницы
     this.updatePageTitle();

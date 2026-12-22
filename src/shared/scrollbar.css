@@ -1,0 +1,113 @@
+/* The native scrollbar is hidden, whatever the styles of the scrolling block say. */
+.has-climb {
+  scrollbar-width: none !important;
+}
+
+.has-climb::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* The branch. */
+.climb {
+  position: absolute;
+  inset-block: 6px;
+  inset-inline-end: 0;
+  width: 20px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.climb::before {
+  position: absolute;
+  inset-block: 0;
+  left: 9px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--control-line);
+  content: '';
+  opacity: 0.55;
+}
+
+.climb--page {
+  position: fixed;
+  inset: 8px 0 8px auto;
+  z-index: 4;
+}
+
+/* The chameleon: a striped back in the colours of the land. */
+.climb__body {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  width: 8px;
+  height: var(--climb-size, 44px);
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(transparent 0 9px, color-mix(in srgb, var(--skin-1), transparent 25%) 9px 13px),
+    linear-gradient(var(--skin-3), var(--skin-2) 45%, var(--skin-1));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ground), transparent 30%);
+  translate: 0 var(--climb-place, 0);
+  transition:
+    width 0.18s,
+    left 0.18s;
+}
+
+/* The eye is at the end it moves towards. */
+.climb__body::after {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--skin-1);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffffff 0 1.2px, transparent 1.6px), #0b0912;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ground), transparent 30%);
+  content: '';
+  translate: -50% 0;
+}
+
+.is-up .climb__body {
+  background:
+    repeating-linear-gradient(transparent 0 9px, color-mix(in srgb, var(--skin-1), transparent 25%) 9px 13px),
+    linear-gradient(var(--skin-1), var(--skin-2) 55%, var(--skin-3));
+}
+
+.is-up .climb__body::after {
+  top: -2px;
+  bottom: auto;
+}
+
+.climb:hover .climb__body,
+.climb.is-active .climb__body {
+  left: 5px;
+  width: 10px;
+}
+
+.climb.is-grabbed {
+  cursor: grabbing;
+}
+
+.climb.is-grabbed .climb__body {
+  left: 4px;
+  width: 12px;
+}
+
+@media (forced-colors: active) {
+  .climb__body {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .climb__body {
+    transition: none;
+  }
+}
+
+@media print {
+  .climb {
+    display: none;
+  }
+}

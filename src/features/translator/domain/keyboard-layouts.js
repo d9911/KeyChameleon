@@ -16,6 +16,8 @@ export class KeyboardLayouts {
       'qwerty-no': this.getQwertyNorwegianLayout(),
       'qwerty-ru': this.getQwertyRussianLayout(),
       'qwerty-il': this.getQwertyHebrewLayout(),
+      'arabic-101': this.getArabicLayout(),
+      'hindi-inscript': this.getHindiLayout(),
     };
 
     this.layoutNames = {
@@ -29,6 +31,8 @@ export class KeyboardLayouts {
       'qwerty-no': 'QWERTY (Norwegian)',
       'qwerty-ru': 'QWERTY (Russian)',
       'qwerty-il': 'QWERTY (Hebrew)',
+      'arabic-101': 'Arabic (101)',
+      'hindi-inscript': 'Hindi (InScript)',
     };
   }
 
@@ -535,6 +539,92 @@ export class KeyboardLayouts {
                 // Bottom row with shift
                 'z': 'Я', 'x': 'Ч', 'c': 'С', 'v': 'М', 'b': 'И', 'n': 'Т',
                 'm': 'Ь', ',': 'Б', '.': 'Ю', '/': ',',
+
+                // Space
+                ' ': ' '
+            }
+        };
+    }
+
+  /**
+   * Get Arabic (101) layout
+   */
+  // prettier-ignore
+  getArabicLayout() {
+        return {
+            name: 'Arabic 101',
+            language: 'ar',
+            keys: {
+                // Number row
+                '`': 'ذ', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9', '0': '0', '-': '-', '=': '=',
+
+                // Top row
+                'q': 'ض', 'w': 'ص', 'e': 'ث', 'r': 'ق', 't': 'ف', 'y': 'غ', 'u': 'ع', 'i': 'ه', 'o': 'خ', 'p': 'ح', '[': 'ج', ']': 'د', '\\': '\\',
+
+                // Home row
+                'a': 'ش', 's': 'س', 'd': 'ي', 'f': 'ب', 'g': 'ل', 'h': 'ا', 'j': 'ت', 'k': 'ن', 'l': 'م', ';': 'ك', "'": 'ط',
+
+                // Bottom row
+                'z': 'ئ', 'x': 'ء', 'c': 'ؤ', 'v': 'ر', 'b': 'لا', 'n': 'ى', 'm': 'ة', ',': 'و', '.': 'ز', '/': 'ظ',
+
+                // Space
+                ' ': ' '
+            },
+            shiftKeys: {
+                // Number row with shift
+                '`': 'ّ', '1': '!', '2': '@', '3': '#', '4': '$', '5': '%', '6': '^', '7': '&', '8': '*', '9': ')', '0': '(', '-': '_', '=': '+',
+
+                // Top row with shift
+                'q': 'َ', 'w': 'ً', 'e': 'ُ', 'r': 'ٌ', 't': 'لإ', 'y': 'إ', 'u': '‘', 'i': '÷', 'o': '×', 'p': '؛', '[': '<', ']': '>', '\\': '|',
+
+                // Home row with shift
+                'a': 'ِ', 's': 'ٍ', 'd': ']', 'f': '[', 'g': 'لأ', 'h': 'أ', 'j': 'ـ', 'k': '،', 'l': '/', ';': ':', "'": '"',
+
+                // Bottom row with shift
+                'z': '~', 'x': 'ْ', 'c': '}', 'v': '{', 'b': 'لآ', 'n': 'آ', 'm': '’', ',': ',', '.': '.', '/': '؟',
+
+                // Space
+                ' ': ' '
+            }
+        };
+    }
+
+  /**
+   * Get Hindi (InScript) layout
+   */
+  // prettier-ignore
+  getHindiLayout() {
+        return {
+            name: 'Hindi InScript',
+            language: 'hi',
+            keys: {
+                // Number row
+                '`': 'ॊ', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9', '0': '0', '-': '-', '=': 'ृ',
+
+                // Top row
+                'q': 'ौ', 'w': 'ै', 'e': 'ा', 'r': 'ी', 't': 'ू', 'y': 'ब', 'u': 'ह', 'i': 'ग', 'o': 'द', 'p': 'ज', '[': 'ड', ']': '़', '\\': 'ॉ',
+
+                // Home row
+                'a': 'ो', 's': 'े', 'd': '्', 'f': 'ि', 'g': 'ु', 'h': 'प', 'j': 'र', 'k': 'क', 'l': 'त', ';': 'च', "'": 'ट',
+
+                // Bottom row
+                'z': 'ॆ', 'x': 'ं', 'c': 'म', 'v': 'न', 'b': 'व', 'n': 'ल', 'm': 'स', ',': ',', '.': '.', '/': 'य',
+
+                // Space
+                ' ': ' '
+            },
+            shiftKeys: {
+                // Number row with shift
+                '`': 'ऒ', '1': 'ऍ', '2': 'ॅ', '3': '्र', '4': 'र्', '5': 'ज्ञ', '6': 'त्र', '7': 'क्ष', '8': 'श्र', '9': '(', '0': ')', '-': 'ः', '=': 'ऋ',
+
+                // Top row with shift
+                'q': 'औ', 'w': 'ऐ', 'e': 'आ', 'r': 'ई', 't': 'ऊ', 'y': 'भ', 'u': 'ङ', 'i': 'घ', 'o': 'ध', 'p': 'झ', '[': 'ढ', ']': 'ञ', '\\': 'ऑ',
+
+                // Home row with shift
+                'a': 'ओ', 's': 'ए', 'd': 'अ', 'f': 'इ', 'g': 'उ', 'h': 'फ', 'j': 'ऱ', 'k': 'ख', 'l': 'थ', ';': 'छ', "'": 'ठ',
+
+                // Bottom row with shift
+                'z': 'ऎ', 'x': 'ँ', 'c': 'ण', 'v': 'ऩ', 'b': 'ऴ', 'n': 'ळ', 'm': 'श', ',': 'ष', '.': '।', '/': 'य़',
 
                 // Space
                 ' ': ' '

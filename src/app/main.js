@@ -9,6 +9,7 @@ import { createLandscape } from '../features/landscape/landscape.js';
 import { getLand } from '../features/landscape/palettes.js';
 import { KeyboardTranslatorApp } from '../features/translator/index.js';
 import { createWord } from '../features/word/word.js';
+import { createScrollbar } from '../shared/scrollbar.js';
 
 // Features do not import each other; this file is the only place where they meet.
 const EXAMPLE = { typed: 'ghbdtn', layout: 'qwerty-en' };
@@ -24,6 +25,8 @@ const GREETINGS = {
   'qwerty-no': 'hei',
   'qwerty-ru': 'привет',
   'qwerty-il': 'שלום',
+  'arabic-101': 'مرحبا',
+  'hindi-inscript': 'नमस्ते',
 };
 const INTRO_DELAY_MS = 1200;
 
@@ -31,6 +34,10 @@ const landscape = createLandscape(document.querySelector('.landscape'));
 const chameleon = createChameleon(document.querySelector('.chameleon'));
 const word = createWord(document.querySelector('.word'));
 const isStill = matchMedia('(prefers-reduced-motion: reduce)');
+
+const fieldScrollbars = [...document.querySelectorAll('.text-field')].map((field) => createScrollbar({ scroller: field, host: field.parentElement }));
+// Phones keep their own page scrollbar: it is thin and hides itself.
+if (matchMedia('(pointer: fine)').matches) createScrollbar({ scroller: document.documentElement, host: document.body, isPage: true });
 
 let targetLayout = EXAMPLE.layout;
 let isIntroShown = false;
@@ -64,6 +71,7 @@ function playIntro() {
 }
 
 document.addEventListener('textTranslated', ({ detail }) => {
+  fieldScrollbars.forEach((scrollbar) => scrollbar.update());
   const isNewLayout = detail.targetLayout !== targetLayout;
   targetLayout = detail.targetLayout;
   if (!detail.input.trim()) {

@@ -3,6 +3,13 @@
  * Displays an interactive virtual keyboard with different skins
  */
 
+import { keyFromCharacter, keyFromCode } from '../domain/physical-key.js';
+
+const SHORTEST_LIGHT_MS = 160;
+
+/** Vowel signs cannot stand alone, so they get a dotted circle to sit on. */
+const drawable = character => (/^\p{M}/u.test(character) ? `\u25cc${character}` : character);
+
 export class VirtualKeyboard {
   constructor(containerId, keyboardLayouts) {
     this.container = document.getElementById(containerId);
@@ -11,6 +18,8 @@ export class VirtualKeyboard {
     this.currentSkin = 'modern';
     this.isShiftPressed = false;
     this.pressedKeys = new Set();
+    this.heldKeys = new Map();
+    this.lastRealKeyAt = -Infinity;
     this.callbacks = {
       onKeyPress: null,
       onKeyRelease: null,
@@ -149,7 +158,7 @@ export class VirtualKeyboard {
    */
   createKey(displayText, keyCode, className, layout = null) {
     const keyElement = document.createElement('button');
-    const accessibleName = displayText || (keyCode === ' ' ? 'Space' : keyCode);
+    const accessibleName = (layout && layout.keys[keyCode]) || displayText || (keyCode === ' ' ? 'Space' : keyCode);
     keyElement.className = `keyboard-key ${className}`;
     keyElement.type = 'button';
     keyElement.setAttribute('data-key', keyCode);
@@ -157,15 +166,18 @@ export class VirtualKeyboard {
 
     // Set display text
     if (layout && layout.keys[keyCode]) {
-      const normalChar = layout.keys[keyCode];
-      const shiftChar = layout.shiftKeys[keyCode];
+      const normalChar = drawable(layout.keys[keyCode]);
+      const shiftChar = drawable(layout.shiftKeys[keyCode]);
 
       if (normalChar !== shiftChar) {
         // Show both characters
-        keyElement.innerHTML = `
-                    <span class="key-shift">${shiftChar}</span>
-                    <span class="key-normal">${normalChar}</span>
-                `;
+        const upper = document.createElement('span');
+        upper.className = 'key-shift';
+        upper.textContent = shiftChar;
+        const lower = document.createElement('span');
+        lower.className = 'key-normal';
+        lower.textContent = normalChar;
+        keyElement.append(upper, lower);
       } else {
         keyElement.textContent = normalChar;
       }
@@ -260,31 +272,48 @@ export class VirtualKeyboard {
    * Update key visual state
    */
   updateKeyVisualState(keyCode, isPressed) {
-    const keyElement = this.container.querySelector(`[data-key="${keyCode}"]`);
+    const keyElement = this.getKeyElement(keyCode);
     if (keyElement) {
       keyElement.classList.toggle('pressed', isPressed);
     }
   }
 
   /**
-   * Highlight a key (for physical keyboard feedback)
+   * Light a key while it is held; a quick press stays visible for a moment
    */
-  highlightKey(keyCode, duration = 100) {
-    const keyElement = this.container.querySelector(`[data-key="${keyCode}"]`);
-    if (keyElement) {
-      // Remove any existing highlight
-      keyElement.classList.remove('highlighted');
+  holdKey(keyCode) {
+    this.getKeyElement(keyCode)?.classList.add('highlighted');
+    this.heldKeys.set(keyCode, performance.now());
+  }
 
-      // Add highlight with a small delay to ensure smooth animation
-      requestAnimationFrame(() => {
-        keyElement.classList.add('highlighted');
+  /**
+   * Put the light out
+   */
+  releaseKey(keyCode) {
+    const heldFor = performance.now() - (this.heldKeys.get(keyCode) ?? 0);
+    this.heldKeys.delete(keyCode);
+    setTimeout(() => {
+      if (!this.heldKeys.has(keyCode)) this.getKeyElement(keyCode)?.classList.remove('highlighted');
+    }, Math.max(0, SHORTEST_LIGHT_MS - heldFor));
+  }
 
-        // Remove highlight after duration
-        setTimeout(() => {
-          keyElement.classList.remove('highlighted');
-        }, duration);
-      });
-    }
+  /**
+   * Light the key of a character that came without a real key: from a phone or from the example
+   */
+  flashCharacter(character, layoutIds) {
+    if (performance.now() - this.lastRealKeyAt < SHORTEST_LIGHT_MS) return;
+    const all = [...layoutIds, ...this.keyboardLayouts.getLayoutIds()].map(id => this.keyboardLayouts.getLayout(id));
+    const keyCode = keyFromCharacter(character, all);
+    if (!keyCode) return;
+    this.holdKey(keyCode);
+    this.releaseKey(keyCode);
+  }
+
+  /**
+   * Find a key by its id; ids such as \\ and " do not fit into a CSS selector
+   */
+  getKeyElement(keyCode) {
+    return [...this.container.querySelectorAll('.keyboard-key')].find(key => key.dataset.key === keyCode);
   }
 
   /**
@@ -318,122 +347,40 @@ export class VirtualKeyboard {
    * Setup event listeners for physical keyboard
    */
   setupEventListeners() {
-    // Listen for physical keyboard events
     document.addEventListener('keydown', e => {
-      this.handlePhysicalKeyDown(e);
+      const keyCode = keyFromCode(e.code);
+      this.updateShift(e.shiftKey);
+      if (!keyCode) return;
+      this.lastRealKeyAt = performance.now();
+      if (!e.repeat) this.holdKey(keyCode);
     });
 
     document.addEventListener('keyup', e => {
-      this.handlePhysicalKeyUp(e);
+      this.updateShift(e.shiftKey);
+      const keyCode = keyFromCode(e.code);
+      if (keyCode) this.releaseKey(keyCode);
+      // macOS does not report the release of keys that were pressed together with Command
+      if (e.key === 'Meta') this.releaseAll();
     });
+
+    window.addEventListener('blur', () => this.releaseAll());
   }
 
   /**
-   * Handle physical keyboard key down
+   * Put out every light, for example when the window loses the focus
    */
-  handlePhysicalKeyDown(e) {
-    // Prevent default for certain keys to avoid browser shortcuts
-    if (['Tab', 'Enter', 'Backspace'].includes(e.code)) {
-      // Only prevent default if focus is on input areas
-      const activeElement = document.activeElement;
-      if (activeElement && (activeElement.tagName === 'TEXTAREA' || activeElement.tagName === 'INPUT')) {
-        // Let the input handle these keys
-        return;
-      }
-    }
-
-    // Map physical key code to our key code
-    const keyCode = this.mapPhysicalKeyCode(e.code, e.key);
-    if (keyCode) {
-      this.highlightKey(keyCode);
-
-      // Update shift state
-      if (e.shiftKey !== this.isShiftPressed) {
-        this.isShiftPressed = e.shiftKey;
-        this.updateShiftState();
-      }
-    }
+  releaseAll() {
+    [...this.heldKeys.keys()].forEach(keyCode => this.releaseKey(keyCode));
+    this.updateShift(false);
   }
 
   /**
-   * Handle physical keyboard key up
+   * Show the upper characters while Shift is held
    */
-  handlePhysicalKeyUp(e) {
-    // Update shift state
-    if (e.shiftKey !== this.isShiftPressed) {
-      this.isShiftPressed = e.shiftKey;
-      this.updateShiftState();
-    }
-  }
-
-  /**
-   * Map physical key code to our key code
-   */
-  mapPhysicalKeyCode(code, key) {
-    // Direct mappings for special keys
-    const specialMappings = {
-      ShiftLeft: 'ShiftLeft',
-      ShiftRight: 'ShiftRight',
-      Enter: 'Enter',
-      Backspace: 'Backspace',
-      Tab: 'Tab',
-      Space: ' ',
-      ControlLeft: 'ControlLeft',
-      ControlRight: 'ControlRight',
-      AltLeft: 'AltLeft',
-      AltRight: 'AltRight',
-      CapsLock: 'CapsLock',
-      Escape: 'Escape',
-      Delete: 'Delete',
-      ArrowUp: 'ArrowUp',
-      ArrowDown: 'ArrowDown',
-      ArrowLeft: 'ArrowLeft',
-      ArrowRight: 'ArrowRight',
-      Home: 'Home',
-      End: 'End',
-      PageUp: 'PageUp',
-      PageDown: 'PageDown',
-    };
-
-    if (specialMappings[code]) {
-      return specialMappings[code];
-    }
-
-    // For regular keys, use the key value (lowercase)
-    if (key.length === 1) {
-      return key.toLowerCase();
-    }
-
-    // Handle number keys
-    if (code.startsWith('Digit')) {
-      return key;
-    }
-
-    // Handle letter keys
-    if (code.startsWith('Key')) {
-      return key.toLowerCase();
-    }
-
-    // Handle punctuation and other keys
-    const punctuationMappings = {
-      Comma: ',',
-      Period: '.',
-      Slash: '/',
-      Semicolon: ';',
-      Quote: "'",
-      BracketLeft: '[',
-      BracketRight: ']',
-      Backslash: '\\',
-      Minus: '-',
-      Equal: '=',
-      Backquote: '`',
-    };
-
-    if (punctuationMappings[code]) {
-      return punctuationMappings[code];
-    }
-
-    return null;
+  updateShift(isPressed) {
+    if (isPressed === this.isShiftPressed) return;
+    this.isShiftPressed = isPressed;
+    this.updateShiftState();
   }
 
   /**

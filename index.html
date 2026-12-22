@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="src/app/styles/tokens.css" />
     <link rel="stylesheet" href="src/app/styles/base.css" />
     <link rel="stylesheet" href="src/app/styles/layout.css" />
+    <link rel="stylesheet" href="src/shared/scrollbar.css" />
     <link rel="stylesheet" href="src/features/landscape/landscape.css" />
     <link rel="stylesheet" href="src/features/chameleon/chameleon.css" />
     <link rel="stylesheet" href="src/features/word/word.css" />
@@ -72,6 +73,8 @@
               <option value="sv">Svenska</option>
               <option value="no">Norsk</option>
               <option value="he">עברית</option>
+              <option value="ar">العربية</option>
+              <option value="hi">हिन्दी</option>
             </select>
             <button class="language-menu__trigger" id="language-menu-button" type="button" aria-label="Interface language: English" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu-list">
               <span class="language-menu__flag" aria-hidden="true">EN</span>
@@ -88,6 +91,8 @@
               <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="sv" data-code="SV"><span class="language-menu__flag" aria-hidden="true">SV</span><span>Svenska</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
               <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="no" data-code="NO"><span class="language-menu__flag" aria-hidden="true">NO</span><span>Norsk</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
               <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="he" data-code="HE"><span class="language-menu__flag" aria-hidden="true">HE</span><span>עברית</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+              <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="ar" data-code="AR"><span class="language-menu__flag" aria-hidden="true">AR</span><span>العربية</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+              <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="hi" data-code="HI"><span class="language-menu__flag" aria-hidden="true">HI</span><span>हिन्दी</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
             </div>
           </div>
           <button class="theme-toggle" id="theme-toggle" type="button"><span class="theme-toggle__icon"></span></button>
@@ -147,10 +152,14 @@
                 <option value="qwerty-no" data-i18n="layout_norwegian">QWERTY (Norwegian)</option>
                 <option value="qwerty-ru" data-i18n="layout_russian">QWERTY (Russian)</option>
                 <option value="qwerty-il" data-i18n="layout_hebrew">QWERTY (Hebrew)</option>
+                <option value="arabic-101" data-i18n="layout_arabic">Arabic (101)</option>
+                <option value="hindi-inscript" data-i18n="layout_hindi">Hindi (InScript)</option>
             </select>
           </div>
           <label class="field-label field-label--text" for="inputText" data-i18n="input_label">Type here (your physical keyboard)</label>
-          <textarea class="text-field" id="inputText" dir="auto" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Just start typing: the big word follows you." data-i18n-placeholder="start_typing"></textarea>
+          <div class="text-box">
+            <textarea class="text-field" id="inputText" dir="auto" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Just start typing: the big word follows you." data-i18n-placeholder="start_typing"></textarea>
+          </div>
           <div class="actions">
             <button class="button" id="pasteInputBtn" type="button" data-i18n="paste_button">Paste</button>
             <button class="button" id="copyInputBtn" type="button" data-i18n="copy_button">Copy</button>
@@ -171,10 +180,14 @@
                 <option value="qwerty-no" data-i18n="layout_norwegian">QWERTY (Norwegian)</option>
                 <option value="qwerty-ru" data-i18n="layout_russian">QWERTY (Russian)</option>
                 <option value="qwerty-il" data-i18n="layout_hebrew">QWERTY (Hebrew)</option>
+                <option value="arabic-101" data-i18n="layout_arabic">Arabic (101)</option>
+                <option value="hindi-inscript" data-i18n="layout_hindi">Hindi (InScript)</option>
             </select>
           </div>
           <label class="field-label field-label--text" for="outputText" data-i18n="output_label">Translated output</label>
-          <textarea class="text-field" id="outputText" dir="auto" readonly placeholder="Translated text will appear here..." data-i18n-placeholder="output_placeholder"></textarea>
+          <div class="text-box">
+            <textarea class="text-field" id="outputText" dir="auto" readonly placeholder="Translated text will appear here..." data-i18n-placeholder="output_placeholder"></textarea>
+          </div>
           <div class="actions">
             <button class="button button--main" id="copyOutputBtn" type="button" data-i18n="copy_button">Copy</button>
           </div>

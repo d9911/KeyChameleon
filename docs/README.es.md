@@ -17,13 +17,13 @@
 
 ## Funciones
 
-- Convierte entre diez distribuciones: QWERTY de EE. UU. y británica, alemana, AZERTY francesa, italiana, española, sueca, noruega, rusa y hebrea.
+- Convierte entre doce distribuciones: QWERTY de EE. UU. y británica, alemana, AZERTY francesa, italiana, española, sueca, noruega, rusa, hebrea, árabe (101) e hindi (InScript).
 - Muestra la última palabra en letras gigantes mientras escribes.
 - Cada distribución tiene su propia tierra: el paisaje, el camaleón y la interfaz cambian de color a la vez, de noche en el tema oscuro y de día en el claro.
-- Muestra la distribución elegida en un teclado virtual con tres aspectos: crepúsculo, máquina de escribir y solo letras.
+- Muestra la distribución elegida en un teclado virtual con tres aspectos: crepúsculo, máquina de escribir y solo letras. La tecla pulsada se ilumina por su lugar, sea cual sea la distribución activa en el sistema.
 - Intercambia las distribuciones, copia, pega y borra el texto con un botón.
 - Cuenta caracteres, palabras y teclas pulsadas; el modo de juego añade velocidad y tiempo.
-- Habla nueve idiomas; en hebreo la página se invierte de derecha a izquierda.
+- Habla once idiomas; en hebreo y árabe la página se invierte de derecha a izquierda.
 - Recuerda distribuciones, tema e idioma en el navegador.
 
 ## Capturas
@@ -64,7 +64,7 @@ src/              código de la aplicación
     design-prompt/ descripción del diseño
     language/      menú de idiomas y traducciones
     theme/         temas claro, oscuro y del sistema
-  shared/         puntos de ruptura
+  shared/         puntos de ruptura, barra de desplazamiento
   fonts/          fuentes (SIL OFL 1.1)
   img/            iconos
 tools/            regenera los iconos
