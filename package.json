@@ -1,0 +1,26 @@
+{
+  "name": "key-chameleon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Converts text between keyboard layouts, with a virtual keyboard and typing statistics.",
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler dev",
+    "check": "node .github/scripts/check-site.mjs",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d9911/KeyChameleon.git"
+  },
+  "author": {
+    "name": "Denis Gutsuliak",
+    "email": "admin@d9911.org",
+    "url": "https://d9911.org/"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "bugs": {
+    "url": "https://github.com/d9911/KeyChameleon/issues"
+  },
+  "homepage": "https://chameleon.d9911.org/"
+}

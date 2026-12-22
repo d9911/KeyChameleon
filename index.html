@@ -8,36 +8,25 @@
     <meta name="theme-color" content="#080b12" />
 
     <!-- Template CSS -->
-    <link rel="stylesheet" href="src/style/base/variables.css" />
-    <link rel="stylesheet" href="src/style/base/reset.css" />
-    <link rel="stylesheet" href="src/style/base/base.css" />
-    <link rel="stylesheet" href="src/style/components/header.css" />
-    <link rel="stylesheet" href="src/style/components/footer.css" />
-    <link rel="stylesheet" href="src/style/base/responsive.css" />
-    <link rel="stylesheet" href="src/style/themes/theme-dark-glass.css" />
+    <link rel="stylesheet" href="src/app/styles/tokens.css" />
+    <link rel="stylesheet" href="src/app/styles/reset.css" />
+    <link rel="stylesheet" href="src/app/styles/base.css" />
+    <link rel="stylesheet" href="src/app/styles/header.css" />
+    <link rel="stylesheet" href="src/app/styles/footer.css" />
+    <link rel="stylesheet" href="src/app/styles/responsive.css" />
+    <link rel="stylesheet" href="src/features/theme/dark-glass.css" />
 
     <!-- Translator-specific CSS -->
-    <link rel="stylesheet" href="src/style/translator/keyboard.css?v=1.1.0" />
-    <link rel="stylesheet" href="src/style/translator/translator.css?v=1.1.0" />
-    <link rel="stylesheet" href="src/style/components/hero.css" />
+    <link rel="stylesheet" href="src/features/translator/ui/keyboard.css" />
+    <link rel="stylesheet" href="src/features/game-mode/game-mode.css" />
+    <link rel="stylesheet" href="src/features/translator/ui/translator.css" />
+    <link rel="stylesheet" href="src/app/styles/hero.css" />
 
-    <!-- Template JavaScript - Load in order without defer for dependencies -->
-    <script defer src="src/script/core/utils.js"></script>
-    <script defer src="src/script/core/i18n.js"></script>
-    <script defer src="src/script/core/theme.js"></script>
-    <script defer src="src/script/core/responsive.js"></script>
-    <script defer src="src/script/core/language-menu.js"></script>
+    <script defer src="src/vendor/gear/animations.js"></script>
+    <script type="module" src="src/app/main.js"></script>
 
     <!-- Gear Animation Script -->
-    <script src="src/img/gear/Animations/animations.js"></script>
 
-    <!-- Translator JavaScript -->
-    <script defer src="src/script/translator/keyboard-layouts.js"></script>
-    <script defer src="src/script/translator/virtual-keyboard.js"></script>
-    <script defer src="src/script/translator/layout-translator.js"></script>
-    <script defer src="src/script/translator/game-mode.js"></script>
-    <script defer src="src/script/translator/main.js"></script>
-    <script defer src="src/script/translator/try-example.js"></script>
     <meta name="description" content="Переводите текст между QWERTY и ЙЦУКЕН, используйте виртуальную клавиатуру и игровой режим." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="color-scheme" content="dark" />
@@ -52,10 +41,10 @@
   <meta name="twitter:title" content="KeyChameleon — перевод раскладки клавиатуры" />
   <meta name="twitter:description" content="Переводите текст между QWERTY и ЙЦУКЕН, используйте виртуальную клавиатуру и игровой режим." />
   <meta name="twitter:image" content="https://chameleon.d9911.org/src/img/icon-512x512.png" />
-  <link rel="icon" href="src/favicon.ico" sizes="any" />
+  <link rel="icon" href="src/img/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="src/img/icon-32x32.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="src/img/icon-192x192.png" />
-  <link rel="manifest" href="src/manifest.json" />
+  <link rel="manifest" href="src/manifest.webmanifest" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",

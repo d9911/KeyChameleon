@@ -18,5 +18,5 @@ for size in (16, 32, 48, 72, 96, 128, 144, 152, 192, 256, 384, 512):
     render(size).save(ROOT / f"src/img/icon-{size}x{size}.png")
 
 # favicon.ico: вкладке браузера нужен только хамелеон
-small.save(ROOT / "src/favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+small.save(ROOT / "src/img/favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
 print("Иконки собраны")

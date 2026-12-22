@@ -1,73 +1,72 @@
 # KeyChameleon
 
-<img src="src/img/icon-192x192.png" alt="KeyChameleon icon" width="96">
+<img src="src/img/icon-192x192.png" alt="KeyChameleon" width="96">
 
-English | [Español](README.es.md) | [Русский](README.ru.md)
+[English](README.md) · [Русский](docs/README.ru.md) · [Español](docs/README.es.md)
 
 ![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
 ![UI HTML & CSS](https://img.shields.io/badge/UI-HTML%20%26%20CSS-E34F26?logo=html5&logoColor=white)
-[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+[![Check](https://github.com/d9911/KeyChameleon/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/KeyChameleon/actions/workflows/check.yml)
 
 **Typed `ghbdtn` instead of `привет`?** KeyChameleon converts text between keyboard layouts right in your browser. 🦎
 
-![KeyChameleon interface](docs/screenshot.png)
+**Live:** [chameleon.d9911.org](https://chameleon.d9911.org/)
 
-KeyChameleon is a browser-based keyboard-layout translator with a virtual keyboard and optional typing statistics.
+![Letters typed in the wrong layout turn into Russian words](docs/demo.gif)
 
-## Purpose
+## Features
 
-Convert text between supported keyboard layouts while showing the selected target layout on a virtual keyboard.
+- Converts between ten layouts: US and British QWERTY, German, French AZERTY, Italian, Spanish, Swedish, Norwegian, Russian, and Hebrew.
+- Shows the target layout on a virtual keyboard with three skins.
+- Copies, pastes, and clears the text with one button.
+- Tracks typing speed and session time in the optional game mode.
+- Speaks nine interface languages; the page mirrors itself for Hebrew.
+- Remembers layouts, theme, and language in the browser.
 
-## Web address
+## Run locally
 
-[chameleon.d9911.org](https://chameleon.d9911.org/)
-
-## Confirmed features
-
-- Converts between ten configured layouts: US and British QWERTY, German QWERTY, French AZERTY, Italian, Spanish, Swedish, Norwegian, Russian, and Hebrew QWERTY.
-- Provides source and target selectors, text input and output, plus a virtual keyboard.
-- Includes optional game-mode tracking for typing speed and session time.
-- Keeps translator and game-mode settings in browser local storage.
-
-## Use
-
-1. Choose source and target layouts.
-2. Type or paste text into the input area.
-3. Read the translated output and use the virtual keyboard if needed.
-
-## Local start
-
-Translations are loaded with `fetch`, so serve the repository over HTTP:
+This is a static site made of ES modules, so it needs an HTTP server; opening the file directly does not work. With Node.js 22 or later:
 
 ```bash
-python3 -m http.server 8000
+npm run dev     # Wrangler with the production headers
+npm run check   # syntax and local file references
+npm test        # domain tests
 ```
 
-Open [http://localhost:8000](http://localhost:8000).
+Without Node.js, run `python3 -m http.server 8000` and open [http://localhost:8000](http://localhost:8000).
 
 ## Structure
 
-- `index.html` assembles the application interface.
-- `src/script/core/` contains localization, theme, responsive, and language-menu code.
-- `src/script/translator/` contains layout mappings, translation, virtual-keyboard, game-mode, and application code.
-- `src/i18n/`, `src/style/`, and `src/img/` contain translations, styles, and local visual assets.
+```text
+wrangler.jsonc    Cloudflare deployment settings
+index.html        markup and metadata
+src/              application code
+  app/            entry point that connects the features, global styles
+  features/
+    translator/   layouts and conversion: domain → ui
+    game-mode/    typing statistics
+    language/     language menu and translations
+    theme/        light, dark and system themes
+  shared/         breakpoints
+  vendor/         gear animation
+  img/            icons
+tools/            rebuilds the icons
+```
 
-## Internationalization and themes
+`domain` holds rules without browser APIs and is covered by tests. Features do not import each other; `src/app/main.js` connects them. The page loads these modules directly, without a build step.
 
-JSON translation files for English, Spanish, Russian, German, French, Italian, Swedish, Norwegian, and Hebrew are loaded from `src/i18n/`; the chosen language is persisted in local storage. The theme control cycles through light, dark, and system modes and persists its selection.
+`docs/archive/` keeps old notes and test pages that the site does not use; it is not published.
 
-## Deployment
+## Technologies
 
-`wrangler.jsonc` declares the `chameleon` application and serves static assets from the repository root (`.`).
-
-## Technology
-
-Static HTML, CSS, and browser JavaScript; no package manifest is present in the repository root.
-
-## License
-
-See [LICENSE](LICENSE) for the complete license text and project-specific terms.
+HTML, CSS, JavaScript, Clipboard API, and Web Storage API.
 
 ## Author
 
 Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2025–2026.
+
+## License
+
+Read the complete terms in [LICENSE](LICENSE).
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
