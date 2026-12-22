@@ -17,16 +17,21 @@
 
 ## Funciones
 
-- Convierte entre doce distribuciones: QWERTY de EE. UU. y británica, alemana, AZERTY francesa, italiana, española, sueca, noruega, rusa, hebrea, árabe (101) e hindi (InScript).
+- Convierte entre 96 distribuciones: de QWERTY y la rusa a la griega, la georgiana, la tailandesa y la cheroqui. Los acentos esperan a su letra y las letras coreanas se unen en sílabas. Las distribuciones del mundo proceden de [xkeyboard-config](https://www.freedesktop.org/wiki/Software/XKeyboardConfig/) 2.41.
+- Detecta un texto que ya está en la distribución de destino y propone intercambiar las dos.
 - Muestra la última palabra en letras gigantes mientras escribes.
 - Cada distribución tiene su propia tierra: el paisaje, el camaleón y la interfaz cambian de color a la vez, de noche en el tema oscuro y de día en el claro.
 - Muestra la distribución elegida en un teclado virtual con tres aspectos: crepúsculo, máquina de escribir y solo letras. La tecla pulsada se ilumina por su lugar, sea cual sea la distribución activa en el sistema.
 - Intercambia las distribuciones, copia, pega y borra el texto con un botón.
 - Cuenta caracteres, palabras y teclas pulsadas; el modo de juego añade velocidad y tiempo.
-- Habla once idiomas; en hebreo y árabe la página se invierte de derecha a izquierda.
+- Habla diecinueve idiomas; en hebreo y árabe la página se invierte de derecha a izquierda.
 - Recuerda distribuciones, tema e idioma en el navegador.
 
 ## Capturas
+
+Cada distribución tiene su propia tierra y su propia palabra. Aquí hay 12 de las 96:
+
+![Doce tierras: ucraniana, kazaja, griega, georgiana, armenia, tailandesa, coreana, birmana, persa, turca, cheroqui y tamil](keychameleon-world.png)
 
 | Rusa: crepúsculo violeta | Española: atardecer rojo |
 | --- | --- |
@@ -85,5 +90,7 @@ Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2025–2026.
 ## Licencia
 
 Las condiciones completas están en [LICENSE](../LICENSE).
+
+Las fuentes se distribuyen bajo la SIL Open Font License 1.1 (textos en [src/fonts](../src/fonts)); las distribuciones del mundo, bajo las licencias permisivas de [xkeyboard-config](../src/features/translator/domain/world-layouts-LICENSE.txt).
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](../LICENSE)

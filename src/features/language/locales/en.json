@@ -7,18 +7,6 @@
   "try_example": "Try “ghbdtn”",
   "source_layout": "Source layout",
   "target_layout": "Target layout",
-  "layout_en_us": "QWERTY (English, US)",
-  "layout_british": "QWERTY (British)",
-  "layout_german": "QWERTY (German)",
-  "layout_french": "AZERTY (French)",
-  "layout_italian": "QWERTY (Italian)",
-  "layout_spanish": "QWERTY (Spanish)",
-  "layout_swedish": "QWERTY (Swedish)",
-  "layout_norwegian": "QWERTY (Norwegian)",
-  "layout_russian": "QWERTY (Russian)",
-  "layout_hebrew": "QWERTY (Hebrew)",
-  "layout_arabic": "Arabic (101)",
-  "layout_hindi": "Hindi (InScript)",
   "keyboard_skin": "Keyboard skin",
   "input_label": "Type here (your physical keyboard)",
   "input_placeholder": "Start typing...",
@@ -63,5 +51,6 @@
   "skin_minimal": "Letters only",
   "footer_nav": "Project links",
   "design_copied": "Design prompt copied",
-  "design_copy_failed": "Could not copy the design prompt"
+  "design_copy_failed": "Could not copy the design prompt",
+  "hint_swap": "This text is already in the target layout."
 }

@@ -17,16 +17,21 @@
 
 ## Features
 
-- Converts between twelve layouts: US and British QWERTY, German, French AZERTY, Italian, Spanish, Swedish, Norwegian, Russian, Hebrew, Arabic (101), and Hindi (InScript).
+- Converts between 96 layouts, from US QWERTY and Russian to Greek, Georgian, Thai, and Cherokee. Accents wait for their letter, and Korean letters join into syllables. The world layouts come from [xkeyboard-config](https://www.freedesktop.org/wiki/Software/XKeyboardConfig/) 2.41.
+- Notices a text that is already in the target layout and offers to swap the two.
 - Shows the last word in giant letters while you type.
 - Gives every layout its own land: the landscape, the chameleon, and the interface change colours together, by night in the dark theme and by day in the light one.
 - Shows the target layout on a virtual keyboard with three skins: dusk, typewriter, and letters only. The pressed key lights up by its place, whatever layout is switched on in the system.
 - Swaps the layouts, copies, pastes, and clears the text with one button.
 - Counts characters, words, and pressed keys; the game mode adds typing speed and time.
-- Speaks eleven interface languages; the page mirrors itself for Hebrew and Arabic.
+- Speaks nineteen interface languages; the page mirrors itself for Hebrew and Arabic.
 - Remembers layouts, theme, and language in the browser.
 
 ## Screenshots
+
+Every layout has its own land and its own word. Here are 12 of the 96:
+
+![Twelve lands: Ukrainian, Kazakh, Greek, Georgian, Armenian, Thai, Korean, Burmese, Persian, Turkish, Cherokee, and Tamil](docs/keychameleon-world.png)
 
 | Russian: purple dusk | Spanish: red sunset |
 | --- | --- |
@@ -85,5 +90,7 @@ Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2025–2026.
 ## License
 
 Read the complete terms in [LICENSE](LICENSE).
+
+Fonts are under the SIL Open Font License 1.1 (texts in [src/fonts](src/fonts)); the world layouts are under the permissive licences of [xkeyboard-config](src/features/translator/domain/world-layouts-LICENSE.txt).
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)

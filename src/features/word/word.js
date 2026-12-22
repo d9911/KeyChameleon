@@ -1,6 +1,6 @@
 const LONGEST = 18; // letters; of a longer word the end is shown
 const FLIP_MS = 90;
-const JOINED = /[\p{Script=Arabic}\p{Script=Devanagari}]/u; // letters of these scripts are drawn together
+const APART = /^[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\p{Script=Hebrew}\p{Script=Armenian}\p{Script=Georgian}\p{Script=Hangul}\p{Script=Common}\p{Script=Inherited}]*$/u; // letters of other scripts touch each other
 
 const segmenter = globalThis.Intl?.Segmenter && new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const split = (word) => (segmenter ? [...segmenter.segment(word)].map(({ segment }) => segment) : [...word]);
@@ -16,7 +16,7 @@ export function createWord(element) {
   }
 
   function show(word) {
-    const isJoined = JOINED.test(word);
+    const isJoined = !APART.test(word);
     const all = split(word).slice(-LONGEST);
     const letters = isJoined ? [all.join('')] : all;
     element.classList.toggle('is-joined', isJoined);
@@ -54,7 +54,7 @@ export function createWord(element) {
       timers.push(setTimeout(onStart, delay));
       const letters = split(to);
       const rest = split(from);
-      letters.forEach((_, i) => timers.push(setTimeout(() => show([...letters.slice(0, i + 1), ...(JOINED.test(to) ? [] : rest.slice(i + 1))].join('')), delay + 260 + i * FLIP_MS)));
+      letters.forEach((_, i) => timers.push(setTimeout(() => show([...letters.slice(0, i + 1), ...(APART.test(to) ? rest.slice(i + 1) : [])].join('')), delay + 260 + i * FLIP_MS)));
     },
   };
 }

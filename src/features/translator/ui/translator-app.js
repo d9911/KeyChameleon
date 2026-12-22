@@ -5,6 +5,7 @@
 
 import { KeyboardLayouts } from '../domain/keyboard-layouts.js';
 import { LayoutTranslator } from '../domain/layout-translator.js';
+import { fillLayoutLists } from './layout-options.js';
 import { VirtualKeyboard } from './virtual-keyboard.js';
 
 const localeUrl = lang => new URL(`../../language/locales/${lang}.json`, import.meta.url);
@@ -207,6 +208,7 @@ export class KeyboardTranslatorApp {
   initializeTranslator() {
     // Initialize keyboard layouts
     this.keyboardLayouts = new KeyboardLayouts();
+    fillLayoutLists([this.elements.sourceLayout, this.elements.targetLayout], this.keyboardLayouts.getAllLayouts());
     // Initialize layout translator
     this.layoutTranslator = new LayoutTranslator(this.keyboardLayouts);
     // Initialize virtual keyboard
@@ -296,6 +298,10 @@ export class KeyboardTranslatorApp {
 
     // Swap layouts button
     document.getElementById('swapLayoutsBtn')?.addEventListener('click', () => this.swapLayouts());
+    document.getElementById('swapHintBtn')?.addEventListener('click', () => {
+      this.swapLayouts();
+      this.elements.inputText?.focus();
+    });
 
     // Clear input button
     const clearInputBtn = document.getElementById('clearInputBtn');
@@ -395,8 +401,9 @@ export class KeyboardTranslatorApp {
     const savedSettings = this.loadSettings();
 
     // Get default values
-    const sourceLayout = savedSettings.sourceLayout || 'qwerty-en';
-    const targetLayout = savedSettings.targetLayout || 'qwerty-ru';
+    const known = this.keyboardLayouts.getAllLayouts();
+    const sourceLayout = known[savedSettings.sourceLayout] ? savedSettings.sourceLayout : 'qwerty-en';
+    const targetLayout = known[savedSettings.targetLayout] ? savedSettings.targetLayout : 'qwerty-ru';
     const keyboardSkin = savedSettings.keyboardSkin || 'modern';
 
     // Set source layout
@@ -771,9 +778,19 @@ export class KeyboardTranslatorApp {
   }
 
   /**
+   * The system layout is already the target one: nothing changes until the layouts are swapped
+   */
+  offerSwap() {
+    const hint = document.getElementById('swapHint');
+    const text = this.elements.inputText?.value ?? '';
+    hint.hidden = !this.keyboardLayouts.isTypedInTarget(text, this.layoutTranslator.getSourceLayout(), this.layoutTranslator.getTargetLayout());
+  }
+
+  /**
    * Tell the page about the current text and layouts
    */
   announce() {
+    this.offerSwap();
     document.dispatchEvent(
       new CustomEvent('textTranslated', {
         detail: {

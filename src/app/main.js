@@ -7,13 +7,13 @@ import { createDesignPrompt } from '../features/design-prompt/design-prompt.js';
 import { GameModeManager } from '../features/game-mode/index.js';
 import { createLandscape } from '../features/landscape/landscape.js';
 import { getLand } from '../features/landscape/palettes.js';
-import { KeyboardTranslatorApp } from '../features/translator/index.js';
+import { KeyboardTranslatorApp, WORLD_LAYOUTS } from '../features/translator/index.js';
 import { createWord } from '../features/word/word.js';
 import { createScrollbar } from '../shared/scrollbar.js';
 
 // Features do not import each other; this file is the only place where they meet.
 const EXAMPLE = { typed: 'ghbdtn', layout: 'qwerty-en' };
-/** Every land says hello in its own language while the text is empty. */
+/** Every land says hello in its own language while the text is empty; the world layouts bring their own word. */
 const GREETINGS = {
   'qwerty-en': 'hello',
   'qwerty-uk': 'hello',
@@ -28,6 +28,7 @@ const GREETINGS = {
   'arabic-101': 'مرحبا',
   'hindi-inscript': 'नमस्ते',
 };
+const greet = (layout) => GREETINGS[layout] ?? WORLD_LAYOUTS[layout].hello ?? WORLD_LAYOUTS[layout].native;
 const INTRO_DELAY_MS = 1200;
 
 const landscape = createLandscape(document.querySelector('.landscape'));
@@ -56,12 +57,12 @@ function recolor(layout = targetLayout) {
 function playIntro() {
   isIntroShown = true;
   if (isStill.matches) {
-    word.show(GREETINGS[targetLayout]);
+    word.show(greet(targetLayout));
     recolor();
     return;
   }
   recolor(EXAMPLE.layout);
-  word.turn(EXAMPLE.typed, GREETINGS[targetLayout], {
+  word.turn(EXAMPLE.typed, greet(targetLayout), {
     delay: INTRO_DELAY_MS,
     onStart: () => {
       chameleon.catchLetter();
@@ -79,7 +80,7 @@ document.addEventListener('textTranslated', ({ detail }) => {
       playIntro();
       return;
     }
-    word.show(GREETINGS[targetLayout]);
+    word.show(greet(targetLayout));
     if (isNewLayout) recolor();
     return;
   }

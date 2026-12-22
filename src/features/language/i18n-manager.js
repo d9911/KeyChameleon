@@ -8,7 +8,7 @@ export class I18nManager {
   constructor() {
     this.currentLanguage = 'en';
     this.translations = {};
-    this.supportedLanguages = ['en', 'es', 'ru', 'de', 'fr', 'it', 'sv', 'no', 'he', 'ar', 'hi'];
+    this.supportedLanguages = ['en', 'es', 'ru', 'de', 'fr', 'it', 'sv', 'no', 'he', 'ar', 'hi', 'uk', 'pl', 'pt', 'tr', 'cs', 'zh', 'ja', 'ko'];
     this.storageKey = 'language';
     this.fallbackLanguage = 'en';
 

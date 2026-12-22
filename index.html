@@ -75,6 +75,14 @@
               <option value="he">עברית</option>
               <option value="ar">العربية</option>
               <option value="hi">हिन्दी</option>
+              <option value="uk">Українська</option>
+              <option value="pl">Polski</option>
+              <option value="pt">Português</option>
+              <option value="tr">Türkçe</option>
+              <option value="cs">Čeština</option>
+              <option value="zh">中文</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
             </select>
             <button class="language-menu__trigger" id="language-menu-button" type="button" aria-label="Interface language: English" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu-list">
               <span class="language-menu__flag" aria-hidden="true">EN</span>
@@ -93,6 +101,14 @@
               <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="he" data-code="HE"><span class="language-menu__flag" aria-hidden="true">HE</span><span>עברית</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
               <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="ar" data-code="AR"><span class="language-menu__flag" aria-hidden="true">AR</span><span>العربية</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
               <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="hi" data-code="HI"><span class="language-menu__flag" aria-hidden="true">HI</span><span>हिन्दी</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+              <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="uk" data-code="UK"><span class="language-menu__flag" aria-hidden="true">UK</span><span>Українська</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+              <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="pl" data-code="PL"><span class="language-menu__flag" aria-hidden="true">PL</span><span>Polski</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+              <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="pt" data-code="PT"><span class="language-menu__flag" aria-hidden="true">PT</span><span>Português</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+              <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="tr" data-code="TR"><span class="language-menu__flag" aria-hidden="true">TR</span><span>Türkçe</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+              <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="cs" data-code="CS"><span class="language-menu__flag" aria-hidden="true">CS</span><span>Čeština</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+              <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="zh" data-code="ZH"><span class="language-menu__flag" aria-hidden="true">ZH</span><span>中文</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+              <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="ja" data-code="JA"><span class="language-menu__flag" aria-hidden="true">JA</span><span>日本語</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
+              <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="ko" data-code="KO"><span class="language-menu__flag" aria-hidden="true">KO</span><span>한국어</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
             </div>
           </div>
           <button class="theme-toggle" id="theme-toggle" type="button"><span class="theme-toggle__icon"></span></button>
@@ -142,18 +158,7 @@
           <label class="field-label" for="sourceLayout" data-i18n="source_layout">Source layout</label>
           <div>
             <select class="select" id="sourceLayout">
-                <option value="qwerty-en" data-i18n="layout_en_us">QWERTY (English, US)</option>
-                <option value="qwerty-uk" data-i18n="layout_british">QWERTY (British)</option>
-                <option value="qwerty-de" data-i18n="layout_german">QWERTY (German)</option>
-                <option value="qwerty-fr" data-i18n="layout_french">AZERTY (French)</option>
-                <option value="qwerty-it" data-i18n="layout_italian">QWERTY (Italian)</option>
-                <option value="qwerty-es" data-i18n="layout_spanish">QWERTY (Spanish)</option>
-                <option value="qwerty-sv" data-i18n="layout_swedish">QWERTY (Swedish)</option>
-                <option value="qwerty-no" data-i18n="layout_norwegian">QWERTY (Norwegian)</option>
-                <option value="qwerty-ru" data-i18n="layout_russian">QWERTY (Russian)</option>
-                <option value="qwerty-il" data-i18n="layout_hebrew">QWERTY (Hebrew)</option>
-                <option value="arabic-101" data-i18n="layout_arabic">Arabic (101)</option>
-                <option value="hindi-inscript" data-i18n="layout_hindi">Hindi (InScript)</option>
+              <option value="qwerty-en">American English</option>
             </select>
           </div>
           <label class="field-label field-label--text" for="inputText" data-i18n="input_label">Type here (your physical keyboard)</label>
@@ -170,18 +175,7 @@
           <label class="field-label" for="targetLayout" data-i18n="target_layout">Target layout</label>
           <div>
             <select class="select" id="targetLayout">
-                <option value="qwerty-en" data-i18n="layout_en_us">QWERTY (English, US)</option>
-                <option value="qwerty-uk" data-i18n="layout_british">QWERTY (British)</option>
-                <option value="qwerty-de" data-i18n="layout_german">QWERTY (German)</option>
-                <option value="qwerty-fr" data-i18n="layout_french">AZERTY (French)</option>
-                <option value="qwerty-it" data-i18n="layout_italian">QWERTY (Italian)</option>
-                <option value="qwerty-es" data-i18n="layout_spanish">QWERTY (Spanish)</option>
-                <option value="qwerty-sv" data-i18n="layout_swedish">QWERTY (Swedish)</option>
-                <option value="qwerty-no" data-i18n="layout_norwegian">QWERTY (Norwegian)</option>
-                <option value="qwerty-ru" data-i18n="layout_russian">QWERTY (Russian)</option>
-                <option value="qwerty-il" data-i18n="layout_hebrew">QWERTY (Hebrew)</option>
-                <option value="arabic-101" data-i18n="layout_arabic">Arabic (101)</option>
-                <option value="hindi-inscript" data-i18n="layout_hindi">Hindi (InScript)</option>
+              <option value="qwerty-ru">Russian — Русский</option>
             </select>
           </div>
           <label class="field-label field-label--text" for="outputText" data-i18n="output_label">Translated output</label>
@@ -195,6 +189,9 @@
         <button class="swap" id="swapLayoutsBtn" type="button" aria-label="Swap layouts" data-i18n-label="swap_layouts">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4" /></svg>
         </button>
+      </div>
+      <div role="status">
+        <p class="swap-hint" id="swapHint" hidden><span data-i18n="hint_swap">This text is already in the target layout.</span> <button class="button" id="swapHintBtn" type="button" data-i18n="swap_layouts">Swap layouts</button></p>
       </div>
       <p class="feedback" id="feedback" role="status"></p>
 

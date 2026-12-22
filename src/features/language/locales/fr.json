@@ -7,18 +7,6 @@
   "try_example": "Essayer « ghbdtn »",
   "source_layout": "Disposition source",
   "target_layout": "Disposition cible",
-  "layout_en_us": "QWERTY (anglais, US)",
-  "layout_british": "QWERTY (britannique)",
-  "layout_german": "QWERTY (allemand)",
-  "layout_french": "AZERTY (français)",
-  "layout_italian": "QWERTY (italien)",
-  "layout_spanish": "QWERTY (espagnol)",
-  "layout_swedish": "QWERTY (suédois)",
-  "layout_norwegian": "QWERTY (norvégien)",
-  "layout_russian": "QWERTY (russe)",
-  "layout_hebrew": "QWERTY (hébreu)",
-  "layout_arabic": "Arabe (101)",
-  "layout_hindi": "Hindi (InScript)",
   "keyboard_skin": "Style du clavier",
   "input_label": "Tapez ici (votre clavier physique)",
   "input_placeholder": "Commencez à taper...",
@@ -63,5 +51,6 @@
   "skin_minimal": "Lettres seules",
   "footer_nav": "Liens du projet",
   "design_copied": "Design prompt copied",
-  "design_copy_failed": "Could not copy the design prompt"
+  "design_copy_failed": "Could not copy the design prompt",
+  "hint_swap": "Ce texte est déjà dans la disposition cible."
 }

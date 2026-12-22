@@ -3,6 +3,19 @@
  * Defines key mappings between different keyboard layouts
  */
 
+import { compose, spell } from './compose.js';
+import { KEY_ORDER, WORLD_LAYOUTS } from './world-layouts.js';
+
+/** Turns the short record of a world layout into the maps used below. */
+function unfold({ keys, shift, ...about }) {
+  const small = [...keys];
+  const toMap = characters => ({ ...Object.fromEntries(characters), ' ': ' ' });
+  // Greek has Σ on two keys: the one where the small letter is σ goes first
+  const isPair = ([key, character]) => character.toLowerCase() === small[KEY_ORDER.indexOf(key)];
+  const large = [...shift].map((character, i) => [KEY_ORDER[i], character]);
+  return { ...about, keys: toMap(small.map((character, i) => [KEY_ORDER[i], character])), shiftKeys: toMap([...large.filter(isPair), ...large.filter(pair => !isPair(pair))]) };
+}
+
 export class KeyboardLayouts {
   constructor() {
     this.layouts = {
@@ -18,6 +31,7 @@ export class KeyboardLayouts {
       'qwerty-il': this.getQwertyHebrewLayout(),
       'arabic-101': this.getArabicLayout(),
       'hindi-inscript': this.getHindiLayout(),
+      ...Object.fromEntries(Object.entries(WORLD_LAYOUTS).map(([id, layout]) => [id, unfold(layout)])),
     };
 
     this.layoutNames = {
@@ -33,6 +47,7 @@ export class KeyboardLayouts {
       'qwerty-il': 'QWERTY (Hebrew)',
       'arabic-101': 'Arabic (101)',
       'hindi-inscript': 'Hindi (InScript)',
+      ...Object.fromEntries(Object.entries(WORLD_LAYOUTS).map(([id, { name }]) => [id, name])),
     };
   }
 
@@ -751,18 +766,26 @@ export class KeyboardLayouts {
       return text;
     }
 
-    let result = '';
+    const source = this.getLayout(sourceLayoutId);
+    const target = this.getLayout(targetLayoutId);
+    if (!source || !target) return text;
 
-    for (let i = 0; i < text.length; i++) {
-      const char = text[i];
+    // A letter like é may take two keys, so it is taken apart first and put together at the end
+    const typed = [...text].flatMap(char => spell(char, source));
+    return compose(typed.map(char => this.translateCharacter(char, sourceLayoutId, targetLayoutId)).join(''), target);
+  }
 
-      // Translate the character directly (the method will handle shift detection)
-      const translatedChar = this.translateCharacter(char, sourceLayoutId, targetLayoutId);
-
-      result += translatedChar;
-    }
-
-    return result;
+  /**
+   * True when the text has letters of the target layout only, so there is nothing left to translate
+   */
+  isTypedInTarget(text, sourceLayoutId, targetLayoutId) {
+    const letters = [...text].filter(char => /\p{L}/u.test(char));
+    const isOn = layoutId => {
+      const layout = this.getLayout(layoutId);
+      const characters = new Set([...Object.values(layout.keys), ...Object.values(layout.shiftKeys)]);
+      return char => spell(char, layout).every(sign => characters.has(sign));
+    };
+    return letters.length > 1 && letters.every(isOn(targetLayoutId)) && !letters.some(isOn(sourceLayoutId));
   }
 
   /**

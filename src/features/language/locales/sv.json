@@ -7,18 +7,6 @@
   "try_example": "Testa ”ghbdtn”",
   "source_layout": "Källayout",
   "target_layout": "Mållayout",
-  "layout_en_us": "QWERTY (engelska, USA)",
-  "layout_british": "QWERTY (brittisk)",
-  "layout_german": "QWERTY (tyska)",
-  "layout_french": "AZERTY (franska)",
-  "layout_italian": "QWERTY (italienska)",
-  "layout_spanish": "QWERTY (spanska)",
-  "layout_swedish": "QWERTY (svenska)",
-  "layout_norwegian": "QWERTY (norska)",
-  "layout_russian": "QWERTY (ryska)",
-  "layout_hebrew": "QWERTY (hebreiska)",
-  "layout_arabic": "Arabiska (101)",
-  "layout_hindi": "Hindi (InScript)",
   "keyboard_skin": "Tangentbordsstil",
   "input_label": "Skriv här (ditt fysiska tangentbord)",
   "input_placeholder": "Börja skriva...",
@@ -63,5 +51,6 @@
   "skin_minimal": "Bara bokstäver",
   "footer_nav": "Projektlänkar",
   "design_copied": "Design prompt copied",
-  "design_copy_failed": "Could not copy the design prompt"
+  "design_copy_failed": "Could not copy the design prompt",
+  "hint_swap": "Den här texten är redan skriven i mållayouten."
 }

@@ -132,6 +132,19 @@
   gap: 0.5rem;
 }
 
+.swap-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  margin: 1.25rem 0 0;
+}
+
+.swap-hint[hidden] {
+  display: none;
+}
+
 .feedback {
   min-height: 1.6rem;
   margin: 0.75rem 0 0;

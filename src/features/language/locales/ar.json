@@ -7,18 +7,6 @@
   "try_example": "جرّب «ghbdtn»",
   "source_layout": "التخطيط الأصلي",
   "target_layout": "التخطيط المطلوب",
-  "layout_en_us": "QWERTY (الإنجليزية، الولايات المتحدة)",
-  "layout_british": "QWERTY (البريطانية)",
-  "layout_german": "QWERTY (الألمانية)",
-  "layout_french": "AZERTY (الفرنسية)",
-  "layout_italian": "QWERTY (الإيطالية)",
-  "layout_spanish": "QWERTY (الإسبانية)",
-  "layout_swedish": "QWERTY (السويدية)",
-  "layout_norwegian": "QWERTY (النرويجية)",
-  "layout_russian": "QWERTY (الروسية)",
-  "layout_hebrew": "QWERTY (العبرية)",
-  "layout_arabic": "العربية (101)",
-  "layout_hindi": "الهندية (InScript)",
   "keyboard_skin": "مظهر لوحة المفاتيح",
   "input_label": "اكتب هنا (بلوحة مفاتيحك)",
   "input_placeholder": "ابدأ الكتابة...",
@@ -63,5 +51,6 @@
   "skin_minimal": "أحرف فقط",
   "footer_nav": "روابط المشروع",
   "design_copied": "Design prompt copied",
-  "design_copy_failed": "Could not copy the design prompt"
+  "design_copy_failed": "Could not copy the design prompt",
+  "hint_swap": "هذا النص مكتوب بالفعل بالتخطيط الهدف."
 }

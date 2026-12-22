@@ -34,7 +34,7 @@ Text: `#f8f1e3` and `#c9c4bb` at night, `#17141f` and `#4a4a55` by day. Text on 
 
 ## Typography
 
-- Oranienbaum for the giant word, the name, section titles and figures; Golos Text for everything else. Both are SIL OFL with Latin and Cyrillic; host them with the project. Hebrew, Arabic and Hindi in the giant word use Frank Ruhl Libre, Amiri and Tiro Devanagari Hindi.
+- Oranienbaum for the giant word, the name, section titles and figures; Golos Text for everything else. Both are SIL OFL with Latin and Cyrillic; host them with the project. Hebrew, Arabic and Hindi in the giant word use Frank Ruhl Libre, Amiri and Tiro Devanagari Hindi; Greek uses GFS Didot and the other scripts their Noto Serif. A font is loaded only when its letters are on the page.
 - Giant word: `clamp(5.5rem, 19vw, 17.5rem)`, tracking -0.045em, line height 0.95. It shrinks to fit a long word.
 - Section title `clamp(2rem, 4vw, 3rem)`, figures 2.4rem, texts of the tool 1.25 to 1.6rem, body 1rem, labels 0.9375rem. Sentence case.
 

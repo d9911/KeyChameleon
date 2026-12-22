@@ -1,6 +1,6 @@
 // Every layout has its own land and its own hour. No browser APIs.
 
-/** [sky above, sky at the horizon, clouds, rocks, lit earth, moon] and three colours of the chameleon's skin. */
+/** Lands drawn by hand: [sky above, sky at the horizon, clouds, rocks, lit earth, moon] and three colours of the chameleon's skin. */
 const LANDS = {
   'qwerty-en': { land: ['#0e1a45', '#5f8cc4', '#f4dcaa', '#234a80', '#9a6c35', '#fbeac2'], skin: ['#f2b441', '#33a89a', '#2e62b8'] },
   'qwerty-uk': { land: ['#14262f', '#7ba3a4', '#e9ead4', '#2a504d', '#6d8748', '#f4f1dc'], skin: ['#c9d35c', '#3f9a76', '#27595f'] },
@@ -16,6 +16,37 @@ const LANDS = {
   'hindi-inscript': { land: ['#33103f', '#ef8a4e', '#ffd98f', '#8a2f63', '#c8622c', '#ffe9a8'], skin: ['#ffb02e', '#f0567a', '#7a3fb5'] },
 };
 
+/** OKLCH to hex: equal lightness looks equal, so the text stays readable in any hue. */
+function oklch(lightness, chroma, hue) {
+  const [a, b] = [Math.cos, Math.sin].map((turn) => chroma * turn((hue * Math.PI) / 180));
+  const [l, m, s] = [lightness + 0.3963 * a + 0.2158 * b, lightness - 0.1056 * a - 0.0639 * b, lightness - 0.0895 * a - 1.2915 * b].map((value) => value ** 3);
+  const linear = [4.0767 * l - 3.3077 * m + 0.231 * s, -1.2684 * l + 2.6098 * m - 0.3413 * s, -0.0042 * l - 0.7034 * m + 1.7076 * s];
+  return toHex(linear.map((value) => Math.min(1, Math.max(0, value))).map((value) => (value <= 0.0031308 ? value * 12.92 : 1.055 * value ** (1 / 2.4) - 0.055)));
+}
+
+const lands = new Map(Object.entries(LANDS));
+
+/** The rest of the world: the name of a layout decides the hue, the hour and the distance between the colours. */
+function growLand(layout) {
+  let seed = 7;
+  for (const letter of layout) seed = (Math.imul(seed, 31) + letter.charCodeAt(0)) >>> 0;
+  seed = Math.imul(seed ^ (seed >>> 15), 0x2c1b3c6d) >>> 0;
+  const sky = 175 + (seed % 170); // night skies: from teal through blue to plum
+  const glow = 15 + ((seed >>> 9) % 85); // the horizon and the clouds stay warm, from rose to gold
+  const turn = 50 + ((seed >>> 16) % 60);
+  const isDawn = ((seed >>> 23) & 1) === 1;
+  const warm = 40 + ((seed >>> 24) % 60);
+  return {
+    land: [oklch(0.24, 0.085, sky), oklch(0.69, 0.11, isDawn ? glow + 10 : sky - turn / 2), oklch(0.91, 0.06, glow), oklch(0.42, 0.08, sky + (isDawn ? turn / 2 : 0)), oklch(0.58, 0.1, glow + 10), oklch(0.95, 0.04, glow)],
+    skin: [oklch(0.83, 0.14, warm), oklch(0.67, 0.14, warm + (seed & 64 ? turn : -turn)), oklch(0.5, 0.13, sky)],
+  };
+}
+
+function findLand(layout) {
+  if (!lands.has(layout)) lands.set(layout, growLand(layout));
+  return lands.get(layout);
+}
+
 const GROUND = { dark: '#0a0d1c', light: '#f4efe6' };
 
 export const toRgb = (hex) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255);
@@ -24,7 +55,7 @@ export const mix = (a, b, share) => toHex(toRgb(a).map((value, i) => value + (to
 
 /** Colours of a layout at night (dark theme) or by day (light theme). */
 export function getLand(layout, theme) {
-  const { land, skin } = LANDS[layout] ?? LANDS['qwerty-en'];
+  const { land, skin } = findLand(layout);
   const [skyTop, skyLow, cloud, rock, earth, moon] = land;
   if (theme !== 'light') return { skyTop, skyLow, cloud, rock, earth, moon, ground: mix(GROUND.dark, skyTop, 0.35), skin };
   return {
@@ -38,5 +69,3 @@ export function getLand(layout, theme) {
     skin,
   };
 }
-
-export const LAYOUTS = Object.keys(LANDS);

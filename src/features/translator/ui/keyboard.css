@@ -51,6 +51,10 @@
   line-height: 1.1;
 }
 
+.key-normal--name {
+  font-size: 0.55em;
+}
+
 .shift-active .key-shift {
   color: inherit;
   font-size: 1em;

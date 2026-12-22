@@ -7,8 +7,9 @@ import { keyFromCharacter, keyFromCode } from '../domain/physical-key.js';
 
 const SHORTEST_LIGHT_MS = 160;
 
-/** Vowel signs cannot stand alone, so they get a dotted circle to sit on. */
-const drawable = character => (/^\p{M}/u.test(character) ? `\u25cc${character}` : character);
+/** Vowel signs cannot stand alone, so they get a dotted circle to sit on; invisible signs get their names. */
+const JOINERS = { '\u200c': 'ZWNJ', '\u200d': 'ZWJ' };
+const drawable = character => JOINERS[character] ?? (/^\p{M}/u.test(character) ? `\u25cc${character}` : character);
 
 export class VirtualKeyboard {
   constructor(containerId, keyboardLayouts) {
@@ -158,7 +159,7 @@ export class VirtualKeyboard {
    */
   createKey(displayText, keyCode, className, layout = null) {
     const keyElement = document.createElement('button');
-    const accessibleName = (layout && layout.keys[keyCode]) || displayText || (keyCode === ' ' ? 'Space' : keyCode);
+    const accessibleName = (layout && drawable(layout.keys[keyCode])) || displayText || (keyCode === ' ' ? 'Space' : keyCode);
     keyElement.className = `keyboard-key ${className}`;
     keyElement.type = 'button';
     keyElement.setAttribute('data-key', keyCode);
@@ -175,7 +176,7 @@ export class VirtualKeyboard {
         upper.className = 'key-shift';
         upper.textContent = shiftChar;
         const lower = document.createElement('span');
-        lower.className = 'key-normal';
+        lower.className = normalChar.length > 2 ? 'key-normal key-normal--name' : 'key-normal';
         lower.textContent = normalChar;
         keyElement.append(upper, lower);
       } else {

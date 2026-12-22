@@ -7,18 +7,6 @@
   "try_example": "„ghbdtn“ ausprobieren",
   "source_layout": "Quelllayout",
   "target_layout": "Ziellayout",
-  "layout_en_us": "QWERTY (Englisch, USA)",
-  "layout_british": "QWERTY (Britisch)",
-  "layout_german": "QWERTY (Deutsch)",
-  "layout_french": "AZERTY (Französisch)",
-  "layout_italian": "QWERTY (Italienisch)",
-  "layout_spanish": "QWERTY (Spanisch)",
-  "layout_swedish": "QWERTY (Schwedisch)",
-  "layout_norwegian": "QWERTY (Norwegisch)",
-  "layout_russian": "QWERTY (Russisch)",
-  "layout_hebrew": "QWERTY (Hebräisch)",
-  "layout_arabic": "Arabisch (101)",
-  "layout_hindi": "Hindi (InScript)",
   "keyboard_skin": "Tastaturdesign",
   "input_label": "Hier tippen (deine physische Tastatur)",
   "input_placeholder": "Tippe los...",
@@ -63,5 +51,6 @@
   "skin_minimal": "Nur Buchstaben",
   "footer_nav": "Projektlinks",
   "design_copied": "Design prompt copied",
-  "design_copy_failed": "Could not copy the design prompt"
+  "design_copy_failed": "Could not copy the design prompt",
+  "hint_swap": "Dieser Text ist bereits im Ziellayout geschrieben."
 }

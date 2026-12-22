@@ -35,5 +35,7 @@ export function keyFromCharacter(character, layouts) {
       if (found) return found;
     }
   }
-  return null;
+  // é has no key of its own, its e does
+  const [base] = character.normalize('NFD');
+  return base === character ? null : keyFromCharacter(base, layouts);
 }

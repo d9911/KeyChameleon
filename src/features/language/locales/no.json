@@ -7,18 +7,6 @@
   "try_example": "Prøv «ghbdtn»",
   "source_layout": "Kildeoppsett",
   "target_layout": "Måloppsett",
-  "layout_en_us": "QWERTY (engelsk, USA)",
-  "layout_british": "QWERTY (britisk)",
-  "layout_german": "QWERTY (tysk)",
-  "layout_french": "AZERTY (fransk)",
-  "layout_italian": "QWERTY (italiensk)",
-  "layout_spanish": "QWERTY (spansk)",
-  "layout_swedish": "QWERTY (svensk)",
-  "layout_norwegian": "QWERTY (norsk)",
-  "layout_russian": "QWERTY (russisk)",
-  "layout_hebrew": "QWERTY (hebraisk)",
-  "layout_arabic": "Arabisk (101)",
-  "layout_hindi": "Hindi (InScript)",
   "keyboard_skin": "Tastaturstil",
   "input_label": "Skriv her (ditt fysiske tastatur)",
   "input_placeholder": "Begynn å skrive...",
@@ -63,5 +51,6 @@
   "skin_minimal": "Bare bokstaver",
   "footer_nav": "Prosjektlenker",
   "design_copied": "Design prompt copied",
-  "design_copy_failed": "Could not copy the design prompt"
+  "design_copy_failed": "Could not copy the design prompt",
+  "hint_swap": "Denne teksten er allerede skrevet i måloppsettet."
 }

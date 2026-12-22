@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { KeyboardLayouts } from '../translator/domain/keyboard-layouts.js';
-import { getLand, LAYOUTS, mix, toRgb } from './palettes.js';
+import { getLand, mix, toRgb } from './palettes.js';
+
+const LAYOUTS = new KeyboardLayouts().getLayoutIds();
 
 const luminance = (hex) => {
   const [r, g, b] = toRgb(hex).map((value) => (value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
@@ -13,7 +15,7 @@ const contrast = (a, b) => {
 };
 
 test('every keyboard layout has its own land', () => {
-  assert.deepEqual([...LAYOUTS].sort(), new KeyboardLayouts().getLayoutIds().sort());
+  assert.equal(new Set(LAYOUTS.map((layout) => JSON.stringify(getLand(layout, 'dark')))).size, LAYOUTS.length);
 });
 
 test('text stays readable on the ground of every land', () => {

@@ -7,18 +7,6 @@
   "try_example": "Попробовать «ghbdtn»",
   "source_layout": "Исходная раскладка",
   "target_layout": "Целевая раскладка",
-  "layout_en_us": "QWERTY (Английский, США)",
-  "layout_british": "QWERTY (Британский)",
-  "layout_german": "QWERTY (Немецкий)",
-  "layout_french": "AZERTY (Французский)",
-  "layout_italian": "QWERTY (Итальянский)",
-  "layout_spanish": "QWERTY (Испанский)",
-  "layout_swedish": "QWERTY (Шведский)",
-  "layout_norwegian": "QWERTY (Норвежский)",
-  "layout_russian": "QWERTY (Русский)",
-  "layout_hebrew": "QWERTY (Иврит)",
-  "layout_arabic": "Арабская (101)",
-  "layout_hindi": "Хинди (InScript)",
   "keyboard_skin": "Тема клавиатуры",
   "input_label": "Печатайте здесь (ваша физическая клавиатура)",
   "input_placeholder": "Начните печатать...",
@@ -63,5 +51,6 @@
   "skin_minimal": "Только буквы",
   "footer_nav": "Ссылки проекта",
   "design_copied": "Описание дизайна скопировано",
-  "design_copy_failed": "Не удалось скопировать описание дизайна"
+  "design_copy_failed": "Не удалось скопировать описание дизайна",
+  "hint_swap": "Этот текст уже набран в целевой раскладке."
 }

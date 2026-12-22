@@ -7,18 +7,6 @@
   "try_example": "Prova «ghbdtn»",
   "source_layout": "Layout di origine",
   "target_layout": "Layout di destinazione",
-  "layout_en_us": "QWERTY (inglese, USA)",
-  "layout_british": "QWERTY (britannico)",
-  "layout_german": "QWERTY (tedesco)",
-  "layout_french": "AZERTY (francese)",
-  "layout_italian": "QWERTY (italiano)",
-  "layout_spanish": "QWERTY (spagnolo)",
-  "layout_swedish": "QWERTY (svedese)",
-  "layout_norwegian": "QWERTY (norvegese)",
-  "layout_russian": "QWERTY (russo)",
-  "layout_hebrew": "QWERTY (ebraico)",
-  "layout_arabic": "Arabo (101)",
-  "layout_hindi": "Hindi (InScript)",
   "keyboard_skin": "Stile tastiera",
   "input_label": "Scrivi qui (la tua tastiera fisica)",
   "input_placeholder": "Inizia a scrivere...",
@@ -63,5 +51,6 @@
   "skin_minimal": "Solo lettere",
   "footer_nav": "Link del progetto",
   "design_copied": "Design prompt copied",
-  "design_copy_failed": "Could not copy the design prompt"
+  "design_copy_failed": "Could not copy the design prompt",
+  "hint_swap": "Questo testo è già nel layout di destinazione."
 }
