@@ -17,7 +17,6 @@ document.getElementById('tryExample')?.addEventListener('click', event => {
   button.disabled = true;
   select('sourceLayout', 'qwerty-en');
   select('targetLayout', 'qwerty-ru');
-  input.scrollIntoView({ block: 'center' });
 
   let length = 0;
   const step = () => {

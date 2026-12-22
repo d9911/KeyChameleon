@@ -188,6 +188,9 @@ export class I18nManager {
       element.placeholder = this.getTranslation(element.getAttribute('data-i18n-placeholder'));
     });
 
+    document.querySelectorAll('[data-i18n-label]').forEach(element => {
+      element.setAttribute('aria-label', this.getTranslation(element.dataset.i18nLabel));
+    });
     document.documentElement.lang = this.currentLanguage === 'no' ? 'nb' : this.currentLanguage;
     document.documentElement.dir = this.currentLanguage === 'he' ? 'rtl' : 'ltr';
 

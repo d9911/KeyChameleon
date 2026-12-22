@@ -188,6 +188,13 @@ export class VirtualKeyboard {
       this.handleKeyRelease(keyCode);
     });
 
+    // Enter or Space on a focused key: the mouse events above do not come from the keyboard
+    keyElement.addEventListener('click', e => {
+      if (e.detail !== 0) return;
+      this.handleKeyPress(keyCode);
+      this.handleKeyRelease(keyCode);
+    });
+
     // Prevent context menu
     keyElement.addEventListener('contextmenu', e => {
       e.preventDefault();

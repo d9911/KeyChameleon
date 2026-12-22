@@ -5,6 +5,7 @@
 [English](README.md) · [Русский](docs/README.ru.md) · [Español](docs/README.es.md)
 
 ![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![Landscape WebGL](https://img.shields.io/badge/Landscape-WebGL-990000?logo=webgl&logoColor=white)
 ![UI HTML & CSS](https://img.shields.io/badge/UI-HTML%20%26%20CSS-E34F26?logo=html5&logoColor=white)
 [![Check](https://github.com/d9911/KeyChameleon/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/KeyChameleon/actions/workflows/check.yml)
 
@@ -12,16 +13,28 @@
 
 **Live:** [chameleon.d9911.org](https://chameleon.d9911.org/)
 
-![Letters typed in the wrong layout turn into Russian words](docs/demo.gif)
+![A wrong word stands in one land, the chameleon catches it, and the right word appears in another](docs/demo.gif)
 
 ## Features
 
 - Converts between ten layouts: US and British QWERTY, German, French AZERTY, Italian, Spanish, Swedish, Norwegian, Russian, and Hebrew.
-- Shows the target layout on a virtual keyboard with three skins.
-- Copies, pastes, and clears the text with one button.
-- Tracks typing speed and session time in the optional game mode.
+- Shows the last word in giant letters while you type.
+- Gives every layout its own land: the landscape, the chameleon, and the interface change colours together, by night in the dark theme and by day in the light one.
+- Shows the target layout on a virtual keyboard with three skins: dusk, typewriter, and letters only.
+- Swaps the layouts, copies, pastes, and clears the text with one button.
+- Counts characters, words, and pressed keys; the game mode adds typing speed and time.
 - Speaks nine interface languages; the page mirrors itself for Hebrew.
 - Remembers layouts, theme, and language in the browser.
+
+## Screenshots
+
+| Russian: purple dusk | Spanish: red sunset |
+| --- | --- |
+| ![Russian: purple dusk](docs/screenshot.png) | ![Spanish: red sunset](docs/spanish.png) |
+
+| Norwegian: northern lights | Italian by day | Phone |
+| --- | --- | --- |
+| ![Norwegian: northern lights](docs/norwegian.png) | ![Italian by day](docs/light.png) | <img src="docs/phone.png" alt="Phone" width="220"> |
 
 ## Run locally
 
@@ -43,12 +56,16 @@ index.html        markup and metadata
 src/              application code
   app/            entry point that connects the features, global styles
   features/
-    translator/   layouts and conversion: domain → ui
-    game-mode/    typing statistics
-    language/     language menu and translations
-    theme/        light, dark and system themes
+    translator/    layouts and conversion: domain → ui
+    game-mode/     typing statistics
+    chameleon/     the animal: eye and tongue
+    landscape/     WebGL land; colours of every layout in palettes.js
+    word/          the giant word
+    design-prompt/ description of the design
+    language/      language menu and translations
+    theme/         light, dark and system themes
   shared/         breakpoints
-  vendor/         gear animation
+  fonts/          fonts (SIL OFL 1.1)
   img/            icons
 tools/            rebuilds the icons
 ```
@@ -59,7 +76,7 @@ tools/            rebuilds the icons
 
 ## Technologies
 
-HTML, CSS, JavaScript, Clipboard API, and Web Storage API.
+HTML, CSS, JavaScript, WebGL, Clipboard API, and Web Storage API.
 
 ## Author
 

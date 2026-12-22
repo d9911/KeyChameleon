@@ -5,6 +5,7 @@
 [English](../README.md) · [Русский](README.ru.md) · [Español](README.es.md)
 
 ![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![Landscape WebGL](https://img.shields.io/badge/Landscape-WebGL-990000?logo=webgl&logoColor=white)
 ![UI HTML & CSS](https://img.shields.io/badge/UI-HTML%20%26%20CSS-E34F26?logo=html5&logoColor=white)
 [![Check](https://github.com/d9911/KeyChameleon/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/KeyChameleon/actions/workflows/check.yml)
 
@@ -12,16 +13,28 @@
 
 **En línea:** [chameleon.d9911.org](https://chameleon.d9911.org/)
 
-![Letras escritas con la distribución equivocada se convierten en palabras rusas](demo.gif)
+![Una palabra equivocada está en una tierra, el camaleón la atrapa y la correcta aparece en otra](demo.gif)
 
 ## Funciones
 
 - Convierte entre diez distribuciones: QWERTY de EE. UU. y británica, alemana, AZERTY francesa, italiana, española, sueca, noruega, rusa y hebrea.
-- Muestra la distribución elegida en un teclado virtual con tres aspectos.
-- Copia, pega y borra el texto con un botón.
-- Mide la velocidad y el tiempo en un modo de juego opcional.
+- Muestra la última palabra en letras gigantes mientras escribes.
+- Cada distribución tiene su propia tierra: el paisaje, el camaleón y la interfaz cambian de color a la vez, de noche en el tema oscuro y de día en el claro.
+- Muestra la distribución elegida en un teclado virtual con tres aspectos: crepúsculo, máquina de escribir y solo letras.
+- Intercambia las distribuciones, copia, pega y borra el texto con un botón.
+- Cuenta caracteres, palabras y teclas pulsadas; el modo de juego añade velocidad y tiempo.
 - Habla nueve idiomas; en hebreo la página se invierte de derecha a izquierda.
 - Recuerda distribuciones, tema e idioma en el navegador.
+
+## Capturas
+
+| Rusa: crepúsculo violeta | Española: atardecer rojo |
+| --- | --- |
+| ![Rusa: crepúsculo violeta](screenshot.png) | ![Española: atardecer rojo](spanish.png) |
+
+| Noruega: aurora boreal | Italiana de día | Teléfono |
+| --- | --- | --- |
+| ![Noruega: aurora boreal](norwegian.png) | ![Italiana de día](light.png) | <img src="phone.png" alt="Teléfono" width="220"> |
 
 ## Ejecución local
 
@@ -43,12 +56,16 @@ index.html        marcado y metadatos
 src/              código de la aplicación
   app/            punto de entrada que conecta las funciones y estilos globales
   features/
-    translator/   distribuciones y conversión: domain → ui
-    game-mode/    estadísticas de escritura
-    language/     menú de idiomas y traducciones
-    theme/        temas claro, oscuro y del sistema
+    translator/    distribuciones y conversión: domain → ui
+    game-mode/     estadísticas de escritura
+    chameleon/     el camaleón: ojo y lengua
+    landscape/     paisaje con WebGL; colores de cada distribución en palettes.js
+    word/          la palabra gigante
+    design-prompt/ descripción del diseño
+    language/      menú de idiomas y traducciones
+    theme/         temas claro, oscuro y del sistema
   shared/         puntos de ruptura
-  vendor/         animación del engranaje
+  fonts/          fuentes (SIL OFL 1.1)
   img/            iconos
 tools/            regenera los iconos
 ```
@@ -59,7 +76,7 @@ tools/            regenera los iconos
 
 ## Tecnologías
 
-HTML, CSS, JavaScript, Clipboard API y Web Storage API.
+HTML, CSS, JavaScript, WebGL, Clipboard API y Web Storage API.
 
 ## Autor
 

@@ -1,0 +1,166 @@
+/* The colours are registered, so the skin flows from one layout to another. */
+@property --skin-1 {
+  inherits: true;
+  initial-value: #ff9fb0;
+  syntax: '<color>';
+}
+
+@property --skin-2 {
+  inherits: true;
+  initial-value: #a06be0;
+  syntax: '<color>';
+}
+
+@property --skin-3 {
+  inherits: true;
+  initial-value: #3d7fe0;
+  syntax: '<color>';
+}
+
+:root {
+  transition:
+    --skin-1 1.6s,
+    --skin-2 1.6s,
+    --skin-3 1.6s;
+}
+
+.chameleon {
+  overflow: visible;
+}
+
+.skin-1 {
+  stop-color: var(--skin-1);
+}
+
+.skin-2 {
+  stop-color: var(--skin-2);
+}
+
+.skin-3 {
+  stop-color: var(--skin-3);
+}
+
+.chameleon__branch {
+  fill: color-mix(in srgb, var(--earth), #07060a 62%);
+}
+
+.chameleon__leaf {
+  fill: color-mix(in srgb, var(--skin-2), #0b1010 55%);
+}
+
+.chameleon__far path,
+.chameleon__near path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 21;
+}
+
+.chameleon__far path {
+  stroke: color-mix(in srgb, var(--skin-3), #05050a 52%);
+}
+
+.chameleon__near path {
+  stroke: color-mix(in srgb, var(--skin-2), var(--skin-3) 45%);
+}
+
+.chameleon__near .chameleon__toes {
+  stroke-width: 15;
+}
+
+.chameleon__bands {
+  fill: none;
+  stroke: var(--skin-1);
+  stroke-width: 17;
+  opacity: 0.62;
+}
+
+.chameleon__belly {
+  fill: color-mix(in srgb, var(--skin-3), #05050a 45%);
+  opacity: 0.5;
+}
+
+.chameleon__scales {
+  fill: url('#scales');
+  color: #ffffff;
+  opacity: 0.16;
+}
+
+#scales circle {
+  fill: #ffffff;
+}
+
+.chameleon__glow {
+  fill: none;
+  stroke: var(--moon);
+  stroke-width: 9;
+  opacity: 0.5;
+}
+
+.chameleon__crest {
+  fill: var(--skin-1);
+}
+
+.chameleon__cheek {
+  fill: none;
+  stroke: color-mix(in srgb, var(--skin-3), #05050a 55%);
+  stroke-linecap: round;
+  stroke-width: 3.5;
+  opacity: 0.75;
+}
+
+.chameleon__socket {
+  fill: var(--skin-1);
+}
+
+.chameleon__ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--skin-3), #05050a 30%);
+  stroke-width: 2.5;
+  opacity: 0.6;
+}
+
+.chameleon__pupil {
+  fill: #0b0912;
+}
+
+.chameleon__spark {
+  fill: #ffffff;
+}
+
+.chameleon__tongue {
+  fill: none;
+  stroke: #ff6f86;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  stroke-width: 9;
+  visibility: hidden;
+}
+
+.is-catching .chameleon__tongue {
+  animation: tongue 0.62s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes tongue {
+  0% {
+    stroke-dashoffset: 1;
+    visibility: visible;
+  }
+
+  35%,
+  50% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: 1;
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-catching .chameleon__tongue {
+    animation: none;
+  }
+}

@@ -154,6 +154,14 @@ export class LayoutTranslator {
   }
 
   /**
+   * Count a press of a key on the physical keyboard
+   */
+  incrementKeysPressed() {
+    this.statistics.keysPressed++;
+    this.callbacks.onStatisticsUpdate?.(this.statistics);
+  }
+
+  /**
    * Reset statistics
    */
   resetStatistics() {

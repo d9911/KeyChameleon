@@ -294,6 +294,9 @@ export class KeyboardTranslatorApp {
       });
     }
 
+    // Swap layouts button
+    document.getElementById('swapLayoutsBtn')?.addEventListener('click', () => this.swapLayouts());
+
     // Clear input button
     const clearInputBtn = document.getElementById('clearInputBtn');
     if (clearInputBtn) {
@@ -331,7 +334,7 @@ export class KeyboardTranslatorApp {
           }
           input.dispatchEvent(new Event('input', { bubbles: true }));
         } catch (err) {
-          this.showFeedback('Не удалось вставить из буфера обмена', 'error');
+          this.showFeedback('feedback_paste_failed', true);
         }
       });
     }
@@ -437,7 +440,7 @@ export class KeyboardTranslatorApp {
 
     // Set initial focus
     if (this.elements.inputText) {
-      this.elements.inputText.focus();
+      this.elements.inputText.focus({ preventScroll: true });
     }
 
     // Apply current translation if there's any input text
@@ -486,6 +489,7 @@ export class KeyboardTranslatorApp {
       if (this.elements.outputText) {
         this.elements.outputText.value = translatedText;
       }
+      this.announce();
 
       // Track game mode statistics
       if (this.gameModeManager && this.gameModeManager.isActive()) {
@@ -531,6 +535,14 @@ export class KeyboardTranslatorApp {
    * Handle virtual keyboard key press
    */
   handleVirtualKeyPress(keyCode, isShifted) {
+    const input = this.elements.inputText;
+    if (input && (keyCode === 'Backspace' || keyCode === 'Enter')) {
+      if (keyCode === 'Enter') input.setRangeText('\n', input.selectionStart, input.selectionEnd, 'end');
+      else input.setRangeText('', input.selectionStart === input.selectionEnd ? Math.max(0, input.selectionStart - 1) : input.selectionStart, input.selectionEnd, 'end');
+      input.dispatchEvent(new Event('input'));
+      return;
+    }
+
     // Insert the character into the input field
     if (this.elements.inputText && keyCode.length === 1 && this.layoutTranslator) {
       const translatedChar = this.layoutTranslator.handleKeyPress(keyCode, isShifted);
@@ -538,13 +550,6 @@ export class KeyboardTranslatorApp {
 
       // Trigger input event to update translation
       this.elements.inputText.dispatchEvent(new Event('input'));
-    } else {
-      console.warn('Cannot handle virtual key press:', {
-        keyCode,
-        isShifted,
-        hasInputText: !!this.elements.inputText,
-        hasLayoutTranslator: !!this.layoutTranslator,
-      });
     }
   }
 
@@ -598,6 +603,7 @@ export class KeyboardTranslatorApp {
       const inputText = this.elements.inputText.value;
       const translatedText = this.layoutTranslator.translateText(inputText);
       this.elements.outputText.value = translatedText;
+      this.announce();
     } else {
       console.warn('Cannot translate: missing elements or layoutTranslator');
     }
@@ -634,6 +640,8 @@ export class KeyboardTranslatorApp {
     if (this.elements.outputText) {
       this.elements.outputText.value = '';
     }
+
+    this.announce();
   }
 
   /**
@@ -730,7 +738,7 @@ export class KeyboardTranslatorApp {
       this.elements.inputText.focus();
 
       // Show feedback
-      this.showFeedback('Input cleared', 'success');
+      this.showFeedback('feedback_cleared');
     }
   }
 
@@ -741,20 +749,20 @@ export class KeyboardTranslatorApp {
     if (this.elements.inputText && this.elements.inputText.value.trim()) {
       try {
         await navigator.clipboard.writeText(this.elements.inputText.value);
-        this.showFeedback('Input text copied to clipboard', 'success');
+        this.showFeedback('feedback_copied');
       } catch (error) {
         // Fallback for older browsers
         this.elements.inputText.select();
         this.elements.inputText.setSelectionRange(0, 99999);
         try {
           document.execCommand('copy');
-          this.showFeedback('Input text copied to clipboard', 'success');
+          this.showFeedback('feedback_copied');
         } catch (fallbackError) {
-          this.showFeedback('Failed to copy input text', 'error');
+          this.showFeedback('feedback_copy_failed', true);
         }
       }
     } else {
-      this.showFeedback('No input text to copy', 'warning');
+      this.showFeedback('feedback_nothing', true);
     }
   }
 
@@ -765,74 +773,49 @@ export class KeyboardTranslatorApp {
     if (this.elements.outputText && this.elements.outputText.value.trim()) {
       try {
         await navigator.clipboard.writeText(this.elements.outputText.value);
-        this.showFeedback('Text copied to clipboard', 'success');
+        this.showFeedback('feedback_copied');
       } catch (error) {
         // Fallback for older browsers
         this.elements.outputText.select();
         this.elements.outputText.setSelectionRange(0, 99999);
         try {
           document.execCommand('copy');
-          this.showFeedback('Text copied to clipboard', 'success');
+          this.showFeedback('feedback_copied');
         } catch (fallbackError) {
-          this.showFeedback('Failed to copy text', 'error');
+          this.showFeedback('feedback_copy_failed', true);
         }
       }
     } else {
-      this.showFeedback('No text to copy', 'warning');
+      this.showFeedback('feedback_nothing', true);
     }
   }
 
   /**
-   * Show feedback message to user
+   * Show a short message in the interface language
    */
-  showFeedback(message, type = 'info') {
-    // Create feedback element
-    const feedback = document.createElement('div');
-    feedback.className = `feedback-message feedback-${type}`;
-    feedback.textContent = message;
-
-    // Add styles
-    feedback.style.cssText = `
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 12px 20px;
-            border-radius: 8px;
-            color: white;
-            font-weight: 500;
-            z-index: 1080;
-            animation: slideIn 0.3s ease-out;
-            max-width: 300px;
-            word-wrap: break-word;
-        `;
-
-    // Set background color based on type
-    switch (type) {
-      case 'success':
-        feedback.style.backgroundColor = 'var(--success-color)';
-        break;
-      case 'error':
-        feedback.style.backgroundColor = 'var(--error-color)';
-        break;
-      case 'warning':
-        feedback.style.backgroundColor = 'var(--warning-color)';
-        break;
-      default:
-        feedback.style.backgroundColor = 'var(--primary-color)';
-    }
-
-    // Add to page
-    document.body.appendChild(feedback);
-
-    // Remove after 3 seconds
-    setTimeout(() => {
-      feedback.style.animation = 'slideOut 0.3s ease-in';
-      setTimeout(() => {
-        if (feedback.parentNode) {
-          feedback.parentNode.removeChild(feedback);
-        }
-      }, 300);
+  showFeedback(key, isError = false) {
+    const feedback = document.getElementById('feedback');
+    feedback.textContent = this.i18nManager.getTranslation(key);
+    feedback.classList.toggle('is-error', isError);
+    clearTimeout(this.feedbackTimer);
+    this.feedbackTimer = setTimeout(() => {
+      feedback.textContent = '';
     }, 3000);
+  }
+
+  /**
+   * Tell the page about the current text and layouts
+   */
+  announce() {
+    document.dispatchEvent(
+      new CustomEvent('textTranslated', {
+        detail: {
+          input: this.elements.inputText?.value ?? '',
+          output: this.elements.outputText?.value ?? '',
+          targetLayout: this.layoutTranslator.getTargetLayout(),
+        },
+      }),
+    );
   }
 
   /**

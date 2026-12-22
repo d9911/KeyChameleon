@@ -126,8 +126,8 @@ export class ThemeManager {
 
     // Устанавливаем соответствующий цвет в зависимости от темы
     const themeColors = {
-      light: '#ffffff',
-      dark: '#0f172a',
+      light: '#8fa6c9',
+      dark: '#0e1a45',
     };
 
     metaThemeColor.content = themeColors[themeName] || themeColors.light;

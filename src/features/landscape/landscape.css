@@ -1,0 +1,18 @@
+.landscape {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+/* Seen without WebGL. */
+.landscape:not(.is-painted) {
+  background: linear-gradient(var(--sky-top), var(--sky-low) 45%, var(--rock) 62%, var(--ground) 92%);
+}
+
+@media (forced-colors: active), (prefers-contrast: more), print {
+  .landscape {
+    display: none;
+  }
+}

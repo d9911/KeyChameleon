@@ -1,0 +1,39 @@
+.word {
+  --size: clamp(5.5rem, 19vw, 17.5rem);
+  min-width: 0;
+  overflow: visible;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: calc(var(--size) * var(--fit, 1));
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-align: left;
+  white-space: nowrap;
+}
+
+html[dir='rtl'] .word {
+  text-align: right;
+}
+
+.word span {
+  display: inline-block;
+  white-space: pre;
+}
+
+.word__new {
+  animation: word-new 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes word-new {
+  from {
+    color: var(--skin-1);
+    opacity: 0.25;
+    transform: translateY(0.16em) rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word__new {
+    animation: none;
+  }
+}

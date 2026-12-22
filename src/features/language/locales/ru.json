@@ -1,17 +1,12 @@
 {
-  "page_title": "Переводчик Раскладки Клавиатуры",
+  "page_title": "Переводчик раскладки клавиатуры",
   "site_title": "KeyChameleon",
   "theme_toggle": "Переключить тему",
-
   "app_title": "Не та раскладка? Хамелеон подстроится!",
   "app_description": "Набрали «ghbdtn» вместо «привет»? Вставьте или напечатайте текст, выберите две раскладки — и сразу получите перевод.",
-  "hero_layouts": "🌍 10 раскладок",
-  "hero_keyboard": "⌨️ Виртуальная клавиатура",
-  "hero_game": "🎮 Игровой режим",
-  "try_example": "✨ Попробовать «ghbdtn»",
-
-  "source_layout": "Исходная Раскладка",
-  "target_layout": "Целевая Раскладка",
+  "try_example": "Попробовать «ghbdtn»",
+  "source_layout": "Исходная раскладка",
+  "target_layout": "Целевая раскладка",
   "layout_en_us": "QWERTY (Английский, США)",
   "layout_british": "QWERTY (Британский)",
   "layout_german": "QWERTY (Немецкий)",
@@ -22,24 +17,19 @@
   "layout_norwegian": "QWERTY (Норвежский)",
   "layout_russian": "QWERTY (Русский)",
   "layout_hebrew": "QWERTY (Иврит)",
-  "keyboard_skin": "Тема Клавиатуры",
-
+  "keyboard_skin": "Тема клавиатуры",
   "input_label": "Печатайте здесь (ваша физическая клавиатура)",
   "input_placeholder": "Начните печатать...",
   "output_label": "Переведенный вывод",
   "output_placeholder": "Переведенный текст появится здесь...",
-
   "clear_button": "Очистить",
   "copy_button": "Скопировать",
   "paste_button": "Вставить",
-
-  "virtual_keyboard_title": "Виртуальная Клавиатура",
+  "virtual_keyboard_title": "Виртуальная клавиатура",
   "keyboard_info": "Нажимайте на клавиши или печатайте на физической клавиатуре, чтобы видеть перевод в реальном времени.",
-
-  "characters_typed": "Символов Напечатано",
-  "words_translated": "Слов Переведено",
-  "keys_pressed": "Клавиш Нажато",
-
+  "characters_typed": "Символов напечатано",
+  "words_translated": "Слов переведено",
+  "keys_pressed": "Клавиш нажато",
   "game_mode_settings": "Настройки игрового режима",
   "game_mode_toggle": "Игровой режим",
   "speed_tracking": "Отслеживание скорости",
@@ -52,22 +42,24 @@
   "session_time": "Время сессии",
   "wpm": "СЛВ/МИН",
   "cpm": "СИМ/МИН",
-
-  "footer_about": "О Проекте",
-  "footer_description": "Переводчик раскладки клавиатуры, построенный с использованием i18n Шаблона Макета. Изучайте и практикуйте различные раскладки клавиатуры с визуальной обратной связью в реальном времени.",
-
-  "footer_author": "Автор",
-  "footer_built_by": "Создано Denis Gu",
-  "footer_contact": "Контакт",
-
-  "footer_links": "Ссылки",
   "footer_reviews": "Отзывы",
-  "footer_history": "История Проекта",
+  "footer_history": "История проекта",
   "footer_docs": "Документация",
-  "footer_template": "Шаблон Макета",
-
+  "footer_template": "Шаблон макета",
   "footer_copyright": "© 2025–{year} Переводчик Раскладки Клавиатуры. Все права защищены.",
-
   "light_theme": "Светлая тема",
-  "dark_theme": "Темная тема"
+  "dark_theme": "Темная тема",
+  "start_typing": "Просто начните печатать: большое слово пойдёт за вами.",
+  "swap_layouts": "Поменять раскладки местами",
+  "feedback_copied": "Скопировано",
+  "feedback_cleared": "Очищено",
+  "feedback_nothing": "Копировать пока нечего",
+  "feedback_copy_failed": "Не удалось скопировать текст",
+  "feedback_paste_failed": "Браузер не разрешил вставку. Нажмите Ctrl+V или ⌘V",
+  "skin_modern": "Сумерки",
+  "skin_classic": "Печатная машинка",
+  "skin_minimal": "Только буквы",
+  "footer_nav": "Ссылки проекта",
+  "design_copied": "Описание дизайна скопировано",
+  "design_copy_failed": "Не удалось скопировать описание дизайна"
 }

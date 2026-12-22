@@ -33,7 +33,6 @@ export class GameModeManager {
    */
   init() {
     this.getDOMElements();
-    this.initializeGearAnimation();
     this.loadSettings();
     this.bindEvents();
     this.updateGameModeState();
@@ -47,7 +46,6 @@ export class GameModeManager {
       gameModeBtn: document.getElementById('gameModeBtn'),
       gameModePopup: document.getElementById('gameModePopup'),
       gameModeStats: document.getElementById('gameModeStats'),
-      gearAnimation: document.getElementById('gearAnimation'),
 
       // Settings checkboxes
       speedTracking: document.getElementById('speedTracking'),
@@ -64,39 +62,6 @@ export class GameModeManager {
   }
 
   /**
-   * Initialize gear animation
-   */
-  initializeGearAnimation() {
-    if (!this.elements.gearAnimation || !window.OnlineWebFonts_Com || !window.__Animations) {
-      console.warn('Gear animation dependencies not loaded');
-      return;
-    }
-
-    try {
-      // Initialize the gear animation
-      this.gearAnimationInstance = OnlineWebFonts_Com({
-        Id: '#gearAnimation',
-        Data: window.__Animations['524071'],
-        Complete: () => {
-          // Restart animation when complete for continuous loop
-          setTimeout(() => {
-            if (this.gearAnimationInstance) {
-              this.gearAnimationInstance.Play();
-            }
-          }, 100);
-        },
-      });
-
-      // Start the animation
-      this.gearAnimationInstance.Play();
-
-      console.log('Gear animation initialized successfully');
-    } catch (error) {
-      console.error('Failed to initialize gear animation:', error);
-    }
-  }
-
-  /**
    * Bind event listeners
    */
   bindEvents() {
@@ -104,15 +69,6 @@ export class GameModeManager {
       this.elements.gameModeBtn.addEventListener('click', e => {
         e.stopPropagation();
         this.togglePopup();
-      });
-
-      // Add hover effects for animation speed
-      this.elements.gameModeBtn.addEventListener('mouseenter', () => {
-        this.speedUpAnimation();
-      });
-
-      this.elements.gameModeBtn.addEventListener('mouseleave', () => {
-        this.normalizeAnimation();
       });
     }
 
@@ -196,6 +152,7 @@ export class GameModeManager {
 
     // Add show class for animation
     popup.classList.add('show');
+    btn.setAttribute('aria-expanded', 'true');
 
     this.popup = { isVisible: true };
   }
@@ -207,6 +164,7 @@ export class GameModeManager {
     if (!this.elements.gameModePopup) return;
 
     this.elements.gameModePopup.classList.remove('show');
+    this.elements.gameModeBtn.setAttribute('aria-expanded', 'false');
 
     setTimeout(() => {
       this.elements.gameModePopup.style.display = 'none';
@@ -400,71 +358,6 @@ export class GameModeManager {
    */
   isActive() {
     return this.isGameModeActive;
-  }
-
-  /**
-   * Speed up gear animation on hover
-   */
-  speedUpAnimation() {
-    if (this.gearAnimationInstance) {
-      try {
-        // Stop current animation and restart with faster speed
-        this.gearAnimationInstance.Stop();
-
-        // Create faster animation instance
-        const fastData = JSON.parse(JSON.stringify(window.__Animations['524071']));
-        // Reduce duration for faster animation
-        fastData.Line.forEach(line => {
-          line.Duration = Math.max(line.Duration * 0.3, 100); // 3x faster, minimum 100ms
-        });
-
-        this.gearAnimationInstance = OnlineWebFonts_Com({
-          Id: '#gearAnimation',
-          Data: fastData,
-          Complete: () => {
-            // Restart fast animation
-            setTimeout(() => {
-              if (this.gearAnimationInstance) {
-                this.gearAnimationInstance.Play();
-              }
-            }, 50);
-          },
-        });
-
-        this.gearAnimationInstance.Play();
-      } catch (error) {
-        console.warn('Failed to speed up animation:', error);
-      }
-    }
-  }
-
-  /**
-   * Normalize gear animation speed
-   */
-  normalizeAnimation() {
-    if (this.gearAnimationInstance) {
-      try {
-        // Stop current animation and restart with normal speed
-        this.gearAnimationInstance.Stop();
-
-        this.gearAnimationInstance = OnlineWebFonts_Com({
-          Id: '#gearAnimation',
-          Data: window.__Animations['524071'],
-          Complete: () => {
-            // Restart normal animation
-            setTimeout(() => {
-              if (this.gearAnimationInstance) {
-                this.gearAnimationInstance.Play();
-              }
-            }, 100);
-          },
-        });
-
-        this.gearAnimationInstance.Play();
-      } catch (error) {
-        console.warn('Failed to normalize animation:', error);
-      }
-    }
   }
 }
 
