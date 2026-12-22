@@ -70,4 +70,4 @@ JSON-файлы английского, испанского, русского, 
 
 ## Автор
 
-[Denis Gutsuliak](https://d9911.org/)
+Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2025–2026.

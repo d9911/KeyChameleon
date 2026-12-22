@@ -55,7 +55,7 @@
   "footer_history": "Projekthistorik",
   "footer_docs": "Dokumentation",
   "footer_template": "Layoutmall",
-  "footer_copyright": "© 2024 Keyboard Layout Translator. Alla rättigheter förbehållna.",
+  "footer_copyright": "© 2025–{year} Keyboard Layout Translator. Alla rättigheter förbehållna.",
   "light_theme": "Ljust tema",
   "dark_theme": "Mörkt tema"
 }

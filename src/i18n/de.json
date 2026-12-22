@@ -55,7 +55,7 @@
   "footer_history": "Projektverlauf",
   "footer_docs": "Dokumentation",
   "footer_template": "Layout-Vorlage",
-  "footer_copyright": "© 2024 Keyboard Layout Translator. Alle Rechte vorbehalten.",
+  "footer_copyright": "© 2025–{year} Keyboard Layout Translator. Alle Rechte vorbehalten.",
   "light_theme": "Helles Design",
   "dark_theme": "Dunkles Design"
 }
